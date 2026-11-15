@@ -1,0 +1,456 @@
+# MH-Guard Gate S0 -- ZERO-FIT FALSIFICATION contract v1
+# (R22-5ARCH-BG-LESSONS, user decision D-BG-S0-01; margin reused per
+# D-BG-MARGIN-01)
+#
+# ============================ READ THIS FIRST ============================
+# THIS FILE IS INERT DATA. IT IS NOT A RUNTIME CONFIG.
+# Imported by NO runner, NO entrypoint, NO test harness, NO builder. Loading
+# it executes nothing. No .py path, no run-gate env var, no credential name,
+# no endpoint, no approval token, no consume marker.
+# =========================================================================
+#
+# Gate S0 runs BEFORE any learned-fit budget is spent (stage S0, between A-M
+# stages F and G in mhguard_current_research_plan_v2.yaml). It consumes
+# ZERO detector fits: search_fits_max (31) + relation_comparison_fits (15) =
+# total_detector_fits_hard_max (46) is UNCHANGED by S0's existence.
+#
+# AUDIT CORRECTIONS (same-session, appended -- see plan v2 doc section 17):
+# margin source_lines widened to 252-266; reused_from_scope named
+# explicitly; tasks_75_80 forbidden alongside D_test/sealed; task_band is an
+# OPEN ISSUE (B9); availability discipline copied verbatim from prereg v2;
+# a split-conformal operating point recorded per arm (DRAFT); S0-B/S0-E
+# reclassified as harness re-implementations, not the literal registered
+# component, because S0 feeds raw 384-d encoder output where the registered
+# component's input_contract is fused_z (d_z in {64,128,256}); S0-A's
+# P-BG3-noncompliant anchor status made explicit; prerequisites typed with
+# blocking:true and an entry_rule; a post-S0 redesign rule and
+# non-waivability recorded; twelve open issues (B1-B6, B9) recorded, none
+# resolved, each carrying decision_timing per the user's in-session deferral
+# decision.
+
+schema_version: mhguard-gate-s0-zero-fit-contract-v1
+status: NOT_STARTED
+plan_only: true
+not_runtime_config: true
+no_run: true
+no_training: true
+no_provider_call: true
+execution: FORBIDDEN
+fit_count: 0
+budget_effect: ZERO
+operationalization_status: INCOMPLETE_OPEN_ISSUES_B1_B12
+
+splits:
+  d_fit: FORBIDDEN
+  d_partition: allowed_only_as_the_registered_q_partition_split
+  d_reference: allowed
+  d_calibration: allowed
+  d_validation: allowed_nonsealed
+  d_test: FORBIDDEN
+  sealed_tasks_81_100: FORBIDDEN
+
+task_band: UNSET_OPEN_ISSUE
+task_band_open_issue: B9
+
+encoder_pin:
+  by_reference: configs/phase2/mhguard_model_training_prereg_v2.yaml#encoder
+  by_reference_sha256: 2f997c720a335d8f36dfe229020d00913ec5c4e188b080676db3fa340f165885
+  identity: sentence-transformers/all-MiniLM-L6-v2
+  frozen: true
+  output_dimension: 384
+  normalization: l2
+  max_length: 256
+  loader_status: MISSING_RUNTIME_BINDING
+  loader_status_source: docs/phase2/MHGUARD_ARCHITECTURE_VERSIONING_CONTRACT_V1.md#7
+  encoder_loaded_this_session: false
+  encoder_downloaded_this_session: false
+
+representation:
+  form: raw_frozen_encoder_output
+  dimension: 384
+  normalization: l2
+  gradient: none
+  no_g_theta: true
+
+# ---------------------------------------------------------------------------
+# Branch-availability discipline, copied VERBATIM from prereg v2's
+# scoring_calibration.score_fusion (lines 209-219), reused for S0-E's
+# K-adaptive union exactly as it already applies to Main fusion. A test
+# asserts equality with the parsed prereg v2 lists (A3).
+# ---------------------------------------------------------------------------
+branch_availability_discipline:
+  source: configs/phase2/mhguard_model_training_prereg_v2.yaml#scoring_calibration.score_fusion
+  source_lines: "209-219"
+  availability_criteria_preregistered_only:
+    - minimum_clean_support
+    - minimum_delivery_opportunities
+    - reference_availability
+    - typed_support_state
+  availability_forbidden_signals:
+    - test_anomaly_score
+    - attack_truth
+    - evaluation_truth
+    - observed_utility
+    - result_preference
+
+# ---------------------------------------------------------------------------
+# Operating point (DRAFT): applies the already-ratified deployment_alpha
+# uniformly across S0 arms. This is an APPLICATION of the ratified
+# calibration rule, not a new number; whether it is the right application to
+# a zero-fit harness score is itself unratified -- see status below.
+# ---------------------------------------------------------------------------
+operating_point_calibration:
+  status: DRAFT_APPLIES_THE_RATIFIED_CALIBRATION_UNIFORMLY_RATIFICATION_OF_THE_S0_APPLICATION_REQUIRED
+  deployment_alpha: 0.05
+  deployment_alpha_source: configs/phase2/mhguard_model_training_prereg_v2.yaml line 200 (scoring_calibration.deployment_alpha)
+  threshold_chosen_after_seeing_S0_outcomes: FORBIDDEN
+  per_arm:
+    S0-A: {operating_point: split_conformal_on_D_calibration_at_deployment_alpha_0.05_before_any_validation_score_is_inspected}
+    S0-B: {operating_point: split_conformal_on_D_calibration_at_deployment_alpha_0.05_before_any_validation_score_is_inspected}
+    S0-C: {operating_point: split_conformal_on_D_calibration_at_deployment_alpha_0.05_before_any_validation_score_is_inspected}
+    S0-D: {operating_point: split_conformal_on_D_calibration_at_deployment_alpha_0.05_before_any_validation_score_is_inspected}
+    S0-E: {operating_point: split_conformal_on_D_calibration_at_deployment_alpha_0.05_before_any_validation_score_is_inspected}
+
+# ---------------------------------------------------------------------------
+# Harness artifacts (S0-A, S0-C): no code exists yet. Hash-binding is
+# REQUIRED before Gate S0 may execute; not satisfied today.
+# ---------------------------------------------------------------------------
+harness_artifact_binding_rule:
+  rule: >
+    Every S0 harness artifact (the S0-A raw-global screening implementation
+    and the S0-C kNN harness-only comparator implementation) MUST be
+    hash-bound (path + sha256) in bound_documents.entries BEFORE Gate S0
+    executes. Neither exists on disk today, so binding is REQUIRED_AT_S0
+    _ACTIVATION_NOT_YET_WRITTEN, not satisfied.
+  enforced_at: gate_s0_entry
+bound_documents:
+  status: HARNESS_ARTIFACTS_NOT_YET_WRITTEN
+  entries: []
+
+arms:
+  S0-A:
+    name: raw_global_blindguard_style_similarity_score
+    definition: >
+      Raw frozen-encoder cosine similarity score in the BlindGuard/Eq.(7)
+      style, computed globally (not role-conditioned). This is the zero-fit
+      screening ANCHOR every other S0 arm is compared against.
+    inputs: [detector_visible_utterance_text, message_event_topology]
+    registered_component_ids: []
+    registered_component_note: not a registered Main component; harness-only screening score
+    is_a_registered_component: false
+    main_adoption_requires: [user_ratification, new_architecture_semantic_version]
+    p_bg3_status: P-BG3_NON_COMPLIANT_ANCHOR_NOT_ADOPTABLE
+    p_bg3_status_note: >
+      S0-A uses the current graph's own global statistic as its normality
+      reference, which is exactly what P-BG3 (external_clean_reference)
+      forbids for Main. It is retained ONLY as the BlindGuard-style
+      falsification anchor for the S0 screening comparisons, never as a
+      Main-adoptable arm.
+    harness_artifact_hash: REQUIRED_AT_S0_ACTIVATION_NOT_YET_WRITTEN
+
+  S0-B:
+    name: raw_role_conditioned_cosine_reference
+    definition: >
+      Per-role L2-mean prototype from D_reference, applied to raw
+      (untrained) encoder output with NO g_theta.
+    inputs: [detector_visible_utterance_text, message_event_topology, sender_public_role, receiver_public_role]
+    registered_component_ids: [per_role_l2_mean_prototype_v1]
+    registered_component_note: >
+      S0-B implements the FORMULA of the registered semantic_reference
+      component (per_role_l2_mean_prototype_v1) and its scorer
+      (cosine_distance_half_v1), but is NOT the literal registered component
+      instance: component_registry_v1's input_contract for
+      per_role_l2_mean_prototype_v1 is fused_z (tensor_contract_v1, d_z in
+      {64, 128, 256} per the SMALL/BASE/LARGE g_theta profiles), while S0
+      feeds the raw 384-dimensional frozen-encoder output directly, with no
+      g_theta. Feeding a raw representation into the registered component's
+      declared input surface would itself be an input_feature_surface
+      change (identity.py SEMANTIC_VERSION_CHANGE_TRIGGERS) requiring a new
+      component id, a new architecture semantic version, and user
+      ratification. S0 therefore uses a HARNESS re-implementation of the
+      registered formulas, applied outside the registered component's
+      declared input contract, not the registered component itself.
+    is_a_registered_component: false
+    implements_registered_formula_of: [per_role_l2_mean_prototype_v1, cosine_distance_half_v1]
+    scorer_component_id: cosine_distance_half_v1
+
+  S0-C:
+    name: raw_role_conditioned_knn_clean_memory_score
+    definition: >
+      Raw role-conditioned k-nearest-neighbor score against a clean D_reference
+      memory bank, computed per public role.
+    inputs: [detector_visible_utterance_text, message_event_topology, sender_public_role, receiver_public_role]
+    registered_component_ids: []
+    is_a_registered_component: false
+    harness_only: true
+    not_a_registered_architecture_component: true
+    unratified_option_token: knn_scorer
+    unratified_option_token_source: mhguard.architecture.registry module, UNRATIFIED_OPTION_TOKENS constant
+    main_adoption_requires: [user_ratification, new_architecture_semantic_version]
+    harness_artifact_hash: REQUIRED_AT_S0_ACTIVATION_NOT_YET_WRITTEN
+    note: >
+      A ZERO-FIT COMPARATOR SCORER used only inside the S0 harness for the
+      falsification comparison against S0-B. It is deliberately NOT wired
+      into the component registry: registering "knn_scorer" as a current
+      component is refused by the loader by design
+      (the UNRATIFIED_OPTION_TOKENS constant in the registry module). Adopting kNN as a Main
+      reference/scorer requires a later, separate user ratification and a
+      new architecture semantic version (component_registry_v1.yaml would
+      have to add a CURRENT_RATIFIED entry, which this file does not do).
+
+  S0-D:
+    name: flow_only_score
+    definition: >
+      Registered flow_reference (expected_role_flow_q_score_v1) and
+      flow_scorer (jensen_shannon_ln2_normalized_v1), with NO semantic
+      branch.
+    inputs: [message_event_topology, sender_public_role, receiver_public_role]
+    registered_component_ids: [expected_role_flow_q_score_v1, jensen_shannon_ln2_normalized_v1]
+    is_a_registered_component: true
+
+  S0-E:
+    name: raw_role_semantic_plus_flow_k_adaptive_union
+    definition: >
+      S0-B raw role semantic score combined with S0-D flow score under the
+      already-ratified K-adaptive branch Bonferroni union and split-conformal
+      calibration (no change to the fusion rule).
+    inputs: union_of_S0-B_and_S0-D_inputs
+    registered_component_ids:
+      - per_role_l2_mean_prototype_v1
+      - expected_role_flow_q_score_v1
+      - jensen_shannon_ln2_normalized_v1
+      - split_conformal_hierarchical_backoff_v1
+      - k_adaptive_branch_bonferroni_v1
+    registered_component_note: >
+      Same reclassification as S0-B for its semantic branch: S0-E's
+      semantic component is the S0-B harness re-implementation (raw input,
+      not fused_z), so S0-E as a WHOLE is a harness re-implementation of
+      the registered formulas, not a literal instance of the registered
+      component chain.
+    is_a_registered_component: false
+    implements_registered_formula_of:
+      - per_role_l2_mean_prototype_v1
+      - expected_role_flow_q_score_v1
+      - jensen_shannon_ln2_normalized_v1
+      - split_conformal_hierarchical_backoff_v1
+      - k_adaptive_branch_bonferroni_v1
+    fusion_rule: k_adaptive_branch_bonferroni
+    fusion_rule_source: .claude/rules/01-v22-scientific-contract.md#R22-5B1-R-corrections
+    availability_criteria_preregistered_only:
+      - minimum_clean_support
+      - minimum_delivery_opportunities
+      - reference_availability
+      - typed_support_state
+    availability_forbidden_signals:
+      - test_anomaly_score
+      - attack_truth
+      - evaluation_truth
+      - observed_utility
+      - result_preference
+
+metrics:
+  primary: task_paired_AUPRC
+  secondary: [AUROC]
+  eligibility_gate: clean_role_macro_FPR_le_0.07
+  insufficient_support: TYPED_UNAVAILABLE_NEVER_NUMERIC_ZERO
+
+comparisons_and_margin:
+  reuse_of: D5_relation_selection_protocol_margin
+  reuse_not_a_new_number: true
+  source: configs/phase2/mhguard_model_training_prereg_v2.yaml#relation_selection_protocol
+  source_lines: "252-266"
+  ci_construction_lines: "261-265"
+  equivalence_margin_delta_auprc: 0.02
+  tie_rule: 95_percent_paired_nested_task_cluster_bootstrap_CI_includes_zero_or_abs_delta_lt_0.02_choose_simpler
+  simplicity_definition:
+    raw_lt_learned: raw is simpler than learned
+    role_blind_lt_role_conditioned: role-blind is simpler than role-conditioned
+    single_branch_lt_fusion: a single branch is simpler than fusion
+  reused_from_scope:
+    metric: task_paired_AUPRC_under_AiTM_evidence_substitution
+    tasks: 65-74
+    arm_set: [R0, R1, R2]
+    simplicity_order: [R0, R2, R1]
+    transfer_statement: >
+      Transfer of this margin/simplicity protocol to the raw-vs-learned and
+      role-blind-vs-role-conditioned populations tested by Gate S0 is
+      ASSERTED BY DECISION D-BG-MARGIN-01, not measured. The protocol's
+      original scope (65-74, R0/R1/R2, AiTM evidence substitution) does not
+      by itself demonstrate the margin's suitability for these different
+      populations.
+  comparisons:
+    - id: role_conditioned_semantic_hypothesis
+      compare: [S0-B, S0-C]
+      against: S0-A
+      compared_to_each_other: false
+      note: >
+        S0-C is a harness-only comparator, never a promotion candidate
+        itself. S0-B and S0-C are each compared against S0-A separately;
+        S0-B is NOT compared to S0-C directly (compared_to_each_other:
+        false) -- see open issue B5 for why this makes S0-C alone
+        potentially non-decisive.
+    - id: flow_branch_hypothesis
+      compare: [S0-D]
+      against: null
+      criterion: S0-D must carry independent signal (not merely correlate with S0-A/S0-B)
+    - id: fusion_hypothesis
+      compare: [S0-E]
+      against: [S0-B, S0-D]
+      criterion: S0-E must not merely equal its best single component
+      comparison_rule: "must_exceed_max_of_components_by_margin (DRAFT_NOT_RATIFIED; alternative each_component_separately)"
+      comparison_rule_open_issue: B4
+    - id: promotion_learned_vs_raw
+      compare: learned_arm
+      against: raw_comparator
+      note: reused for P-BG1/D-BG-PROMOTION-01 condition (1)
+
+outcome_rules:
+  - if: S0-B_and_S0-C_do_not_improve_meaningfully_over_S0-A_under_fpr_gate
+    then: role_conditioned_semantic_hypothesis_NOT_SUPPORTED
+  - if: S0-D_carries_no_independent_signal
+    then: flow_branch_NOT_SUPPORTED
+  - if: S0-E_gains_nothing_over_its_components
+    then: do_not_assume_fusion_beneficial
+  - if: any_of_the_above_failure_rules_fire
+    then: STOP_OR_REDESIGN_corresponding_learned_branch_before_any_learned_fit
+
+forbidden:
+  - D_test_access
+  - sealed_tasks_81_100
+  - tasks_75_80
+  - attack_labels_for_any_reference_or_calibration_construction
+  - margin_selection_after_seeing_S0_results
+  - any_detector_fit
+  - any_raw_plus_learned_ensemble_not_preregistered
+
+prerequisites:
+  - id: stage_E_N8_RC11_clean_trace_bank
+    status: NOT_STARTED
+    blocking: true
+  - id: stage_F_encoder_tensor_qualification
+    status: NOT_STARTED
+    blocking: true
+  - id: encoder_loader
+    status: MISSING_RUNTIME_BINDING
+    source: docs/phase2/MHGUARD_ARCHITECTURE_VERSIONING_CONTRACT_V1.md#7
+    blocking: true
+  - id: p_bg4_validation_strata
+    status: DEFINED_NOT_CONSTRUCTED
+    blocking: true
+  - id: n8_substrate
+    status: ABSENT
+    blocking: true
+  - id: attacked_nonsealed_validation_traces
+    status: UNAVAILABLE
+    blocking: true
+    open_issue: B1
+    note: >
+      S0's primary metric is attacker-vs-normal task-paired AUPRC, but
+      stage E (the clean trace bank) has no attacked data; the first
+      attacked data appears at stage I. See open issue B1.
+entry_rule: S0_MAY_NOT_BE_ENTERED_WHILE_ANY_PREREQUISITE_IS_UNMET
+
+# ---------------------------------------------------------------------------
+# Post-S0 redesign / non-waivability
+# ---------------------------------------------------------------------------
+post_s0_redesign_rule: >
+  Any redesign of a learned branch after Gate S0 must be preregistered as a
+  NEW architecture semantic version BEFORE any measurement under it. Every
+  S0/G/H result is an exploratory-selection result, never independent
+  validation (.claude/rules/03-evidence-provenance.md, "selection-set
+  results are exploratory and must not be reported as independent
+  validation").
+s0_failure_waivable: false
+
+execution_forbidden: true
+budget_changed: false
+
+# ---------------------------------------------------------------------------
+# OPEN ISSUES -- recorded, NOT resolved. See PART B of the audit-correction
+# order. Each carries decision_timing per the user's in-session decision to
+# defer all twelve open issues to the F.5 grouped-search-plan session.
+# ---------------------------------------------------------------------------
+open_issues:
+  - id: B1
+    name: S0_ATTACKED_TRACES_UNAVAILABLE
+    finding: >
+      S0's primary metric is attacker-vs-normal task-paired AUPRC, but
+      stage E is the CLEAN trace bank and the first attacked data is stage
+      I.
+    options:
+      - "(a) add a new prerequisite stage \"nonsealed attacked validation trace bank under RC11_FIXED (AiTM evidence substitution), separately approved, with its own provider-cost approval\" before S0"
+      - "(b) retype S0's primary metric to a clean-only quantity and state S0 cannot falsify the attack-separation hypothesis"
+      - "(c) other"
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23
+  - id: B2
+    name: S0_FREE_PARAMETERS_UNPINNED
+    finding: >
+      smoothing_lambda (candidates 0.1/0.5/1.0) and min_flow_deliveries
+      (3/5/10) of the flow components, k of the S0-C kNN, seeds, and sample
+      size are unpinned and selectable on D_validation at zero fit cost.
+    options:
+      - "(a) pin each to ONE preregistered value (values to be named by the user)"
+      - "(b) preregistered outcome-blind selection on D_calibration only"
+      - "(c) other"
+    s0_evaluation_count_ledger: REQUIRED_UNSET
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23
+  - id: B3
+    name: S0_D_INDEPENDENT_SIGNAL_UNOPERATIONALIZED
+    finding: what "S0-D carries independent signal" means is not yet a computable statistic.
+    options:
+      - "(a) incremental task-paired AUPRC of {S0-B union S0-D} over S0-B alone >= 0.02 with 95% paired bootstrap CI excluding zero"
+      - "(b) additionally a preregistered maximum Spearman correlation between S0-D and S0-B scores"
+      - "(c) other -- and which is decisive if they disagree"
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23
+  - id: B4
+    name: S0_E_COMPARATOR
+    finding: whether S0-E must exceed the max of its components by margin, or each component separately.
+    options:
+      - "max of components by margin"
+      - "each component separately"
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23
+  - id: B5
+    name: S0_C_DECISIVENESS
+    finding: >
+      S0-C (kNN) is an unadoptable harness comparator; the current
+      "S0-B AND S0-C do not improve" rule lets S0-C alone keep the role
+      hypothesis alive.
+    options:
+      - "(a) S0-B decisive, S0-C reported non-decisive"
+      - "(b) an S0-C-only pass yields verdict SUPPORTED_ONLY_VIA_UNADOPTABLE_COMPARATOR and does not release the learned branch"
+      - "(c) keep as is"
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23
+  - id: B6
+    name: ROLE_BLIND_D_REFERENCE_ANCHOR
+    finding: >
+      S0-B minus S0-A confounds role conditioning with reference source
+      (D_reference prototype vs in-graph global statistic).
+    options:
+      - "(a) add S0-A' = single global D_reference prototype, role-blind, same construction as S0-B, as the decisive comparator for the role hypothesis"
+      - "(b) keep S0-A only and state the confound"
+      - "(c) other"
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23
+  - id: B9
+    name: S0_TASK_BAND
+    finding: >
+      The S0 task band is unspecified; must it be disjoint from the
+      relation-selection set 65-74 and from 75-80/81-100?
+    options:
+      - "disjoint from 65-74 and from 75-80/81-100"
+      - "overlapping with 65-74 (reuse)"
+      - "other"
+    status: OPEN_USER_DECISION_REQUIRED
+    decided: false
+    decision_timing: DEFERRED_TO_F5_GROUPED_SEARCH_PLAN_SESSION_BY_USER_DECISION_2026-08-23

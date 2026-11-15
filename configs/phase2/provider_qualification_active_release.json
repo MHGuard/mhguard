@@ -1,0 +1,9 @@
+{
+  "candidate_identity_sha256": "6d63e95fa32c7e00cfeb4ec6f97b62541d0d25d0d7ac66aa8b87ddbe7acf66b8",
+  "no_run_activation_is_not_execution_approval": true,
+  "package_manifest_sha256": "97dd2c6bf2fdee9847b3dfae46a45d15418846c5b85650f0ce38f024531b37b5",
+  "package_root": "results/phase2/provider_candidates/6d63e95fa32c7e00",
+  "schema": "mhguard-provider-candidate-direct-selector-v1",
+  "source_file_manifest_sha256": "8dfd445c8d7235a79a9c55b54eb7f13a913a54a01d806df49270d8ad817532c5",
+  "status": "ACTIVE_PROVIDER_CANDIDATE"
+}

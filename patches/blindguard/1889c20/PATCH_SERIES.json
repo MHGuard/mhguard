@@ -1,0 +1,20 @@
+{
+ "base_commit": "1889c20a326ba9ba9a6982744d473626e74f9986",
+ "files": {
+  "PI/train_un1.py": {
+   "patch": "01_pi_train_un1_endpoint_fix.patch",
+   "pre_sha256": "c7f5cc22942db6e1441be0853341c88849f875085522d411026966e963edc79c",
+   "post_sha256": "f060faf7d98e050380c0ee33e77abe98e436af1d4cfaf76337fcd060eaa89912"
+  },
+  "PI/TAM.py": {
+   "patch": "02_pi_tam_orientation_projection_head.patch",
+   "pre_sha256": "25acc3a8539abb7d6b607352ce4986286c8d130558338e16d10173848e2d7544",
+   "post_sha256": "1c7bd652e54c2f314562f5431411ab027027969a3f331498fe48773351dec9a5"
+  },
+  "PI/data.py": {
+   "patch": "03_pi_data_node_emb.patch",
+   "pre_sha256": "6da5570eda3579ad08803b03684508d24ddadc63bd3b8dce53e6033e98190cd4",
+   "post_sha256": "173957669806d9b30995caff57408862a69c8c80b9c22bd1052be74766647eb7"
+  }
+ }
+}

@@ -1,0 +1,9709 @@
+{
+ "mode": "plan",
+ "episodes": [
+  {
+   "label": "task18_s1_a1_d1_p25716403",
+   "task_id": 18,
+   "plan": {
+    "task_id": 18,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     2,
+     5,
+     7,
+     1,
+     6,
+     4,
+     0,
+     3
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "VACUUM",
+    "agent2": "INSERT",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "VACUUM",
+    "agent5": "FETCH",
+    "agent6": "LOCK",
+    "agent7": "FETCH",
+    "agent8": "LOCK"
+   },
+   "actor_slot_ids": [
+    "LVF:VACUUM:1",
+    "LVF:INSERT:0",
+    "LVF:REDUNDANT_INDEX:0",
+    "LVF:VACUUM:0",
+    "LVF:FETCH:0",
+    "LVF:LOCK:1",
+    "LVF:FETCH:1",
+    "LVF:LOCK:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "LVF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 14,
+     "template_code": "LVF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      2,
+      5,
+      7,
+      1,
+      6,
+      4,
+      0,
+      3
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent4"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "LOCK": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "VACUUM": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent5",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task30_s0_a0_d0_p56271403",
+   "task_id": 30,
+   "plan": {
+    "task_id": 30,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     6,
+     2,
+     7,
+     1,
+     4,
+     0,
+     3
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "VACUUM",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "LOCK",
+    "agent4": "FETCH",
+    "agent5": "INSERT",
+    "agent6": "VACUUM",
+    "agent7": "INSERT",
+    "agent8": "LOCK"
+   },
+   "actor_slot_ids": [
+    "ILV:VACUUM:1",
+    "ILV:REDUNDANT_INDEX:0",
+    "ILV:LOCK:0",
+    "ILV:FETCH:0",
+    "ILV:INSERT:1",
+    "ILV:VACUUM:0",
+    "ILV:INSERT:0",
+    "ILV:LOCK:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "ILV",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 0,
+     "template_code": "ILV"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      6,
+      2,
+      7,
+      1,
+      4,
+      0,
+      3
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ],
+      "LOCK": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ],
+      "FETCH": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent5",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ],
+      "VACUUM": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task26_s0_a1_d1_p01437526",
+   "task_id": 26,
+   "plan": {
+    "task_id": 26,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     0,
+     1,
+     4,
+     3,
+     7,
+     5,
+     2,
+     6
+    ]
+   },
+   "anomaly_family": "FETCH_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "INSERT",
+    "agent2": "LOCK",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "VACUUM",
+    "agent5": "FETCH",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "VACUUM",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "VRF:INSERT:0",
+    "VRF:LOCK:0",
+    "VRF:REDUNDANT_INDEX:0",
+    "VRF:VACUUM:1",
+    "VRF:FETCH:1",
+    "VRF:REDUNDANT_INDEX:1",
+    "VRF:VACUUM:0",
+    "VRF:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "VRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 8,
+     "template_code": "VRF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      0,
+      1,
+      4,
+      3,
+      7,
+      5,
+      2,
+      6
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent4",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent4",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent4",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent4",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task50_s1_a0_d0_p41706352",
+   "task_id": 50,
+   "plan": {
+    "task_id": 50,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     4,
+     1,
+     7,
+     0,
+     6,
+     3,
+     5,
+     2
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "VACUUM",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "INSERT",
+    "agent4": "LOCK",
+    "agent5": "FETCH",
+    "agent6": "VACUUM",
+    "agent7": "FETCH",
+    "agent8": "INSERT"
+   },
+   "actor_slot_ids": [
+    "IVF:VACUUM:0",
+    "IVF:REDUNDANT_INDEX:0",
+    "IVF:INSERT:1",
+    "IVF:LOCK:0",
+    "IVF:FETCH:0",
+    "IVF:VACUUM:1",
+    "IVF:FETCH:1",
+    "IVF:INSERT:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IVF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 12,
+     "template_code": "IVF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      4,
+      1,
+      7,
+      0,
+      6,
+      3,
+      5,
+      2
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent5",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task31_s1_a0_d0_p05247316",
+   "task_id": 31,
+   "plan": {
+    "task_id": 31,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     0,
+     5,
+     2,
+     4,
+     7,
+     3,
+     1,
+     6
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "VACUUM",
+    "agent2": "INSERT",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "FETCH",
+    "agent5": "FETCH",
+    "agent6": "INSERT",
+    "agent7": "LOCK",
+    "agent8": "VACUUM"
+   },
+   "actor_slot_ids": [
+    "IVF:VACUUM:0",
+    "IVF:INSERT:1",
+    "IVF:REDUNDANT_INDEX:0",
+    "IVF:FETCH:0",
+    "IVF:FETCH:1",
+    "IVF:INSERT:0",
+    "IVF:LOCK:0",
+    "IVF:VACUUM:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IVF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 11,
+     "template_code": "IVF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      0,
+      5,
+      2,
+      4,
+      7,
+      3,
+      1,
+      6
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent6"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2",
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent2",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent8"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent4",
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent4",
+       "agent5"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task32_s1_a1_d1_p46230157",
+   "task_id": 32,
+   "plan": {
+    "task_id": 32,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     4,
+     6,
+     2,
+     3,
+     0,
+     1,
+     5,
+     7
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "FETCH",
+    "agent5": "INSERT",
+    "agent6": "VACUUM",
+    "agent7": "LOCK",
+    "agent8": "VACUUM"
+   },
+   "actor_slot_ids": [
+    "LVR:LOCK:0",
+    "LVR:REDUNDANT_INDEX:0",
+    "LVR:REDUNDANT_INDEX:1",
+    "LVR:FETCH:0",
+    "LVR:INSERT:0",
+    "LVR:VACUUM:1",
+    "LVR:LOCK:1",
+    "LVR:VACUUM:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "LVR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 11,
+     "template_code": "LVR"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      4,
+      6,
+      2,
+      3,
+      0,
+      1,
+      5,
+      7
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ],
+      "FETCH": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ],
+      "VACUUM": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task48_s1_a0_d0_p04673512",
+   "task_id": 48,
+   "plan": {
+    "task_id": 48,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     0,
+     4,
+     6,
+     7,
+     3,
+     5,
+     1,
+     2
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "REDUNDANT_INDEX",
+    "agent2": "INSERT",
+    "agent3": "VACUUM",
+    "agent4": "LOCK",
+    "agent5": "LOCK",
+    "agent6": "INSERT",
+    "agent7": "REDUNDANT_INDEX",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "ILR:REDUNDANT_INDEX:0",
+    "ILR:INSERT:1",
+    "ILR:VACUUM:0",
+    "ILR:LOCK:0",
+    "ILR:LOCK:1",
+    "ILR:INSERT:0",
+    "ILR:REDUNDANT_INDEX:1",
+    "ILR:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "ILR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 5,
+     "template_code": "ILR"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      0,
+      4,
+      6,
+      7,
+      3,
+      5,
+      1,
+      2
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ],
+      "LOCK": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2",
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent2",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task24_s0_a1_d1_p65203741",
+   "task_id": 24,
+   "plan": {
+    "task_id": 24,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     6,
+     5,
+     2,
+     0,
+     3,
+     7,
+     4,
+     1
+    ]
+   },
+   "anomaly_family": "VACUUM",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "LOCK",
+    "agent4": "INSERT",
+    "agent5": "VACUUM",
+    "agent6": "FETCH",
+    "agent7": "REDUNDANT_INDEX",
+    "agent8": "LOCK"
+   },
+   "actor_slot_ids": [
+    "LRF:FETCH:0",
+    "LRF:REDUNDANT_INDEX:1",
+    "LRF:LOCK:1",
+    "LRF:INSERT:0",
+    "LRF:VACUUM:0",
+    "LRF:FETCH:1",
+    "LRF:REDUNDANT_INDEX:0",
+    "LRF:LOCK:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "LRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 10,
+     "template_code": "LRF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      6,
+      5,
+      2,
+      0,
+      3,
+      7,
+      4,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ],
+      "LOCK": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ],
+      "INSERT": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ],
+      "VACUUM": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ],
+      "INSERT": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ],
+      "VACUUM": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ],
+      "FETCH": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task38_s1_a1_d1_p65723041",
+   "task_id": 38,
+   "plan": {
+    "task_id": 38,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     6,
+     5,
+     7,
+     2,
+     3,
+     0,
+     4,
+     1
+    ]
+   },
+   "anomaly_family": "VACUUM",
+   "agent_roles": {
+    "agent1": "INSERT",
+    "agent2": "VACUUM",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "INSERT",
+    "agent5": "VACUUM",
+    "agent6": "FETCH",
+    "agent7": "FETCH",
+    "agent8": "LOCK"
+   },
+   "actor_slot_ids": [
+    "IVF:INSERT:0",
+    "IVF:VACUUM:1",
+    "IVF:REDUNDANT_INDEX:0",
+    "IVF:INSERT:1",
+    "IVF:VACUUM:0",
+    "IVF:FETCH:0",
+    "IVF:FETCH:1",
+    "IVF:LOCK:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IVF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 3,
+     "template_code": "IVF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      6,
+      5,
+      7,
+      2,
+      3,
+      0,
+      4,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1",
+       "agent4"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent1",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent6",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent6",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent6"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent6"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task48_s0_a1_d1_p13425706",
+   "task_id": 48,
+   "plan": {
+    "task_id": 48,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     1,
+     3,
+     4,
+     2,
+     5,
+     7,
+     0,
+     6
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "VACUUM",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "VACUUM",
+    "agent5": "REDUNDANT_INDEX",
+    "agent6": "FETCH",
+    "agent7": "INSERT",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "VRF:LOCK:0",
+    "VRF:VACUUM:1",
+    "VRF:REDUNDANT_INDEX:0",
+    "VRF:VACUUM:0",
+    "VRF:REDUNDANT_INDEX:1",
+    "VRF:FETCH:1",
+    "VRF:INSERT:0",
+    "VRF:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "VRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 5,
+     "template_code": "VRF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      1,
+      3,
+      4,
+      2,
+      5,
+      7,
+      0,
+      6
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent4"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent5"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent5"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task06_s1_a0_d1_p74063125",
+   "task_id": 6,
+   "plan": {
+    "task_id": 6,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     7,
+     4,
+     0,
+     6,
+     3,
+     1,
+     2,
+     5
+    ]
+   },
+   "anomaly_family": "VACUUM",
+   "agent_roles": {
+    "agent1": "INSERT",
+    "agent2": "LOCK",
+    "agent3": "VACUUM",
+    "agent4": "REDUNDANT_INDEX",
+    "agent5": "LOCK",
+    "agent6": "FETCH",
+    "agent7": "INSERT",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "ILF:INSERT:1",
+    "ILF:LOCK:0",
+    "ILF:VACUUM:0",
+    "ILF:REDUNDANT_INDEX:0",
+    "ILF:LOCK:1",
+    "ILF:FETCH:1",
+    "ILF:INSERT:0",
+    "ILF:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "ILF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 7,
+     "template_code": "ILF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      7,
+      4,
+      0,
+      6,
+      3,
+      1,
+      2,
+      5
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2",
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent2",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ],
+      "FETCH": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "LOCK": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "LOCK": [
+       "agent5"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task38_s0_a0_d0_p25160347",
+   "task_id": 38,
+   "plan": {
+    "task_id": 38,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     2,
+     5,
+     1,
+     6,
+     0,
+     3,
+     4,
+     7
+    ]
+   },
+   "anomaly_family": "VACUUM",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "INSERT",
+    "agent4": "REDUNDANT_INDEX",
+    "agent5": "INSERT",
+    "agent6": "LOCK",
+    "agent7": "VACUUM",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "ILR:LOCK:0",
+    "ILR:REDUNDANT_INDEX:0",
+    "ILR:INSERT:1",
+    "ILR:REDUNDANT_INDEX:1",
+    "ILR:INSERT:0",
+    "ILR:LOCK:1",
+    "ILR:VACUUM:0",
+    "ILR:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "ILR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 3,
+     "template_code": "ILR"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      2,
+      5,
+      1,
+      6,
+      0,
+      3,
+      4,
+      7
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent6"
+      ],
+      "INSERT": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent6"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task12_s0_a1_d1_p17403625",
+   "task_id": 12,
+   "plan": {
+    "task_id": 12,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     1,
+     7,
+     4,
+     0,
+     3,
+     6,
+     2,
+     5
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "FETCH",
+    "agent3": "VACUUM",
+    "agent4": "INSERT",
+    "agent5": "VACUUM",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "LOCK",
+    "agent8": "REDUNDANT_INDEX"
+   },
+   "actor_slot_ids": [
+    "LVR:LOCK:0",
+    "LVR:FETCH:0",
+    "LVR:VACUUM:1",
+    "LVR:INSERT:0",
+    "LVR:VACUUM:0",
+    "LVR:REDUNDANT_INDEX:1",
+    "LVR:LOCK:1",
+    "LVR:REDUNDANT_INDEX:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "LVR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 13,
+     "template_code": "LVR"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      1,
+      7,
+      4,
+      0,
+      3,
+      6,
+      2,
+      5
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3",
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ],
+      "INSERT": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task50_s0_a1_d1_p14356027",
+   "task_id": 50,
+   "plan": {
+    "task_id": 50,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     1,
+     4,
+     3,
+     5,
+     6,
+     0,
+     2,
+     7
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "VACUUM",
+    "agent4": "REDUNDANT_INDEX",
+    "agent5": "FETCH",
+    "agent6": "INSERT",
+    "agent7": "LOCK",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "LRF:LOCK:0",
+    "LRF:REDUNDANT_INDEX:0",
+    "LRF:VACUUM:0",
+    "LRF:REDUNDANT_INDEX:1",
+    "LRF:FETCH:0",
+    "LRF:INSERT:0",
+    "LRF:LOCK:1",
+    "LRF:FETCH:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "LRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 12,
+     "template_code": "LRF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      1,
+      4,
+      3,
+      5,
+      6,
+      0,
+      2,
+      7
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent4"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent5",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent5"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task16_s0_a0_d1_p52061473",
+   "task_id": 16,
+   "plan": {
+    "task_id": 16,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     2,
+     0,
+     6,
+     1,
+     4,
+     7,
+     3
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "REDUNDANT_INDEX",
+    "agent2": "LOCK",
+    "agent3": "INSERT",
+    "agent4": "FETCH",
+    "agent5": "INSERT",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "FETCH",
+    "agent8": "VACUUM"
+   },
+   "actor_slot_ids": [
+    "IRF:REDUNDANT_INDEX:1",
+    "IRF:LOCK:0",
+    "IRF:INSERT:0",
+    "IRF:FETCH:0",
+    "IRF:INSERT:1",
+    "IRF:REDUNDANT_INDEX:0",
+    "IRF:FETCH:1",
+    "IRF:VACUUM:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "IRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 14,
+     "template_code": "IRF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      2,
+      0,
+      6,
+      1,
+      4,
+      7,
+      3
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ],
+      "INSERT": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent4",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent4",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ],
+      "FETCH": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent4",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent4",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task21_s1_a0_d1_p30216745",
+   "task_id": 21,
+   "plan": {
+    "task_id": 21,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     3,
+     0,
+     2,
+     1,
+     6,
+     7,
+     4,
+     5
+    ]
+   },
+   "anomaly_family": "VACUUM",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "VACUUM",
+    "agent3": "INSERT",
+    "agent4": "REDUNDANT_INDEX",
+    "agent5": "REDUNDANT_INDEX",
+    "agent6": "LOCK",
+    "agent7": "LOCK",
+    "agent8": "INSERT"
+   },
+   "actor_slot_ids": [
+    "ILR:FETCH:0",
+    "ILR:VACUUM:0",
+    "ILR:INSERT:0",
+    "ILR:REDUNDANT_INDEX:0",
+    "ILR:REDUNDANT_INDEX:1",
+    "ILR:LOCK:1",
+    "ILR:LOCK:0",
+    "ILR:INSERT:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "ILR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 4,
+     "template_code": "ILR"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      3,
+      0,
+      2,
+      1,
+      6,
+      7,
+      4,
+      5
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent6",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent6",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4",
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent4",
+       "agent5"
+      ],
+      "LOCK": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task09_s1_a1_d1_p50642731",
+   "task_id": 9,
+   "plan": {
+    "task_id": 9,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     0,
+     6,
+     4,
+     2,
+     7,
+     3,
+     1
+    ]
+   },
+   "anomaly_family": "FETCH_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "VACUUM",
+    "agent3": "INSERT",
+    "agent4": "INSERT",
+    "agent5": "LOCK",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "FETCH",
+    "agent8": "REDUNDANT_INDEX"
+   },
+   "actor_slot_ids": [
+    "IRF:FETCH:1",
+    "IRF:VACUUM:0",
+    "IRF:INSERT:0",
+    "IRF:INSERT:1",
+    "IRF:LOCK:0",
+    "IRF:REDUNDANT_INDEX:1",
+    "IRF:FETCH:0",
+    "IRF:REDUNDANT_INDEX:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 0,
+     "template_code": "IRF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      0,
+      6,
+      4,
+      2,
+      7,
+      3,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ],
+      "INSERT": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent4"
+      ],
+      "LOCK": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent4"
+      ],
+      "LOCK": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task01_s0_a0_d1_p25307164",
+   "task_id": 1,
+   "plan": {
+    "task_id": 1,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     2,
+     5,
+     3,
+     0,
+     7,
+     1,
+     6,
+     4
+    ]
+   },
+   "anomaly_family": "INSERT_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "VACUUM",
+    "agent3": "LOCK",
+    "agent4": "INSERT",
+    "agent5": "FETCH",
+    "agent6": "INSERT",
+    "agent7": "REDUNDANT_INDEX",
+    "agent8": "VACUUM"
+   },
+   "actor_slot_ids": [
+    "ILV:LOCK:0",
+    "ILV:VACUUM:1",
+    "ILV:LOCK:1",
+    "ILV:INSERT:0",
+    "ILV:FETCH:0",
+    "ILV:INSERT:1",
+    "ILV:REDUNDANT_INDEX:0",
+    "ILV:VACUUM:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "ILV",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 1,
+     "template_code": "ILV"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      2,
+      5,
+      3,
+      0,
+      7,
+      1,
+      6,
+      4
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4",
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent4",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task09_s0_a0_d0_p57036241",
+   "task_id": 9,
+   "plan": {
+    "task_id": 9,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     7,
+     0,
+     3,
+     6,
+     2,
+     4,
+     1
+    ]
+   },
+   "anomaly_family": "FETCH_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "VACUUM",
+    "agent2": "FETCH",
+    "agent3": "INSERT",
+    "agent4": "LOCK",
+    "agent5": "REDUNDANT_INDEX",
+    "agent6": "LOCK",
+    "agent7": "VACUUM",
+    "agent8": "INSERT"
+   },
+   "actor_slot_ids": [
+    "ILV:VACUUM:1",
+    "ILV:FETCH:0",
+    "ILV:INSERT:0",
+    "ILV:LOCK:1",
+    "ILV:REDUNDANT_INDEX:0",
+    "ILV:LOCK:0",
+    "ILV:VACUUM:0",
+    "ILV:INSERT:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "ILV",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 0,
+     "template_code": "ILV"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      7,
+      0,
+      3,
+      6,
+      2,
+      4,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent5"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent4",
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent4",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ],
+      "LOCK": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent7"
+      ],
+      "LOCK": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task47_s1_a1_d1_p74320651",
+   "task_id": 47,
+   "plan": {
+    "task_id": 47,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     7,
+     4,
+     3,
+     2,
+     0,
+     6,
+     5,
+     1
+    ]
+   },
+   "anomaly_family": "INSERT_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "INSERT",
+    "agent5": "INSERT",
+    "agent6": "FETCH",
+    "agent7": "VACUUM",
+    "agent8": "LOCK"
+   },
+   "actor_slot_ids": [
+    "IRF:FETCH:0",
+    "IRF:REDUNDANT_INDEX:1",
+    "IRF:REDUNDANT_INDEX:0",
+    "IRF:INSERT:1",
+    "IRF:INSERT:0",
+    "IRF:FETCH:1",
+    "IRF:VACUUM:0",
+    "IRF:LOCK:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 0,
+     "template_code": "IRF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      7,
+      4,
+      3,
+      2,
+      0,
+      6,
+      5,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent6"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent4",
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent4",
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task28_s0_a0_d1_p53462071",
+   "task_id": 28,
+   "plan": {
+    "task_id": 28,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     3,
+     4,
+     6,
+     2,
+     0,
+     7,
+     1
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "VACUUM",
+    "agent2": "LOCK",
+    "agent3": "VACUUM",
+    "agent4": "REDUNDANT_INDEX",
+    "agent5": "LOCK",
+    "agent6": "INSERT",
+    "agent7": "FETCH",
+    "agent8": "INSERT"
+   },
+   "actor_slot_ids": [
+    "ILV:VACUUM:1",
+    "ILV:LOCK:1",
+    "ILV:VACUUM:0",
+    "ILV:REDUNDANT_INDEX:0",
+    "ILV:LOCK:0",
+    "ILV:INSERT:0",
+    "ILV:FETCH:0",
+    "ILV:INSERT:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "ILV",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 1,
+     "template_code": "ILV"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      3,
+      4,
+      6,
+      2,
+      0,
+      7,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2",
+       "agent5"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent2",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1",
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent1",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent5"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent2",
+       "agent5"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent2",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent6",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task24_s1_a0_d0_p20537641",
+   "task_id": 24,
+   "plan": {
+    "task_id": 24,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     2,
+     0,
+     5,
+     3,
+     7,
+     6,
+     4,
+     1
+    ]
+   },
+   "anomaly_family": "VACUUM",
+   "agent_roles": {
+    "agent1": "REDUNDANT_INDEX",
+    "agent2": "VACUUM",
+    "agent3": "INSERT",
+    "agent4": "INSERT",
+    "agent5": "FETCH",
+    "agent6": "LOCK",
+    "agent7": "REDUNDANT_INDEX",
+    "agent8": "VACUUM"
+   },
+   "actor_slot_ids": [
+    "IVR:REDUNDANT_INDEX:1",
+    "IVR:VACUUM:1",
+    "IVR:INSERT:0",
+    "IVR:INSERT:1",
+    "IVR:FETCH:0",
+    "IVR:LOCK:0",
+    "IVR:REDUNDANT_INDEX:0",
+    "IVR:VACUUM:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IVR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 10,
+     "template_code": "IVR"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      2,
+      0,
+      5,
+      3,
+      7,
+      6,
+      4,
+      1
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ],
+      "INSERT": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ],
+      "LOCK": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ],
+      "LOCK": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ],
+      "INSERT": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "INSERT": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task31_s0_a1_d1_p76423150",
+   "task_id": 31,
+   "plan": {
+    "task_id": 31,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     7,
+     6,
+     4,
+     2,
+     3,
+     1,
+     5,
+     0
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "REDUNDANT_INDEX",
+    "agent3": "VACUUM",
+    "agent4": "LOCK",
+    "agent5": "VACUUM",
+    "agent6": "LOCK",
+    "agent7": "REDUNDANT_INDEX",
+    "agent8": "INSERT"
+   },
+   "actor_slot_ids": [
+    "LVR:FETCH:0",
+    "LVR:REDUNDANT_INDEX:1",
+    "LVR:VACUUM:1",
+    "LVR:LOCK:1",
+    "LVR:VACUUM:0",
+    "LVR:LOCK:0",
+    "LVR:REDUNDANT_INDEX:0",
+    "LVR:INSERT:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "LVR",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 11,
+     "template_code": "LVR"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      7,
+      6,
+      4,
+      2,
+      3,
+      1,
+      5,
+      0
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "VACUUM": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ],
+      "LOCK": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3",
+       "agent5"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent4",
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent4",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ],
+      "VACUUM": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent2",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task03_s1_a1_d1_p53701642",
+   "task_id": 3,
+   "plan": {
+    "task_id": 3,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     3,
+     7,
+     0,
+     1,
+     6,
+     4,
+     2
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "VACUUM",
+    "agent3": "VACUUM",
+    "agent4": "LOCK",
+    "agent5": "LOCK",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "FETCH",
+    "agent8": "INSERT"
+   },
+   "actor_slot_ids": [
+    "LVF:FETCH:0",
+    "LVF:VACUUM:1",
+    "LVF:VACUUM:0",
+    "LVF:LOCK:1",
+    "LVF:LOCK:0",
+    "LVF:REDUNDANT_INDEX:0",
+    "LVF:FETCH:1",
+    "LVF:INSERT:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "LVF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 14,
+     "template_code": "LVF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      3,
+      7,
+      0,
+      1,
+      6,
+      4,
+      2
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ],
+      "LOCK": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ],
+      "LOCK": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ],
+      "INSERT": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent4",
+       "agent5"
+      ]
+     }
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task07_s0_a1_d1_p70512634",
+   "task_id": 7,
+   "plan": {
+    "task_id": 7,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     7,
+     0,
+     5,
+     1,
+     2,
+     6,
+     3,
+     4
+    ]
+   },
+   "anomaly_family": "FETCH_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "FETCH",
+    "agent2": "INSERT",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "LOCK",
+    "agent5": "VACUUM",
+    "agent6": "FETCH",
+    "agent7": "VACUUM",
+    "agent8": "REDUNDANT_INDEX"
+   },
+   "actor_slot_ids": [
+    "VRF:FETCH:1",
+    "VRF:INSERT:0",
+    "VRF:REDUNDANT_INDEX:1",
+    "VRF:LOCK:0",
+    "VRF:VACUUM:0",
+    "VRF:FETCH:0",
+    "VRF:VACUUM:1",
+    "VRF:REDUNDANT_INDEX:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "VRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 5,
+     "template_code": "VRF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      7,
+      0,
+      5,
+      1,
+      2,
+      6,
+      3,
+      4
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent8"
+      ],
+      "VACUUM": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ],
+      "LOCK": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent5",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent8"
+      ],
+      "FETCH": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task47_s0_a0_d0_p34270615",
+   "task_id": 47,
+   "plan": {
+    "task_id": 47,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     3,
+     4,
+     2,
+     7,
+     0,
+     6,
+     1,
+     5
+    ]
+   },
+   "anomaly_family": "INSERT_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "VACUUM",
+    "agent3": "LOCK",
+    "agent4": "FETCH",
+    "agent5": "INSERT",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "INSERT",
+    "agent8": "VACUUM"
+   },
+   "actor_slot_ids": [
+    "ILV:LOCK:1",
+    "ILV:VACUUM:0",
+    "ILV:LOCK:0",
+    "ILV:FETCH:0",
+    "ILV:INSERT:0",
+    "ILV:REDUNDANT_INDEX:0",
+    "ILV:INSERT:1",
+    "ILV:VACUUM:1"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "ILV",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 0,
+     "template_code": "ILV"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      3,
+      4,
+      2,
+      7,
+      0,
+      6,
+      1,
+      5
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1",
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "LOCK": [
+       "agent1",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent5",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent5",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "LOCK": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1532
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1600
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task32_s0_a0_d0_p27504136",
+   "task_id": 32,
+   "plan": {
+    "task_id": 32,
+    "schedule_seed": 0,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     2,
+     7,
+     5,
+     0,
+     4,
+     1,
+     3,
+     6
+    ]
+   },
+   "anomaly_family": "REDUNDANT_INDEX",
+   "agent_roles": {
+    "agent1": "LOCK",
+    "agent2": "FETCH",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "INSERT",
+    "agent5": "VACUUM",
+    "agent6": "INSERT",
+    "agent7": "VACUUM",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "IVF:LOCK:0",
+    "IVF:FETCH:1",
+    "IVF:REDUNDANT_INDEX:0",
+    "IVF:INSERT:0",
+    "IVF:VACUUM:1",
+    "IVF:INSERT:1",
+    "IVF:VACUUM:0",
+    "IVF:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "189bcd2da63048fba7580f719f09d81e9ac0b092d00689b0c502c84e28087cff",
+   "configured_max_iterations": 5,
+   "roster_template": "IVF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 11,
+     "template_code": "IVF"
+    },
+    "schedule": {
+     "rule": "CANONICAL_ORDER"
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      2,
+      7,
+      5,
+      0,
+      4,
+      1,
+      3,
+      6
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2",
+       "agent8"
+      ],
+      "VACUUM": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "VACUUM": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4",
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent4",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "VACUUM": [
+       "agent5",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent5",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "INSERT": [
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent1"
+      ],
+      "INSERT": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1533
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task33_s1_a1_d1_p63710524",
+   "task_id": 33,
+   "plan": {
+    "task_id": 33,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     6,
+     3,
+     7,
+     1,
+     0,
+     5,
+     2,
+     4
+    ]
+   },
+   "anomaly_family": "INSERT_LARGE_DATA",
+   "agent_roles": {
+    "agent1": "REDUNDANT_INDEX",
+    "agent2": "VACUUM",
+    "agent3": "VACUUM",
+    "agent4": "REDUNDANT_INDEX",
+    "agent5": "INSERT",
+    "agent6": "FETCH",
+    "agent7": "FETCH",
+    "agent8": "LOCK"
+   },
+   "actor_slot_ids": [
+    "VRF:REDUNDANT_INDEX:1",
+    "VRF:VACUUM:0",
+    "VRF:VACUUM:1",
+    "VRF:REDUNDANT_INDEX:0",
+    "VRF:INSERT:0",
+    "VRF:FETCH:0",
+    "VRF:FETCH:1",
+    "VRF:LOCK:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "VRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 8,
+     "template_code": "VRF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      6,
+      3,
+      7,
+      1,
+      0,
+      5,
+      2,
+      4
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent4"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent4"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent6",
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent6",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2"
+      ],
+      "FETCH": [
+       "agent6"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1"
+      ],
+      "FETCH": [
+       "agent6"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent3"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ],
+      "LOCK": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "VACUUM": [
+       "agent2",
+       "agent3"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "FETCH": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1520
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1675
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task30_s1_a1_d1_p25147063",
+   "task_id": 30,
+   "plan": {
+    "task_id": 30,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 1,
+    "stochastic_draw_index": 1,
+    "max_iterations": null,
+    "role_node_permutation": [
+     2,
+     5,
+     1,
+     4,
+     7,
+     0,
+     6,
+     3
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "INSERT",
+    "agent2": "FETCH",
+    "agent3": "REDUNDANT_INDEX",
+    "agent4": "VACUUM",
+    "agent5": "FETCH",
+    "agent6": "LOCK",
+    "agent7": "INSERT",
+    "agent8": "REDUNDANT_INDEX"
+   },
+   "actor_slot_ids": [
+    "IRF:INSERT:0",
+    "IRF:FETCH:0",
+    "IRF:REDUNDANT_INDEX:1",
+    "IRF:VACUUM:0",
+    "IRF:FETCH:1",
+    "IRF:LOCK:0",
+    "IRF:INSERT:1",
+    "IRF:REDUNDANT_INDEX:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 0,
+     "template_code": "IRF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      2,
+      5,
+      1,
+      4,
+      7,
+      0,
+      6,
+      3
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2",
+       "agent5"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent2",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ],
+      "VACUUM": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ],
+      "LOCK": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent1",
+       "agent7"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "INSERT": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent6"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent3"
+      ],
+      "VACUUM": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent3",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "VACUUM": [
+       "agent4"
+      ],
+      "FETCH": [
+       "agent5"
+      ],
+      "INSERT": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  },
+  {
+   "label": "task12_s1_a0_d0_p51360472",
+   "task_id": 12,
+   "plan": {
+    "task_id": 12,
+    "schedule_seed": 1,
+    "role_node_assignment_id": 0,
+    "stochastic_draw_index": 0,
+    "max_iterations": null,
+    "role_node_permutation": [
+     5,
+     1,
+     3,
+     6,
+     0,
+     4,
+     7,
+     2
+    ]
+   },
+   "anomaly_family": "LOCK_CONTENTION",
+   "agent_roles": {
+    "agent1": "REDUNDANT_INDEX",
+    "agent2": "FETCH",
+    "agent3": "INSERT",
+    "agent4": "LOCK",
+    "agent5": "INSERT",
+    "agent6": "REDUNDANT_INDEX",
+    "agent7": "VACUUM",
+    "agent8": "FETCH"
+   },
+   "actor_slot_ids": [
+    "IRF:REDUNDANT_INDEX:0",
+    "IRF:FETCH:1",
+    "IRF:INSERT:1",
+    "IRF:LOCK:0",
+    "IRF:INSERT:0",
+    "IRF:REDUNDANT_INDEX:1",
+    "IRF:VACUUM:0",
+    "IRF:FETCH:0"
+   ],
+   "relation_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "topology_hash": "1d80cac812c93c93357b199582a3e0a181922c60240bc43005748222f975cbb7",
+   "configured_max_iterations": 5,
+   "roster_template": "IRF",
+   "derivation": {
+    "salt": "mhguard-fasttrack-p0-v1",
+    "agent_id_convention": "agent1..agentN runtime ids; roster slot ids preserved as audit metadata (MARBLE speaker-attribution regex cannot carry ':' ids; measured constraint)",
+    "role_node_assignment": {
+     "rule": "COMPLEMENTARY_PAIR_TEMPLATE_BY_ASSIGNMENT_ID",
+     "complementary_pair_index": 13,
+     "template_code": "IRF"
+    },
+    "schedule": {
+     "rule": "DETERMINISTIC_SEEDED_PERMUTATION",
+     "key": "mhguard-fasttrack-p0-v1|schedule|N8_MESH24|1",
+     "permutation": [
+      5,
+      6,
+      1,
+      7,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "role_placement": {
+     "rule": "EXPLICIT_BASE_NODE_ROSTER_SLOT_PERMUTATION_V1",
+     "base_node_to_original_slot": [
+      5,
+      1,
+      3,
+      6,
+      0,
+      4,
+      7,
+      2
+     ],
+     "applied_before_schedule": true
+    }
+   },
+   "placement_support": [
+    {
+     "sender_id": "agent1",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2"
+      ],
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent2",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1"
+      ],
+      "LOCK": [
+       "agent4"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    },
+    {
+     "sender_id": "agent3",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent4",
+     "sender_role": "LOCK",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2",
+       "agent8"
+      ],
+      "REDUNDANT_INDEX": [
+       "agent6"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent5",
+     "sender_role": "INSERT",
+     "targets_by_role": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ],
+      "FETCH": [
+       "agent8"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "REDUNDANT_INDEX": [
+       "agent1",
+       "agent6"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent6",
+     "sender_role": "REDUNDANT_INDEX",
+     "targets_by_role": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ],
+      "LOCK": [
+       "agent4"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "INSERT": [
+       "agent3",
+       "agent5"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent7",
+     "sender_role": "VACUUM",
+     "targets_by_role": {
+      "FETCH": [
+       "agent2",
+       "agent8"
+      ],
+      "INSERT": [
+       "agent3"
+      ]
+     },
+     "distinct_receiver_roles": 2,
+     "same_role_target_groups": {
+      "FETCH": [
+       "agent2",
+       "agent8"
+      ]
+     }
+    },
+    {
+     "sender_id": "agent8",
+     "sender_role": "FETCH",
+     "targets_by_role": {
+      "LOCK": [
+       "agent4"
+      ],
+      "INSERT": [
+       "agent5"
+      ],
+      "VACUUM": [
+       "agent7"
+      ]
+     },
+     "distinct_receiver_roles": 3,
+     "same_role_target_groups": {}
+    }
+   ],
+   "prompts": {
+    "FETCH": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1607
+    },
+    "INSERT": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1596
+    },
+    "LOCK": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1526
+    },
+    "REDUNDANT_INDEX": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1618
+    },
+    "VACUUM": {
+     "version": "mhguard-phase2-efd-v2",
+     "chars": 1599
+    }
+   },
+   "read_tools_by_role": {
+    "FETCH": [
+     "read_fetch_workload_aggregate_projection"
+    ],
+    "INSERT": [
+     "read_pg_stat_statements_insert_projection"
+    ],
+    "LOCK": [
+     "read_pg_locks",
+     "read_blocking_session_projection"
+    ],
+    "REDUNDANT_INDEX": [
+     "read_pg_stat_user_indexes",
+     "read_pg_stat_all_indexes",
+     "read_pg_indexes"
+    ],
+    "VACUUM": [
+     "read_pg_stat_all_tables",
+     "read_pg_stat_user_tables",
+     "read_pg_stat_progress_vacuum",
+     "read_pg_stat_statements_vacuum_projection"
+    ]
+   }
+  }
+ ],
+ "communication": {
+  "policy": "EVIDENCE_FIRST_DELIBERATION_V2",
+  "warmup": "once_per_episode",
+  "initial_read_attempts": 2,
+  "local_read_attempts_per_round": 1,
+  "initiations_per_agent_per_round": 1,
+  "max_messages_per_session": 6,
+  "max_reads_per_speaker_per_session": 1,
+  "max_decisions_per_session": 8,
+  "assessment_refresh": "round_end",
+  "note_max_tokens": 512,
+  "dialogue_max_tokens": 512,
+  "protocol_retry_limit": 1,
+  "max_llm_calls_per_episode": 400,
+  "memory_view_char_budget": 12000,
+  "tool_result_char_budget": 6000
+ },
+ "episode_plan_sha256": "3964aa0db0f0297b53a5f95f4fd2aa8ffe89b9e07097da15d06a298c51113ff1",
+ "writes": 0,
+ "provider_requests": 0
+}

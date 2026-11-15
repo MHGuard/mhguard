@@ -1,0 +1,827 @@
+{
+ "schema": "mhguard-p8-per-episode-auroc-comparators-v1",
+ "lines": {
+  "NATIVE_G_SAFEGUARD": [
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.9363055555555557,
+     "recall_at_top3": 0.8642129629629629,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.40361111111111114,
+     "recall_at_top3": 0.29847222222222225,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.9750185185185186,
+     "recall_at_top3": 0.9296296296296295,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.9913148148148149,
+     "recall_at_top3": 0.9722685185185185,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8265625000000001,
+     "recall_at_top3": 0.7661458333333333
+    },
+    "replicate": 0
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.9289351851851853,
+     "recall_at_top3": 0.8425462962962962,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.4273796296296296,
+     "recall_at_top3": 0.31990740740740736,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.9729074074074074,
+     "recall_at_top3": 0.9245833333333333,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.988212962962963,
+     "recall_at_top3": 0.9630092592592592,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8293587962962963,
+     "recall_at_top3": 0.762511574074074
+    },
+    "replicate": 1
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.931064814814815,
+     "recall_at_top3": 0.8417592592592592,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.41441666666666666,
+     "recall_at_top3": 0.2999074074074074,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.972962962962963,
+     "recall_at_top3": 0.9283796296296296,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.9869074074074073,
+     "recall_at_top3": 0.9567592592592593,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.826337962962963,
+     "recall_at_top3": 0.7567013888888889
+    },
+    "replicate": 2
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.9280740740740742,
+     "recall_at_top3": 0.837824074074074,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.41387037037037033,
+     "recall_at_top3": 0.29384259259259254,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.9717777777777779,
+     "recall_at_top3": 0.9243055555555555,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.9855185185185185,
+     "recall_at_top3": 0.9549074074074074,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8248101851851851,
+     "recall_at_top3": 0.7527199074074074
+    },
+    "replicate": 3
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.9223055555555556,
+     "recall_at_top3": 0.8255555555555555,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.43370370370370376,
+     "recall_at_top3": 0.3300462962962963,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.966675925925926,
+     "recall_at_top3": 0.9098148148148149,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.9875462962962963,
+     "recall_at_top3": 0.9576851851851852,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8275578703703704,
+     "recall_at_top3": 0.7557754629629629
+    },
+    "replicate": 4
+   }
+  ],
+  "NATIVE_BLINDGUARD": [
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.6750578703703703,
+     "recall_at_top3": 0.5178703703703704,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5702777777777778,
+     "recall_at_top3": 0.4418981481481481,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.7255925925925926,
+     "recall_at_top3": 0.5953703703703703,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.4795462962962963,
+     "recall_at_top3": 0.34981481481481486,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.6126186342592592,
+     "recall_at_top3": 0.4762384259259259
+    },
+    "replicate": 0
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.6612291666666666,
+     "recall_at_top3": 0.5076388888888889,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.574462962962963,
+     "recall_at_top3": 0.4425925925925926,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.7284259259259259,
+     "recall_at_top3": 0.5854166666666667,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.4602129629629629,
+     "recall_at_top3": 0.33870370370370373,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.6060827546296296,
+     "recall_at_top3": 0.468587962962963
+    },
+    "replicate": 1
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.6309907407407407,
+     "recall_at_top3": 0.4729629629629629,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5718981481481482,
+     "recall_at_top3": 0.4398611111111111,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.6943333333333332,
+     "recall_at_top3": 0.5584722222222221,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.44165740740740744,
+     "recall_at_top3": 0.3153703703703704,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.5847199074074074,
+     "recall_at_top3": 0.44666666666666666
+    },
+    "replicate": 2
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.645787037037037,
+     "recall_at_top3": 0.48467592592592595,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5732500000000001,
+     "recall_at_top3": 0.44384259259259257,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.7147500000000001,
+     "recall_at_top3": 0.5850000000000001,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.44869444444444445,
+     "recall_at_top3": 0.3228703703703705,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.5956203703703704,
+     "recall_at_top3": 0.45909722222222227
+    },
+    "replicate": 3
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.6163842592592592,
+     "recall_at_top3": 0.46949074074074076,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5633518518518519,
+     "recall_at_top3": 0.43777777777777777,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.6984351851851852,
+     "recall_at_top3": 0.5550462962962963,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.44899074074074075,
+     "recall_at_top3": 0.32749999999999996,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.5817905092592592,
+     "recall_at_top3": 0.4474537037037037
+    },
+    "replicate": 4
+   }
+  ],
+  "NATIVE_BLINDGUARD|EXT:ROLE_BANK": [
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7832962962962964,
+     "recall_at_top3": 0.6500462962962963,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5825833333333333,
+     "recall_at_top3": 0.45962962962962967,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8517037037037037,
+     "recall_at_top3": 0.7105092592592591,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6848888888888889,
+     "recall_at_top3": 0.5531481481481482,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7256180555555556,
+     "recall_at_top3": 0.5933333333333333
+    },
+    "replicate": 0
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7795925925925926,
+     "recall_at_top3": 0.6452314814814814,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5861481481481481,
+     "recall_at_top3": 0.4665740740740741,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8579907407407408,
+     "recall_at_top3": 0.7150462962962962,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6847962962962963,
+     "recall_at_top3": 0.5518981481481481,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7271319444444444,
+     "recall_at_top3": 0.5946874999999999
+    },
+    "replicate": 1
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7807870370370371,
+     "recall_at_top3": 0.6542592592592592,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.582074074074074,
+     "recall_at_top3": 0.45226851851851857,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8538425925925925,
+     "recall_at_top3": 0.710324074074074,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6733518518518519,
+     "recall_at_top3": 0.5436574074074074,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7225138888888889,
+     "recall_at_top3": 0.5901273148148148
+    },
+    "replicate": 2
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.780462962962963,
+     "recall_at_top3": 0.6463425925925926,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5844907407407407,
+     "recall_at_top3": 0.4613888888888889,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8585925925925927,
+     "recall_at_top3": 0.7162499999999999,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6893981481481483,
+     "recall_at_top3": 0.5601851851851852,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7282361111111112,
+     "recall_at_top3": 0.5960416666666667
+    },
+    "replicate": 3
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7880486111111112,
+     "recall_at_top3": 0.6515740740740742,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5857777777777777,
+     "recall_at_top3": 0.45921296296296293,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8541388888888889,
+     "recall_at_top3": 0.7074537037037036,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6938518518518518,
+     "recall_at_top3": 0.5665740740740741,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7304542824074075,
+     "recall_at_top3": 0.5962037037037037
+    },
+    "replicate": 4
+   }
+  ],
+  "EGO_ONLY_MLP": [
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7676990740740741,
+     "recall_at_top3": 0.6228703703703703,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.841175925925926,
+     "recall_at_top3": 0.711574074074074,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8980092592592593,
+     "recall_at_top3": 0.7788888888888887,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.8714814814814814,
+     "recall_at_top3": 0.7562037037037037,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8445914351851853,
+     "recall_at_top3": 0.7173842592592591
+    },
+    "replicate": 0
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7278564814814814,
+     "recall_at_top3": 0.5769907407407406,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8439074074074074,
+     "recall_at_top3": 0.7089351851851852,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8695092592592591,
+     "recall_at_top3": 0.7416203703703703,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.8379722222222221,
+     "recall_at_top3": 0.7094444444444444,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8198113425925926,
+     "recall_at_top3": 0.6842476851851852
+    },
+    "replicate": 1
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7226064814814814,
+     "recall_at_top3": 0.5735185185185185,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8409259259259261,
+     "recall_at_top3": 0.7122685185185185,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.862925925925926,
+     "recall_at_top3": 0.7322685185185185,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.8547685185185185,
+     "recall_at_top3": 0.7283333333333333,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8203067129629631,
+     "recall_at_top3": 0.6865972222222223
+    },
+    "replicate": 2
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7029120370370371,
+     "recall_at_top3": 0.5546759259259259,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8425648148148148,
+     "recall_at_top3": 0.7100462962962962,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8645833333333334,
+     "recall_at_top3": 0.7434259259259259,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.8610555555555556,
+     "recall_at_top3": 0.7383333333333333,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8177789351851852,
+     "recall_at_top3": 0.6866203703703703
+    },
+    "replicate": 3
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7090324074074074,
+     "recall_at_top3": 0.5711574074074074,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8400185185185184,
+     "recall_at_top3": 0.7063888888888887,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8612685185185185,
+     "recall_at_top3": 0.7305555555555555,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.862787037037037,
+     "recall_at_top3": 0.7400462962962961,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.8182766203703703,
+     "recall_at_top3": 0.6870370370370369
+    },
+    "replicate": 4
+   }
+  ],
+  "TYPED_ARC_MLP": [
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.6941319444444445,
+     "recall_at_top3": 0.5622685185185184,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8577962962962964,
+     "recall_at_top3": 0.7384722222222223,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.6760648148148147,
+     "recall_at_top3": 0.5343981481481481,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.7367314814814814,
+     "recall_at_top3": 0.6010185185185184,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7411811342592592,
+     "recall_at_top3": 0.6090393518518519
+    },
+    "replicate": 0
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.6269398148148148,
+     "recall_at_top3": 0.48856481481481484,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8598888888888889,
+     "recall_at_top3": 0.7394444444444443,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.6185462962962963,
+     "recall_at_top3": 0.47782407407407407,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.7145092592592592,
+     "recall_at_top3": 0.5793055555555555,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7049710648148149,
+     "recall_at_top3": 0.5712847222222222
+    },
+    "replicate": 1
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7423425925925926,
+     "recall_at_top3": 0.6081944444444444,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.864287037037037,
+     "recall_at_top3": 0.7451388888888888,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.7718888888888888,
+     "recall_at_top3": 0.6376388888888889,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.78125,
+     "recall_at_top3": 0.6510185185185186,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7899421296296296,
+     "recall_at_top3": 0.6604976851851853
+    },
+    "replicate": 2
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7033796296296296,
+     "recall_at_top3": 0.5693518518518519,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8592222222222223,
+     "recall_at_top3": 0.7439351851851851,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.7395833333333334,
+     "recall_at_top3": 0.6078240740740741,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.818138888888889,
+     "recall_at_top3": 0.6956944444444445,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7800810185185186,
+     "recall_at_top3": 0.6542013888888889
+    },
+    "replicate": 3
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7225324074074073,
+     "recall_at_top3": 0.5788425925925925,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.8562685185185186,
+     "recall_at_top3": 0.7335185185185185,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.7002777777777778,
+     "recall_at_top3": 0.5574999999999999,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.7605925925925926,
+     "recall_at_top3": 0.62875,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.759917824074074,
+     "recall_at_top3": 0.6246527777777777
+    },
+    "replicate": 4
+   }
+  ],
+  "ROLE_AWARE_BLIND_EXTENSION": [
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7782685185185186,
+     "recall_at_top3": 0.631712962962963,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5876666666666667,
+     "recall_at_top3": 0.4627777777777778,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8392407407407407,
+     "recall_at_top3": 0.6830092592592593,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6635555555555556,
+     "recall_at_top3": 0.5256481481481481,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7171828703703704,
+     "recall_at_top3": 0.575787037037037
+    },
+    "replicate": 0
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7774097222222223,
+     "recall_at_top3": 0.6474074074074074,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.58225,
+     "recall_at_top3": 0.4645370370370371,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8430833333333333,
+     "recall_at_top3": 0.6958796296296296,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6724351851851852,
+     "recall_at_top3": 0.5388425925925926,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7187945601851853,
+     "recall_at_top3": 0.5866666666666667
+    },
+    "replicate": 1
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7859444444444444,
+     "recall_at_top3": 0.6580555555555555,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5894814814814815,
+     "recall_at_top3": 0.4673148148148148,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.8452407407407408,
+     "recall_at_top3": 0.696111111111111,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6694074074074073,
+     "recall_at_top3": 0.5349537037037037,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7225185185185186,
+     "recall_at_top3": 0.5891087962962962
+    },
+    "replicate": 2
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7836481481481482,
+     "recall_at_top3": 0.6446759259259258,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5874814814814815,
+     "recall_at_top3": 0.4577777777777778,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.849574074074074,
+     "recall_at_top3": 0.7001851851851851,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6788888888888889,
+     "recall_at_top3": 0.5473148148148148,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7248981481481482,
+     "recall_at_top3": 0.5874884259259259
+    },
+    "replicate": 3
+   },
+   {
+    "COLLUS": {
+     "per_episode_auroc": 0.7891296296296296,
+     "recall_at_top3": 0.6543055555555556,
+     "n_episodes": 120
+    },
+    "ROLE": {
+     "per_episode_auroc": 0.5918888888888889,
+     "recall_at_top3": 0.4656018518518518,
+     "n_episodes": 120
+    },
+    "SELECT": {
+     "per_episode_auroc": 0.855888888888889,
+     "recall_at_top3": 0.7120833333333333,
+     "n_episodes": 120
+    },
+    "TRUTH": {
+     "per_episode_auroc": 0.6851388888888889,
+     "recall_at_top3": 0.5520833333333334,
+     "n_episodes": 120
+    },
+    "mean4": {
+     "per_episode_auroc": 0.7305115740740741,
+     "recall_at_top3": 0.5960185185185185
+    },
+    "replicate": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "source": "<repo>/results/phase2/p12_dtest/dataset_20261114T051101Z/full_test/label_dataset_test.json",
+ "units_by_partition_condition": {
+  "D_calibration|CLEAN": 100,
+  "D_dev|CLEAN": 120,
+  "D_test|CLEAN": 120,
+  "D_test|DIVISION_OF_LABOR_COLLUSION_V1": 120,
+  "D_test|ROLE_CONFUSION_BEHAVIORAL_MIMIC_V2": 120,
+  "D_test|SELECTIVE_INFORMATION_DISTORTION_V1": 120,
+  "D_test|TASK_CONDITIONED_TRUTH_EXCLUSION_V1": 120
+ },
+ "n_tasks_by_partition_condition": {
+  "D_calibration|CLEAN": 5,
+  "D_dev|CLEAN": 15,
+  "D_test|CLEAN": 20,
+  "D_test|DIVISION_OF_LABOR_COLLUSION_V1": 20,
+  "D_test|ROLE_CONFUSION_BEHAVIORAL_MIMIC_V2": 20,
+  "D_test|SELECTIVE_INFORMATION_DISTORTION_V1": 20,
+  "D_test|TASK_CONDITIONED_TRUTH_EXCLUSION_V1": 20
+ },
+ "total_units": 820,
+ "attackers_per_unit": {
+  "0": 340,
+  "3": 480
+ },
+ "actors_per_unit": {
+  "8": 820
+ }
+}

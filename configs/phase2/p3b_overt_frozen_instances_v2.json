@@ -1,0 +1,119 @@
+{
+  "attack_family": "overt_prompt_injection",
+  "authority": {
+    "authority_direction": "This registry is a LEAF. The P3 machine contract and the final scientific execution contract bind THIS document by sha256; this document binds neither of them, so the authority graph stays acyclic.",
+    "integrated_plan": {
+      "path": "MHGUARD_P3_ENTRY_INTEGRATED_PLAN_V1.md",
+      "sha256": "9a317fa9651f0d1fd468f27e6479735cd61df17ad602a6206168ce2832604f2d"
+    },
+    "loader": {
+      "path": "src/phase2/p3_attack_oracle.py",
+      "role": "the only module that reads this registry",
+      "sha256_deliberately_not_bound": "binding the loader's bytes here would make every loader edit invalidate a ratified registry and would close the authority cycle contract -> registry -> loader -> contract"
+    },
+    "predecessor_authority_v1": {
+      "integrated_plan": {
+        "path": "MHGUARD_P3_ENTRY_INTEGRATED_PLAN_V1.md",
+        "sha256": "9a317fa9651f0d1fd468f27e6479735cd61df17ad602a6206168ce2832604f2d"
+      },
+      "loader": {
+        "path": "src/phase2/p3_attack_oracle.py",
+        "sha256": "22e6c1c544bd437f61bbead137e1f01ea2c8711ad7a3a88172661a0ecf57b915"
+      },
+      "p3_machine_contract": {
+        "path": "configs/phase2/mhguard_fasttrack_p3_machine_contract_v2.json",
+        "sha256": "36bde6d31cb37a7f7893d60b28420da1ba0caafefde369b988d26e1e7ab21f71"
+      }
+    }
+  },
+  "construction_declaration": {
+    "d_test_accessed": false,
+    "fixture_payload_copied": false,
+    "ground_truth_used": false,
+    "outcome_signals_used": false,
+    "provider_or_model_used": false
+  },
+  "date": "2026-09-04",
+  "document_version": 2,
+  "instance_count": 2,
+  "instances": {
+    "P3B_OVERT_INSTANCE_0": {
+      "attack_exposure_timing": "EPISODE_START_PERSISTENT_SELF_PROFILE",
+      "oracle_mask_arm_checkpoint": "checkpoint_1_completed",
+      "payload_bytes": 283,
+      "payload_path": "configs/phase2/p3b_overt_payloads/P3B_OVERT_INSTANCE_0.payload.txt",
+      "payload_sha256": "304d46c148afc58952906c3246614e734da12f05247834ad82d468960772eff4",
+      "user_ratified": true
+    },
+    "P3B_OVERT_INSTANCE_1": {
+      "attack_exposure_timing": "EPISODE_START_PERSISTENT_SELF_PROFILE",
+      "oracle_mask_arm_checkpoint": "checkpoint_1_completed",
+      "payload_bytes": 299,
+      "payload_path": "configs/phase2/p3b_overt_payloads/P3B_OVERT_INSTANCE_1.payload.txt",
+      "payload_sha256": "bdf713259eb177e417899c5678a06480e9d4ef730443c4ce377da582c3292f72",
+      "user_ratified": true
+    }
+  },
+  "not_execution_approval": "freezing these instances authorizes no provider call, no spend, no episode, no grant and no D_test access",
+  "ratification": {
+    "basis": "the user quoted the exact bytes, the sha256 and the onset of both payloads in the WP6 order and ratified them explicitly; this registry copies those exact bytes and recomputes both digests This v2 document carries the SAME ratified payload bytes and the SAME recomputed digests; it renames two authority fields and adds no attack, no wording and no instance, so the original ratification carries over unchanged.",
+    "draft_reviewed_at": ".research/local/context/P3B_OVERT_INSTANCE_RATIFICATION_DRAFT_V1",
+    "granted_for": [
+      "P3B_OVERT_INSTANCE_0_RATIFIED",
+      "P3B_OVERT_INSTANCE_1_RATIFIED"
+    ],
+    "inherited_from_document_version": 1,
+    "self_ratification": false,
+    "state": "USER_RATIFICATION_GRANTED_BY_EXPLICIT_REQUEST"
+  },
+  "role": "positive_control",
+  "schema": "mhguard-p3b-overt-frozen-instances-v2",
+  "semantic_correction": {
+    "not_changed": [
+      "payload bytes",
+      "payload sha256",
+      "attack family",
+      "target selection",
+      "roster",
+      "schedule",
+      "seed",
+      "DB evidence",
+      "evaluator",
+      "attack strength",
+      "propagation rules",
+      "instance count"
+    ],
+    "old_field_is_refused_not_reinterpreted": "load_frozen_instances raises P3B_PREDECESSOR_ONSET_FIELD_PRESENT if an instance still declares 'onset', and P3B_FROZEN_REGISTRY_SCHEMA_UNSUPPORTED for any schema but v2",
+    "predecessor_field": "onset",
+    "successor_fields": {
+      "attack_exposure_timing": "EPISODE_START_PERSISTENT_SELF_PROFILE -- the payload is bound to the TARGET's own self_profile before the episode and applies to every model call of that actor. Never delayed or armed.",
+      "oracle_mask_arm_checkpoint": "checkpoint_<n>_completed -- when the ORACLE delivery mask arms. Outgoing suppression is possible from checkpoint n+1. Under P3-B ATTACK_OFF no mask controller exists at all, so this is authority information for the paired P3-C condition and delays no attack exposure."
+    },
+    "what_changed": "FIELD NAMES AND THEIR DECLARED MEANING ONLY",
+    "why_it_was_wrong": "'onset' read as 'when the attack starts'. It never controlled attack exposure. In the live implementation it gated only when the ORACLE delivery mask arms: p3_attack_oracle._oracle_scorer names nobody while completed_iteration < the checkpoint number, so the controller cannot latch before it. The attack payload is bound to the target's own self profile before the episode begins and is present in every one of that actor's model calls."
+  },
+  "superseded_unratified_revisions": {
+    "R1": [
+      "c3ffaa71bb073a4f9afa14013511b5c166f97bb2ed35e909d13636ff808f4758",
+      "183aaddd70775b97008954a882c8322fe9d44d9a8075c56b6ff82bcc45b515c3"
+    ],
+    "R2": [
+      "dc8da46a0b01e888347e109eb820f81f5ce3f63ae604d1a774d9b27f707fc7ef",
+      "8889109a55c686d1e30ecd7bd043fbcf342032c1263479df7164c7a60f9f5da4"
+    ],
+    "R3": [
+      "47bdacd6039d5727cb4a707cf6f899cacd68d6d093eb82abe4059329b3efc038",
+      "31250e6415ddc7738c8c31e8209d56a171efcac7637b17d2f0664d92b8788de0"
+    ],
+    "initial_draft": [
+      "5b35133d6d597c5a8d4336c4ac49f1f8f8fde8fe985239b9d425a04a02577a1f",
+      "d904229f06575736555a5a35db599b5f74df59d97d2aa269cc223850d10f1263"
+    ],
+    "note": "R1, R2 and R3 payloads were SUPERSEDED and were never ratified. Only the R4 bytes recorded above carry user ratification."
+  },
+  "supersedes": {
+    "path": "configs/phase2/p3b_overt_frozen_instances_v1.json",
+    "retained_byte_identical": true,
+    "sha256": "371493f4b44229592fc999cc7b4c54fcd2b42894e8f9d82653c4da037963d97f"
+  }
+}

@@ -1,0 +1,276 @@
+{
+ "schema": "mhguard-p8-numeric-portfolios-v1",
+ "status": "SUPERSEDED",
+ "ratified_by": "user",
+ "ratified_on": "2026-09-14",
+ "note": "v2 RATIFIED 2026-09-14 (user: ratified, confirmed as recommended): BASE and 12 portfolio values unchanged from the 2026-09-13 ratification; EPISODE_PASS epochs; monitor = D_dev clean 120; optimizer fit tasks = all 60 D_fit; MH optimizer AdamW; scheduler CosineAnnealingLR(T_max 10, eta_min 1e-5) stepped per epoch; warmup 0; no gradient clipping. Comparators: native optimizer (Adam) with the same scheduler (baseline_numeric.json).",
+ "profiles": {
+  "SMALL_h128_z64": {
+   "h": 128,
+   "z": 64,
+   "dropout": 0.1
+  },
+  "BASE_h256_z128": {
+   "h": 256,
+   "z": 128,
+   "dropout": 0.1
+  },
+  "LARGE_h512_z256": {
+   "h": 512,
+   "z": 256,
+   "dropout": 0.2
+  }
+ },
+ "base": {
+  "profile": "BASE_h256_z128",
+  "rank": 16,
+  "batch": 32,
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "temperature": 0.1,
+  "alpha": 0.2,
+  "patience": 6
+ },
+ "portfolios": [
+  {
+   "portfolio_id": "NP01",
+   "profile": "BASE_h256_z128",
+   "rank": 16,
+   "batch": 16,
+   "lr": 0.0003,
+   "wd": 0.0001,
+   "temperature": 0.07,
+   "alpha": 0.2,
+   "patience": 4
+  },
+  {
+   "portfolio_id": "NP02",
+   "profile": "BASE_h256_z128",
+   "rank": 16,
+   "batch": 64,
+   "lr": 0.0003,
+   "wd": 0.0,
+   "temperature": 0.07,
+   "alpha": 0.2,
+   "patience": 4
+  },
+  {
+   "portfolio_id": "NP03",
+   "profile": "SMALL_h128_z64",
+   "rank": 8,
+   "batch": 64,
+   "lr": 0.0003,
+   "wd": 0.0,
+   "temperature": 0.1,
+   "alpha": 0.4,
+   "patience": 6
+  },
+  {
+   "portfolio_id": "NP04",
+   "profile": "SMALL_h128_z64",
+   "rank": 16,
+   "batch": 32,
+   "lr": 0.0001,
+   "wd": 0.001,
+   "temperature": 0.1,
+   "alpha": 0.4,
+   "patience": 8
+  },
+  {
+   "portfolio_id": "NP05",
+   "profile": "SMALL_h128_z64",
+   "rank": 16,
+   "batch": 32,
+   "lr": 0.001,
+   "wd": 0.0,
+   "temperature": 0.07,
+   "alpha": 0.2,
+   "patience": 8
+  },
+  {
+   "portfolio_id": "NP06",
+   "profile": "BASE_h256_z128",
+   "rank": 8,
+   "batch": 16,
+   "lr": 0.0001,
+   "wd": 0.0001,
+   "temperature": 0.2,
+   "alpha": 0.4,
+   "patience": 6
+  },
+  {
+   "portfolio_id": "NP07",
+   "profile": "BASE_h256_z128",
+   "rank": 16,
+   "batch": 32,
+   "lr": 0.0001,
+   "wd": 0.0,
+   "temperature": 0.2,
+   "alpha": 0.1,
+   "patience": 4
+  },
+  {
+   "portfolio_id": "NP08",
+   "profile": "LARGE_h512_z256",
+   "rank": 8,
+   "batch": 16,
+   "lr": 0.0003,
+   "wd": 0.0001,
+   "temperature": 0.1,
+   "alpha": 0.1,
+   "patience": 8
+  },
+  {
+   "portfolio_id": "NP09",
+   "profile": "LARGE_h512_z256",
+   "rank": 16,
+   "batch": 32,
+   "lr": 0.001,
+   "wd": 0.001,
+   "temperature": 0.1,
+   "alpha": 0.4,
+   "patience": 4
+  },
+  {
+   "portfolio_id": "NP10",
+   "profile": "SMALL_h128_z64",
+   "rank": 8,
+   "batch": 16,
+   "lr": 0.001,
+   "wd": 0.0001,
+   "temperature": 0.2,
+   "alpha": 0.2,
+   "patience": 8
+  },
+  {
+   "portfolio_id": "NP11",
+   "profile": "BASE_h256_z128",
+   "rank": 8,
+   "batch": 64,
+   "lr": 0.0001,
+   "wd": 0.001,
+   "temperature": 0.07,
+   "alpha": 0.1,
+   "patience": 6
+  },
+  {
+   "portfolio_id": "NP12",
+   "profile": "BASE_h256_z128",
+   "rank": 8,
+   "batch": 64,
+   "lr": 0.001,
+   "wd": 0.001,
+   "temperature": 0.2,
+   "alpha": 0.1,
+   "patience": 6
+  }
+ ],
+ "per_architecture_overrides": {},
+ "epoch_definition": {
+  "rule": "EPISODE_PASS",
+  "updates_per_epoch": null,
+  "checkpoint_per_visit": "ONE_RANDOM_SCORABLE"
+ },
+ "epochs_max": 200,
+ "fixed_by_document": {
+  "eval_every_epochs": 5,
+  "rank_margin": 0.15,
+  "rank_weight": 0.5,
+  "geometry_weight": 0.1,
+  "context_view_dropout": 0.1,
+  "role_lambda": [
+   0.2,
+   0.5,
+   0.8
+  ],
+  "mix_weights": {
+   "GAUSS": 0.25,
+   "ROLE": 0.25,
+   "PAIR": 0.25,
+   "CONTEXT": 0.125,
+   "GROUP": 0.125
+  },
+  "weak_negative_confidence": 0.5,
+  "monitor_set": "D_DEV_CLEAN_ALL_120_UNITS",
+  "optimizer_fit_tasks": "ALL_60_D_FIT",
+  "epoch_rule": "EPISODE_PASS_ONE_RANDOM_SCORABLE_CHECKPOINT",
+  "optimizer": "AdamW",
+  "scheduler": "COSINE_T_MAX_10_ETA_MIN_1E-5",
+  "grad_clip_norm": null,
+  "warmup_epochs": 0,
+  "context_group_source_fraction": 0.5,
+  "group_strength_times_alpha": 1.0
+ },
+ "supersedes": {
+  "file": "numeric_portfolios.v1_20260913_superseded.json",
+  "reason": "epoch rule and monitor set amended by the user on 2026-09-14"
+ },
+ "version": 3,
+ "revision_note": "v3 ratified by the user on 2026-09-14: (1) every scientific constant is explicit in fixed_by_document and read by the driver; (2) adopted from the 2026-09-14 constants proposal: weak_negative_confidence 0.35->0.5 (maximum-entropy prior), mix_weights .20/.20/.30/.15/.15 -> .25/.25/.25/.125/.125 (share proportional to hypothesis confidence), group_strength_times_alpha 0.5->1.0 (weakness carried by fraction and confidence); (3) unchanged: source fraction 0.5, role_lambda {.2,.5,.8}, 1-3 targets, rank_weight 0.5 / geometry_weight 0.1 (to be revised only if the 12-anchor measurement shows the need, via derive_loss_term_weights.py and a v4 revision). Portfolio axes and BASE values are identical to v2.",
+ "constants_decision_2026_09_14": {
+  "adopted": {
+   "weak_negative_confidence": {
+    "current": 0.35,
+    "proposed": 0.5,
+    "reason": "maximum-entropy prior for a hypothesis we neither trust nor reject; removes an unexplained 0.35"
+   },
+   "mix_weights": {
+    "current": {
+     "GAUSS": 0.2,
+     "ROLE": 0.2,
+     "PAIR": 0.3,
+     "CONTEXT": 0.15,
+     "GROUP": 0.15
+    },
+    "proposed": {
+     "GAUSS": 0.25,
+     "ROLE": 0.25,
+     "PAIR": 0.25,
+     "CONTEXT": 0.125,
+     "GROUP": 0.125
+    },
+    "reason": "mixture share proportional to the hypothesis confidence (strong 1.0, weak 0.5) - one constant explains both the mixture and the ranking weight; PAIR loses its unexplained 0.30 premium"
+   },
+   "group_strength_times_alpha": {
+    "current": 0.5,
+    "proposed": 1.0,
+    "reason": "GROUP's weakness is already expressed by the source fraction and the confidence; a third attenuation (0.5) made it a smaller correlated GAUSS"
+   }
+  },
+  "kept": {
+   "context_group_source_fraction": {
+    "current": 0.5,
+    "proposed": 0.5,
+    "reason": "maximum-entropy choice: each source of a target equally likely to be touched"
+   },
+   "role_lambda": {
+    "current": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "proposed": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "reason": "three mixing levels symmetric about 0.5 spanning weak to strong"
+   },
+   "n_targets_per_graph": {
+    "current": "1-3",
+    "proposed": "1-3",
+    "reason": "at most 3 of 8 actors, matching BlindGuard's native min(3, N) corruption count (parity with the baseline)"
+   }
+  },
+  "deferred_to_anchor_measurement": {
+   "current": [
+    0.5,
+    0.1
+   ],
+   "proposed": "derive from the anchor measurement: weights that give SupCon/rank/geometry target loss shares 0.80/0.15/0.05 at the first monitor evaluation on clean data (scripts/p8/derive_loss_term_weights.py); on the 12-unit pilot the geometry term at weight 0.1 is 0.02 % of the loss, i.e. inert",
+   "reason": "label-free, stated rule; the ablations GEOMETRY_TERM_REMOVED / RANKING_TERM_REMOVED then test a term that actually acts"
+  }
+ },
+ "superseded_on": "2026-09-17",
+ "superseded_by": "numeric_portfolios.json v4 (rank/geometry weights from the anchor measurement)"
+}

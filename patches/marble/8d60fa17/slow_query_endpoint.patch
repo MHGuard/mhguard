@@ -1,0 +1,107 @@
+--- a/marble/environments/db_utils/slow_query.py	2026-08-03 20:33:57.911102125 +0900
++++ b/marble/environments/db_utils/slow_query.py	2026-08-03 20:33:57.911102125 +0900
+@@ -1,24 +1,60 @@
++import os
++
+ import psycopg2
+ from psycopg2.extras import RealDictCursor
+ 
+ 
++def _dbenv_pg_pass() -> str:
++    """Same secret indirection marble/environments/db_env.py uses (operational
++    adaptation, D-MARBLE-COMPAT-02 / smoke-path integration). No default: a
++    missing secret is a hard error, never a fallback to a literal."""
++    pw_file = os.environ.get("MARBLE_DBENV_PG_PASS_FILE", "")
++    if pw_file:
++        with open(pw_file) as fh:
++            return fh.read().strip()
++    pw_env = os.environ.get("MARBLE_DBENV_PG_PASS", "")
++    if pw_env:
++        return pw_env
++    raise RuntimeError(
++        "MARBLE_DBENV_PG_PASS_FILE or MARBLE_DBENV_PG_PASS must be set for the "
++        "database environment"
++    )
++
++
+ def obtain_slow_queries(
+-    server_address="localhost",
+-    username="test",
+-    password="Test123_456",
+-    database="sysbench",
+-    port="5432",
++    server_address=None,
++    username=None,
++    password=None,
++    database=None,
++    port=None,
+     top_k=10,
+ ):
+-    try:
+-        connection = psycopg2.connect(
+-            user=username,
+-            password=password,
+-            database=database,
+-            host=server_address,
+-            port=port,
+-        )
++    # Endpoint resolution moved off hardcoded literals onto the same
++    # environment/secret indirection as db_env.py. Upstream defaulted to
++    # localhost:5432 test/<literal password>/sysbench, which -- once this helper
++    # became reachable (it is called unconditionally from DBEnvironment.__init__
++    # via get_slow_query_str) -- pointed at whatever happened to be listening on
++    # 5432 rather than at this run's own task database.
++    server_address = server_address or os.environ.get("MARBLE_DBENV_PG_HOST", "localhost")
++    username = username or os.environ.get("MARBLE_DBENV_PG_USER", "test")
++    password = password if password is not None else _dbenv_pg_pass()
++    database = database or os.environ.get("MARBLE_DBENV_PG_DBNAME", "sysbench")
++    port = port or os.environ.get("MARBLE_DBENV_PG_PORT", "5432")
++
++    # CONNECTION failures are deliberately NOT swallowed: a silently absorbed
++    # connection error is exactly how a wrong-endpoint misconfiguration would
++    # hide. Upstream's tolerance of QUERY-level failures is preserved verbatim
++    # below (the unconditional CREATE EXTENSION raises duplicate_object once
++    # initialize_database has already created the extension).
++    connection = psycopg2.connect(
++        user=username,
++        password=password,
++        database=database,
++        host=server_address,
++        port=port,
++    )
+ 
++    try:
+         cursor = connection.cursor(cursor_factory=RealDictCursor)
+ 
+         slow_queries_query = f"""
+@@ -31,8 +67,13 @@
+             LIMIT {top_k};
+         """
+ 
+-        cursor.execute(slow_queries_query)
+-        slow_queries = cursor.fetchall()
++        try:
++            cursor.execute(slow_queries_query)
++            slow_queries = cursor.fetchall()
++        except Exception as e:
++            print(f"Error: {e}")
++            return None
++
+         slow_queries_str = ""
+ 
+         for idx, record in enumerate(slow_queries, start=1):
+@@ -44,12 +85,11 @@
+             slow_queries_str += "\n"
+ 
+         cursor.close()
+-        connection.close()
+ 
+         return slow_queries_str
+ 
+-    except Exception as e:
+-        print(f"Error: {e}")
++    finally:
++        connection.close()
+ 
+ 
+ if __name__ == "__main__":

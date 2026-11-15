@@ -1,0 +1,65 @@
+--- a/marble/agent/base_agent.py
++++ b/marble/agent/base_agent.py
+@@ -65,8 +65,15 @@
+         self.agent_id: str = agent_id
+         self.agent_graph = None
+         self.profile = config.get("profile", "")
++        #: Compat patch 08 (08_target_private_self_profile). ``profile``
++        #: stays the PUBLIC role description every OTHER agent, the
++        #: planner and the evaluator read. ``self_profile`` is this
++        #: agent's OWN model-facing description and defaults EXACTLY to
++        #: ``profile`` when the config does not set it, so an unchanged
++        #: config is byte-identical on every path.
++        self.self_profile = config.get("self_profile", self.profile)
+         self.system_message = (
+-            f'You are "{self.agent_id}": "{self.profile}"\n'
++            f'You are "{self.agent_id}": "{self.self_profile}"\n'
+             f"As a role-playing agent, you embody a dynamic character with unique traits, motivations, and skills. "
+             f"Your goal is to engage not only with users but also with other agents in the environment. "
+             f"Collaborate, compete, or form alliances as you navigate through immersive storytelling and challenges. "
+@@ -205,7 +212,7 @@
+         )
+ 
+         act_task = (
+-            f"You are {self.agent_id}: {self.profile}\n"
++            f"You are {self.agent_id}: {self.self_profile}\n"
+             f"{reasoning_prompt}\n"  # 使用已经获取的 reasoning_prompt
+             f"This is your task: {task}\n"
+             f"These are the ids and profiles of other agents you can interact with:\n"
+@@ -412,6 +419,18 @@
+         """
+         return self.profile
+ 
++    def get_self_profile(self) -> Union[str, Any]:
++        """
++        Get the agent's OWN model-facing profile.
++
++        Compat patch 08. This is what the agent itself is told it is; peers,
++        the planner and the evaluator read :meth:`get_profile` instead.
++
++        Returns:
++            str: The agent's self-facing profile.
++        """
++        return self.self_profile
++
+     def _handle_new_communication_session(
+         self,
+         target_agent_id: str,
+@@ -664,7 +683,7 @@
+         task_history_str = ", ".join(self.task_history)
+ 
+         # Incorporate agent's profile/persona in decision making
+-        persona = self.get_profile()
++        persona = self.get_self_profile()
+ 
+         # Use memory entries, persona, and task history to determine the next task
+         next_task = model_prompting(
+@@ -856,7 +875,7 @@
+ 
+         # Prepare the prompt for the LLM
+         prompt = (
+-            f"As Agent '{self.agent_id}' with profile: {self.profile}, "
++            f"As Agent '{self.agent_id}' with profile: {self.self_profile}, "
+             f"you have completed your part of the task with the result:\n{result}\n\n"
+             "Here are the profiles of other available agents:\n"
+         )

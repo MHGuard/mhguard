@@ -1,0 +1,15 @@
+version: generator-backbone-v2
+model_repo: meta-llama/Llama-3.1-8B-Instruct
+# Immutable snapshot, BF16 load test PASS 2026-08-01
+# (results/phase2/readiness/bf16_load_test.json). The v1 file carried the
+# placeholder "REQUIRED_BEFORE_G1"; resolved 2026-08-04.
+immutable_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+tokenizer_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+role: experimental_generator_only    # generator-only; NEVER a detector requirement
+detector_requirement: false
+precision: bf16
+quantization_allowed: false
+offload_allowed: false
+substitute_model_allowed: false
+generation_parameters: per-call (src/phase2/call_parameters.py audited matrix; D-GEN-PER-CALL-01)
+max_new_tokens_safety_ceiling: 2048

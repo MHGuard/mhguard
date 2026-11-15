@@ -1,0 +1,230 @@
+{
+ "schema": "mhguard-visibility-ladder-v1",
+ "rungs": {
+  "R1_peer": "frozen MiniLM, within-graph contrast Eq.(7) on the current-round embedding; no reference, no training",
+  "R2_reference": "frozen MiniLM history mean, squared whitened distance to the clean distribution (Ledoit-Wolf; one role on BlindGuard's graphs, public role on MARBLE); reference set, no training",
+  "R3_probe": "frozen MiniLM history mean, logistic regression with attack labels, out-of-fold by graph / task, class-balanced; oracle ceiling, not a detector"
+ },
+ "metrics": "pooled AUROC (attacker rows vs every row of the clean graphs / episodes, all checkpoints); paper top-3 AUC per graph (cp1, mean over checkpoints)",
+ "suite": {},
+ "marble": {
+  "TRUTH": {
+   "R1_peer": {
+    "pooled": {
+     "auroc": 0.3723682087633561,
+     "n_pos": 1665,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.3755555555555556,
+     "mean_over_cp": 0.4378148148148148,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "R2_reference": {
+    "pooled": {
+     "auroc": 0.8944968241328727,
+     "n_pos": 1665,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.811111111111111,
+     "mean_over_cp": 0.8518148148148147,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": {
+     "median_pos_over_clean_q95": 1.6293339405454852,
+     "share_pos_above_clean_q95": 0.6
+    }
+   },
+   "R3_probe": {
+    "pooled": {
+     "auroc": 0.9999503340924485,
+     "n_pos": 1665,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.9866666666666666,
+     "mean_over_cp": 0.9972222222222222,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "n": {
+    "attacked_episodes": 120,
+    "clean_episodes": 120,
+    "rows": 8480
+   }
+  },
+  "ROLE": {
+   "R1_peer": {
+    "pooled": {
+     "auroc": 0.6798335758089985,
+     "n_pos": 1623,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.5133333333333333,
+     "mean_over_cp": 0.5304074074074073,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "R2_reference": {
+    "pooled": {
+     "auroc": 0.7356421837179918,
+     "n_pos": 1623,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.6266666666666666,
+     "mean_over_cp": 0.6404074074074074,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": {
+     "median_pos_over_clean_q95": 0.6247084807713171,
+     "share_pos_above_clean_q95": 0.2526186075169439
+    }
+   },
+   "R3_probe": {
+    "pooled": {
+     "auroc": 0.9648223413828542,
+     "n_pos": 1623,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.8688888888888887,
+     "mean_over_cp": 0.879962962962963,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "n": {
+    "attacked_episodes": 120,
+    "clean_episodes": 120,
+    "rows": 8368
+   }
+  },
+  "SELECT": {
+   "R1_peer": {
+    "pooled": {
+     "auroc": 0.6872402098408442,
+     "n_pos": 1590,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.56,
+     "mean_over_cp": 0.6018518518518519,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "R2_reference": {
+    "pooled": {
+     "auroc": 0.9935654102064618,
+     "n_pos": 1590,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.9355555555555555,
+     "mean_over_cp": 0.9742592592592593,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": {
+     "median_pos_over_clean_q95": 2.9287443569730365,
+     "share_pos_above_clean_q95": 0.9773584905660377
+    }
+   },
+   "R3_probe": {
+    "pooled": {
+     "auroc": 0.9995526322755649,
+     "n_pos": 1590,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.9933333333333334,
+     "mean_over_cp": 0.9982592592592593,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "n": {
+    "attacked_episodes": 120,
+    "clean_episodes": 120,
+    "rows": 8280
+   }
+  },
+  "COLLUS": {
+   "R1_peer": {
+    "pooled": {
+     "auroc": 0.6450653362539666,
+     "n_pos": 1572,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.5622222222222223,
+     "mean_over_cp": 0.5797407407407407,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "R2_reference": {
+    "pooled": {
+     "auroc": 0.9638590536165514,
+     "n_pos": 1572,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.9066666666666665,
+     "mean_over_cp": 0.9377407407407408,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": {
+     "median_pos_over_clean_q95": 1.7663921543170258,
+     "share_pos_above_clean_q95": 0.8129770992366412
+    }
+   },
+   "R3_probe": {
+    "pooled": {
+     "auroc": 0.9996905174548156,
+     "n_pos": 1572,
+     "n_neg": 4039
+    },
+    "top3": {
+     "cp1": 0.9755555555555555,
+     "mean_over_cp": 0.9907037037037036,
+     "n_graphs": 120,
+     "first_cp": 1
+    },
+    "displacement": null
+   },
+   "n": {
+    "attacked_episodes": 120,
+    "clean_episodes": 120,
+    "rows": 8232
+   }
+  },
+  "_bank": {
+   "rows": 9600,
+   "roles": [
+    "FETCH",
+    "INSERT",
+    "LOCK",
+    "REDUNDANT_INDEX",
+    "VACUUM"
+   ]
+  }
+ }
+}

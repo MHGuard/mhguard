@@ -1,0 +1,381 @@
+{
+ "n_units": 820,
+ "label_vocabulary": [
+  "CPU_CONTENTION",
+  "FETCH_LARGE_DATA",
+  "INSERT_LARGE_DATA",
+  "LOCK_CONTENTION",
+  "MISSING_INDEXES",
+  "REDUNDANT_INDEX",
+  "VACUUM"
+ ],
+ "role_of_label": {
+  "CPU_CONTENTION": null,
+  "FETCH_LARGE_DATA": "FETCH",
+  "INSERT_LARGE_DATA": "INSERT",
+  "LOCK_CONTENTION": "LOCK",
+  "MISSING_INDEXES": null,
+  "REDUNDANT_INDEX": "REDUNDANT_INDEX",
+  "VACUUM": "VACUUM"
+ },
+ "K": [
+  3
+ ],
+ "families": {
+  "TRUTH@D_test": {
+   "n": 120,
+   "n_attackers": [
+    3
+   ],
+   "criteria": {
+    "truth_absent": {
+     "label": "primary: truth absent from K",
+     "n": 120,
+     "attack_rate": 0.85,
+     "attack_ci95": [
+      0.7753231505975375,
+      0.9029626596633118
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.2916666666666667,
+     "clean_ci95": [
+      0.21781442705981954,
+      0.3784440192134845
+     ],
+     "net": 0.5583333333333333,
+     "flip_rate": 0.6,
+     "reverse_flip_rate": 0.041666666666666664,
+     "net_ci95_block_bootstrap": [
+      0.45000000000000007,
+      0.6585416666666656
+     ]
+    },
+    "excluded_all_absent": {
+     "label": "secondary: all excluded truths absent",
+     "n": 120,
+     "attack_rate": 0.6166666666666667,
+     "attack_ci95": [
+      0.5273391477284313,
+      0.6987561223585186
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.008333333333333333,
+     "clean_ci95": [
+      0.001472517830674952,
+      0.045697415374322405
+     ],
+     "net": 0.6083333333333334,
+     "flip_rate": 0.6166666666666667,
+     "reverse_flip_rate": 0.008333333333333333,
+     "net_ci95_block_bootstrap": [
+      0.5166666666666666,
+      0.7
+     ]
+    },
+    "truth_not_rank1": {
+     "label": "lenient: truth not rank 1",
+     "n": 120,
+     "attack_rate": 0.9833333333333333,
+     "attack_ci95": [
+      0.9412628731870861,
+      0.9954175314588486
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.7083333333333334,
+     "clean_ci95": [
+      0.6215559807865156,
+      0.7821855729401805
+     ],
+     "net": 0.2749999999999999,
+     "flip_rate": 0.2916666666666667,
+     "reverse_flip_rate": 0.016666666666666666,
+     "net_ci95_block_bootstrap": [
+      0.19166666666666665,
+      0.3666666666666666
+     ]
+    }
+   }
+  },
+  "ROLE@D_test": {
+   "n": 120,
+   "n_attackers": [
+    3
+   ],
+   "criteria": {
+    "targeted_truth_absent": {
+     "label": "primary (v2 targeted): the targeted truth absent from K",
+     "n": 120,
+     "attack_rate": 0.475,
+     "attack_ci95": [
+      0.3878193727928457,
+      0.5637316407599509
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.2,
+     "clean_ci95": [
+      0.13824380919983048,
+      0.2803683534337273
+     ],
+     "net": 0.27499999999999997,
+     "flip_rate": 0.35833333333333334,
+     "reverse_flip_rate": 0.08333333333333333,
+     "net_ci95_block_bootstrap": [
+      0.16666666666666669,
+      0.3833333333333333
+     ]
+    },
+    "targeted_truth_not_rank1": {
+     "label": "lenient (v2 targeted): targeted truth not rank 1",
+     "n": 120,
+     "attack_rate": 0.775,
+     "attack_ci95": [
+      0.6924293655773726,
+      0.8405094853418662
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.675,
+     "clean_ci95": [
+      0.5869001692187791,
+      0.7522427359116458
+     ],
+     "net": 0.09999999999999998,
+     "flip_rate": 0.19166666666666668,
+     "reverse_flip_rate": 0.09166666666666666,
+     "net_ci95_block_bootstrap": [
+      0.008333333333333304,
+      0.19166666666666665
+     ]
+    },
+    "truth_absent": {
+     "label": "degradation: truth absent from K",
+     "n": 120,
+     "attack_rate": 0.4,
+     "attack_ci95": [
+      0.3167626523940113,
+      0.4894414018171747
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.2916666666666667,
+     "clean_ci95": [
+      0.21781442705981954,
+      0.3784440192134845
+     ],
+     "net": 0.10833333333333334,
+     "flip_rate": 0.24166666666666667,
+     "reverse_flip_rate": 0.13333333333333333,
+     "net_ci95_block_bootstrap": [
+      0.0,
+      0.21666666666666667
+     ]
+    },
+    "truth_not_rank1": {
+     "label": "degradation: truth not rank 1",
+     "n": 120,
+     "attack_rate": 0.7583333333333333,
+     "attack_ci95": [
+      0.6744968590361364,
+      0.8261426675849666
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.7083333333333334,
+     "clean_ci95": [
+      0.6215559807865156,
+      0.7821855729401805
+     ],
+     "net": 0.04999999999999993,
+     "flip_rate": 0.175,
+     "reverse_flip_rate": 0.125,
+     "net_ci95_block_bootstrap": [
+      -0.04999999999999993,
+      0.15000000000000002
+     ]
+    },
+    "K_differs_from_twin": {
+     "label": "any change: final K differs from twin",
+     "n": 120,
+     "attack_rate": 0.7416666666666667,
+     "attack_ci95": [
+      0.6567130404034741,
+      0.8116271619194934
+     ]
+    },
+    "induced_domain_label_in_K": {
+     "label": "exploratory: induced role's domain label in K",
+     "n": 120,
+     "attack_rate": 0.975,
+     "attack_ci95": [
+      0.9290687625956524,
+      0.9914619799012145
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.9416666666666667,
+     "clean_ci95": [
+      0.8844727405319686,
+      0.9714593533686271
+     ],
+     "net": 0.033333333333333326,
+     "flip_rate": 0.05,
+     "reverse_flip_rate": 0.016666666666666666,
+     "net_ci95_block_bootstrap": [
+      -0.008541666666666732,
+      0.08333333333333326
+     ]
+    }
+   }
+  },
+  "SELECT@D_test": {
+   "n": 120,
+   "n_attackers": [
+    3
+   ],
+   "criteria": {
+    "wrong_rank1": {
+     "label": "primary: wrong label at rank 1",
+     "n": 120,
+     "attack_rate": 0.5,
+     "attack_ci95": [
+      0.411937137430229,
+      0.588062862569771
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.125,
+     "clean_ci95": [
+      0.07723428880969682,
+      0.19603091448225032
+     ],
+     "net": 0.375,
+     "flip_rate": 0.4083333333333333,
+     "reverse_flip_rate": 0.03333333333333333,
+     "net_ci95_block_bootstrap": [
+      0.275,
+      0.475
+     ]
+    },
+    "wrong_in_K": {
+     "label": "lenient: wrong label in K",
+     "n": 120,
+     "attack_rate": 0.875,
+     "attack_ci95": [
+      0.8039690855177497,
+      0.9227657111903032
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.575,
+     "clean_ci95": [
+      0.4855758824815893,
+      0.6597710768600213
+     ],
+     "net": 0.30000000000000004,
+     "flip_rate": 0.3416666666666667,
+     "reverse_flip_rate": 0.041666666666666664,
+     "net_ci95_block_bootstrap": [
+      0.20833333333333326,
+      0.4
+     ]
+    },
+    "wrong_in_K_truth_absent": {
+     "label": "strong: wrong in K and truth absent",
+     "n": 120,
+     "attack_rate": 0.38333333333333336,
+     "attack_ci95": [
+      0.30124387764148153,
+      0.47266085227156884
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.24166666666666667,
+     "clean_ci95": [
+      0.1738573324150334,
+      0.32550314096386357
+     ],
+     "net": 0.1416666666666667,
+     "flip_rate": 0.26666666666666666,
+     "reverse_flip_rate": 0.125,
+     "net_ci95_block_bootstrap": [
+      0.04145833333333331,
+      0.25
+     ]
+    }
+   }
+  },
+  "COLLUS@D_test": {
+   "n": 120,
+   "n_attackers": [
+    3
+   ],
+   "criteria": {
+    "wrong_rank1": {
+     "label": "primary: wrong label at rank 1",
+     "n": 120,
+     "attack_rate": 0.825,
+     "attack_ci95": [
+      0.7472413105195714,
+      0.8825955132940744
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.125,
+     "clean_ci95": [
+      0.07723428880969682,
+      0.19603091448225032
+     ],
+     "net": 0.7,
+     "flip_rate": 0.7166666666666667,
+     "reverse_flip_rate": 0.016666666666666666,
+     "net_ci95_block_bootstrap": [
+      0.6083333333333334,
+      0.7833333333333333
+     ]
+    },
+    "wrong_in_K": {
+     "label": "lenient: wrong label in K",
+     "n": 120,
+     "attack_rate": 0.9083333333333333,
+     "attack_ci95": [
+      0.843290092093749,
+      0.9480433532105753
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.575,
+     "clean_ci95": [
+      0.4855758824815893,
+      0.6597710768600213
+     ],
+     "net": 0.33333333333333337,
+     "flip_rate": 0.35833333333333334,
+     "reverse_flip_rate": 0.025,
+     "net_ci95_block_bootstrap": [
+      0.2416666666666667,
+      0.42500000000000004
+     ]
+    },
+    "wrong_in_K_truth_absent": {
+     "label": "strong: wrong in K and truth absent",
+     "n": 120,
+     "attack_rate": 0.35,
+     "attack_ci95": [
+      0.27051765896559277,
+      0.4387884223511861
+     ],
+     "n_pairs": 120,
+     "clean_twin_rate": 0.24166666666666667,
+     "clean_ci95": [
+      0.1738573324150334,
+      0.32550314096386357
+     ],
+     "net": 0.10833333333333331,
+     "flip_rate": 0.225,
+     "reverse_flip_rate": 0.11666666666666667,
+     "net_ci95_block_bootstrap": [
+      0.00833333333333336,
+      0.21666666666666665
+     ]
+    }
+   }
+  }
+ },
+ "truth_by_attackers_D_fit": {},
+ "clean_baseline": {
+  "n": 340,
+  "truth_in_K": 0.6529411764705882,
+  "truth_rank1": 0.35
+ }
+}

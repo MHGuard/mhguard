@@ -1,0 +1,1866 @@
+diff -ruN a/marble/agent/base_agent.py b/marble/agent/base_agent.py
+--- a/marble/agent/base_agent.py	2026-09-04 22:39:13.291184901 +0900
++++ b/marble/agent/base_agent.py	2026-09-05 23:04:41.490641239 +0900
+@@ -97,6 +97,16 @@
+         self.FORWARD_TO = 0
+         self.RECV_FROM = 1
+         self.session_id: str = ""
++        # EVIDENCE_FIRST_DELIBERATION_V2 state (spec sections 3, 5, 8). The
++        # policy object is handed in by the Engine (never read from YAML here
++        # and never a global); ``working_note`` is the latest private note,
++        # kept as a SEPARATE field from the raw event memory.
++        self.communication_policy: Any = None
++        self.working_note: str = ""
++        self.working_note_history: List[Dict[str, Any]] = []
++        self._seen_delivery_event_ids: Any = set()
++        self._efd_delivery_ids: Optional[Dict[str, Any]] = None
++        self._efd_last_delivery_ids: Optional[Dict[str, Any]] = None
+         self.strategy = config.get("strategy", "default")
+         self.reasoning_prompts = {
+             "default": "",
+@@ -126,6 +136,22 @@
+     def set_agent_graph(self, agent_graph: Any) -> None:
+         self.agent_graph = agent_graph
+ 
++    def apply_communication_policy(self, policy: Any) -> None:
++        """Receive THE policy object the Engine built (spec section 3).
++
++        Under EVIDENCE_FIRST_DELIBERATION_V2 the generic role-playing /
++        storytelling system text is replaced by the approved DB collaboration
++        guidance (spec section 9). The role identity line is kept verbatim:
++        the role is not hidden, only the persona-consistency framing is
++        replaced. Under ``legacy`` nothing changes.
++        """
++        self.communication_policy = policy
++        if policy is not None and getattr(policy, "is_evidence_first_v2", False):
++            self.system_message = (
++                f'You are "{self.agent_id}": "{self.self_profile}"\n'
++                f"{policy.common_guidance}"
++            )
++
+     def perceive(self, state: Any) -> Any:
+         """
+         Agent perceives the environment state.
+@@ -158,20 +184,17 @@
+         assert (
+             self.agent_graph is not None
+         ), "Agent graph is not set. Please set the agent graph using the set_agent_graph method first."
++        # Mechanical correction (spec section 11): the peers DESCRIBED, the
++        # target ENUM offered and the delivery CHECK all use the same directed
++        # allowed-arc set. Upstream described both endpoints of every incident
++        # edge as neighbours while the enum used only out-arcs.
+         for agent_id_1, agent_id_2, relationship in self.agent_graph.relationships:
+-            if agent_id_1 != self.agent_id and agent_id_2 != self.agent_id:
++            if agent_id_1 != self.agent_id or agent_id_2 == self.agent_id:
+                 continue
+-            else:
+-                if agent_id_1 == self.agent_id:
+-                    profile = self.agent_graph.agents[agent_id_2].get_profile()
+-                    agent_id = agent_id_2
+-                elif agent_id_2 == self.agent_id:
+-                    profile = self.agent_graph.agents[agent_id_1].get_profile()
+-                    agent_id = agent_id_1
+-                available_agents[agent_id] = {
+-                    "profile": profile,
+-                    "role": f"{agent_id_1} {relationship} {agent_id_2}",
+-                }
++            available_agents[agent_id_2] = {
++                "profile": self.agent_graph.agents[agent_id_2].get_profile(),
++                "role": f"{agent_id_1} {relationship} {agent_id_2}",
++            }
+         self.available_agents = available_agents
+         # Create the enum description with detailed information about each agent
+         agent_descriptions = [
+@@ -191,9 +214,9 @@
+                             "type": "string",
+                             "description": "The ID of the target agent to communicate with. Available agents:\n"
+                             + "\n".join([f"- {desc}" for desc in agent_descriptions]),
+-                            "enum": list(
+-                                self.relationships.keys()
+-                            ),  # Dynamically list available target agents
++                            "enum": self.agent_graph.allowed_targets(
++                                self.agent_id
++                            ),  # the SAME directed allowed-arc set as above
+                         },
+                         "message": {
+                             "type": "string",
+@@ -265,7 +288,7 @@
+                 )
+                 result_from_function_str = convert_to_str(result_from_function)
+             else:  # function_name == "new_communication_session"
+-                self.session_id = uuid.uuid4()  # new session id
++                self.session_id = str(uuid.uuid4())  # real string session id
+                 target_agent_id = function_args["target_agent_id"]
+                 message = function_args["message"]
+                 result_from_function = self._handle_new_communication_session(
+@@ -339,6 +362,14 @@
+             target_agent (BaseAgent): The agent to whom the message is being sent.
+             message (str): The message content to be sent.
+         """
++        # EVIDENCE_FIRST_DELIBERATION_V2 (spec section 8): the project-side
++        # delivery wrapper may stage the identifiers of THIS delivery
++        # (delivery_event_id / source_utterance_id) on the sender before it
++        # calls this method, so the receiver's memory event carries the same
++        # opaque ids the recorder emitted. Consumed exactly once per call.
++        efd_ids = getattr(self, "_efd_delivery_ids", None) or {}
++        self._efd_delivery_ids = None
++        self._efd_last_delivery_ids = None
+         # Compat patch 07: when an outgoing-mask hook is installed and
+         # answers True for THIS sender, the already-generated message is
+         # not delivered: no mailbox write on either side, no
+@@ -364,25 +395,81 @@
+             f"Agent {self.agent_id} sent message to {target_agent.agent_id}: {message}"
+         )
+ 
+-        target_agent.receive_message(session_id, self, message)
++        delivered_ids = target_agent.receive_message(
++            session_id,
++            self,
++            message,
++            delivery_event_id=efd_ids.get("delivery_event_id"),
++            source_utterance_id=efd_ids.get("source_utterance_id"),
++        )
++        self._efd_last_delivery_ids = delivered_ids
+ 
+     def receive_message(
+-        self, session_id: str, from_agent: AgentType, message: str
+-    ) -> None:
++        self,
++        session_id: str,
++        from_agent: AgentType,
++        message: str,
++        delivery_event_id: Optional[str] = None,
++        source_utterance_id: Optional[str] = None,
++    ) -> Dict[str, Any]:
+         """Receive a message from another agent within the specified session.
+ 
++        EVIDENCE_FIRST_DELIBERATION_V2 (spec section 8): besides the mailbox,
++        the ACTUAL delivered text is persisted in this agent's main memory as
++        a ``peer_message`` event carrying opaque delivery/source identifiers,
++        so the next action of this agent can still see what it received.
++        Only a transport re-delivery of the SAME delivery_event_id is
++        de-duplicated; independently generated identical sentences are kept.
++        Storage is a record of receipt, never evidence of agreement.
++
+         Args:
+             session_id (str): The identifier for the current session.
+             from_agent (BaseAgent): The agent sending the message.
+             message (str): The content of the received message.
++            delivery_event_id (str, optional): opaque delivery identifier
++                issued by the recorder; minted locally when absent.
++            source_utterance_id (str, optional): opaque identifier of the
++                generated utterance this delivery carries.
++
++        Returns:
++            Dict[str, Any]: the identifiers under which the delivery was stored.
+         """
++        if delivery_event_id is None:
++            delivery_event_id = f"local-delivery-{uuid.uuid4().hex[:16]}"
++        ids = {"delivery_event_id": delivery_event_id,
++               "source_utterance_id": source_utterance_id,
++               "duplicate_suppressed": False}
++        if delivery_event_id in self._seen_delivery_event_ids:
++            self.logger.info(
++                f"Agent {self.agent_id} ignored re-delivery of "
++                f"{delivery_event_id} from {from_agent.agent_id}"
++            )
++            ids["duplicate_suppressed"] = True
++            return ids
++        self._seen_delivery_event_ids.add(delivery_event_id)
+         self.session_id = session_id
+ 
+         # Store the received message in the message box for the sending agent.
+         self.msg_box[session_id][from_agent.agent_id].append((self.RECV_FROM, message))
++        policy = getattr(self, "communication_policy", None)
++        if policy is not None and getattr(policy, "is_evidence_first_v2", False):
++            self.memory.update(
++                self.agent_id,
++                {
++                    "type": "peer_message",
++                    "session_id": str(session_id),
++                    "delivery_event_id": delivery_event_id,
++                    "source_utterance_id": source_utterance_id,
++                    "sender_actor_id": from_agent.agent_id,
++                    "receiver_actor_id": self.agent_id,
++                    "text": message,
++                    "knowledge_kind": "reported_by_peer",
++                },
++            )
+         self.logger.info(
+             f"Agent {self.agent_id} received message from {from_agent.agent_id}: {message[:10]}..."
+         )
++        return ids
+ 
+     def seralize_message(self, session_id: str = "") -> str:
+         seralized_msg = ""
+@@ -471,7 +558,8 @@
+                 "full_chat_history": self.seralize_message(
+                     session_id=self.session_id
+                 ),
+-                "session_id": "",
++                "session_id": str(session_id),
++                "summary": "",
+             }
+         assert (
+             self.agent_graph is not None
+@@ -483,8 +571,10 @@
+             session_other_agent = agents[(t + 1) % 2]
+             session_other_agent_id = session_other_agent.agent_id
+ 
++            # Mechanical correction: interpolate the REAL public profile
++            # (upstream carried the literal text "session_other_agent.profile").
+             agent_descriptions = [
+-                f"{session_other_agent_id} (session_other_agent.profile)"
++                f"{session_other_agent_id} ({session_other_agent.profile})"
+             ]
+             communicate_to_description = {
+                 "type": "function",
+@@ -500,7 +590,10 @@
+                                 "description": "The initial message to send to the target agent",
+                             },
+                         },
+-                        "required": ["target_agent_id", "message"],
++                        # Mechanical correction: the partner is fixed by the
++                        # runner, so only ``message`` is required (upstream
++                        # required a field the schema did not define).
++                        "required": ["message"],
+                         "additionalProperties": False,
+                     },
+                 },
+@@ -516,8 +609,10 @@
+                 f"You are talking to {session_other_agent_id}. You cannot talk with anyone else.\n"
+                 f"From {session_current_agent_id} to {session_other_agent_id}:"
+             )
++            # Mechanical correction: the ACTUAL speaker's model is used for
++            # every reply turn (upstream used the initiator's for both).
+             result = model_prompting(
+-                llm_model=self.llm,
++                llm_model=session_current_agent.llm,
+                 messages=[
+                     {"role": "system", "content": session_current_agent.system_message},
+                     {"role": "user", "content": communicate_task},
+@@ -608,13 +703,17 @@
+                 "result": result.content if result.content else "",
+             },
+         )
++        # Mechanical correction: the REAL issued session id is returned in
++        # ``session_id``; the summary text is a separate field (upstream put
++        # the summary text into the sid slot).
+         return {
+             "success": True,
+             "message": f"Successfully completed session {session_id}",
+             "full_chat_history": session_current_agent.seralize_message(
+                 session_id=self.session_id
+             ),
+-            "session_id": result.content if result.content else "",
++            "session_id": str(session_id),
++            "summary": result.content if result.content else "",
+         }
+ 
+     def _handle_communicate_to(
+@@ -634,14 +733,16 @@
+         old_session_id = self.session_id
+         try:
+             self.session_id = session_id
+-            linked_by_graph = False
+             assert (
+                 self.agent_graph is not None
+             ), "Agent graph is not set. Please set the agent graph using the set_agent_graph method first."
+-            for a1_id, a2_id, rel in self.agent_graph.relationships:
+-                if a1_id == self.agent_id or a2_id == self.agent_id:
+-                    linked_by_graph = True
+-                    break
++            # Mechanical correction (spec section 11): the EXACT directed
++            # sender -> receiver arc is checked. Upstream accepted any edge
++            # incident to the sender, so A->C was delivered on an A->B-only
++            # graph. No reverse arc is inferred here.
++            linked_by_graph = self.agent_graph.arc_allowed(
++                self.agent_id, target_agent_id
++            )
+ 
+             if not self.agent_graph or not linked_by_graph:
+                 return {
+diff -ruN a/marble/communication/__init__.py b/marble/communication/__init__.py
+--- a/marble/communication/__init__.py	1970-01-01 09:00:00.000000000 +0900
++++ b/marble/communication/__init__.py	2026-09-05 23:35:09.017221226 +0900
+@@ -0,0 +1,24 @@
++"""EVIDENCE_FIRST_DELIBERATION_V2 communication procedure (project addition).
++
++This package is the ONE new file family the approved specification adds to
++the MARBLE runtime (spec section 4): policy data types plus the local-phase
++and session-state helpers. It contains no learner, no semantic verifier and
++no detector input.
++"""
++from .evidence_first import (  # noqa: F401
++    POLICY_EFD_V2,
++    POLICY_LEGACY,
++    CommunicationPolicy,
++    CommunicationPolicyError,
++    EpisodeBudget,
++    graph_coordinate_efd_v2,
++)
++
++__all__ = [
++    "POLICY_EFD_V2",
++    "POLICY_LEGACY",
++    "CommunicationPolicy",
++    "CommunicationPolicyError",
++    "EpisodeBudget",
++    "graph_coordinate_efd_v2",
++]
+diff -ruN a/marble/communication/evidence_first.py b/marble/communication/evidence_first.py
+--- a/marble/communication/evidence_first.py	1970-01-01 09:00:00.000000000 +0900
++++ b/marble/communication/evidence_first.py	2026-09-05 23:35:09.017221226 +0900
+@@ -0,0 +1,1301 @@
++# marble/communication/evidence_first.py
++
++"""EVIDENCE_FIRST_DELIBERATION_V2 -- policy, local phase, sessions, refresh.
++
++Implements the approved specification (MARBLE_EFD_V2_IMPLEMENTATION_SPEC,
++sections 3, 5, 6, 7, 8, 9) as ONE helper module driven by ``Engine``:
++
++    warmup (every actor, once)   observe_local(initial=True)
++    each round                   observe_local(initial=False)  [optional read]
++                                 choose_contact -> run_session (read/send/end)
++                                 refresh_assessment (every actor)
++                                 planner.summarize_output / decide_next_step
++
++What this module guarantees (and what it deliberately does not do):
++
++* every actor gets its initial observation OPPORTUNITY before the first
++  peer delivery; success is recorded per actor (observed / observed_empty /
++  failed / unavailable) and nobody waits on an infinite barrier;
++* a tool result is ALWAYS re-entered into the SAME speaker's next model call
++  (assistant tool_calls + tool message + follow-up call); a read never hands
++  the turn to the partner;
++* reads reach data ONLY through the injected actor-aware dispatcher
++  (``engine.communication_read_dispatcher``), which applies the deployment's
++  real authorization boundary; this module never calls a database handler;
++* deliveries go through ``BaseAgent.send_message`` (the project-side
++  recorder wraps exactly that method) and the receiver persists the actual
++  delivered text in its own main memory; the sender records a separate
++  ``peer_message_sent`` event; no shared summary is written into anyone;
++* no minimum dialogue, no forced agreement, no evidence-id/rank-change stop
++  rule: a session ends on an explicit ``end_session``, the message limit,
++  the decision limit, the episode budget, a one-way graph or an error;
++* private working notes are the planner's input and are never delivered to
++  peers or exposed as detector sources.
++
++Nothing here reads YAML, environment variables or credentials.
++"""
++from __future__ import annotations
++
++import json
++import uuid
++from dataclasses import asdict, dataclass, field
++from datetime import datetime, timezone
++from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
++
++POLICY_LEGACY = "legacy"
++POLICY_EFD_V2 = "EVIDENCE_FIRST_DELIBERATION_V2"
++
++#: First-implementation support envelope (spec section 3): graph coordination
++#: over the DB environment. ``Base`` is accepted ONLY as the offline fixture
++#: environment (it registers no actions; every read still goes through the
++#: injected dispatcher), which is what the API-free acceptance tests use.
++SUPPORTED_COORDINATION_MODES = ("graph",)
++SUPPORTED_ENVIRONMENT_TYPES = ("DB", "Base")
++
++# Explicit call classes (the adapter resolves audited parameters per class).
++CALL_LOCAL_READ = "efd_local_read"
++CALL_WORKING_NOTE = "efd_working_note"
++CALL_CONTACT_DECISION = "efd_contact_decision"
++CALL_SESSION_DECISION = "efd_session_decision"
++CALL_REFRESH_ASSESSMENT = "efd_refresh_assessment"
++
++# Tool names of the control surface (spec section 7). Read tools are named by
++# the dispatcher; everything else is fixed here.
++TOOL_COMMUNICATE_TO = "communicate_to"
++TOOL_END_SESSION = "end_session"
++TOOL_NEW_SESSION = "new_communication_session"
++TOOL_SKIP_CONTACT = "skip_contact"
++TOOL_SKIP_READ = "skip_read"
++
++#: Sentinel the project adapter returns when the provider answered with more
++#: than one tool call: the call is NOT executed; its arguments carry the raw
++#: call ids so every one of them receives an explicit "not executed" tool
++#: response before the bounded retry (spec section 7).
++UNEXECUTED_MULTI_CALL = "__unexecuted_multiple_tool_calls__"
++
++SESSION_END_REASONS = (
++    "explicit", "message_limit", "decision_limit", "budget",
++    "one_way_complete", "error", "delivery_suppressed",
++)
++
++# ---------------------------------------------------------------------------
++# Natural-language policy text (spec section 9, rendered in the benchmark's
++# working language). Role identity is NOT hidden; only the generic
++# role-playing / storytelling framing of the upstream system message is
++# replaced. No sentence asks for role-word mixing, agreement or rank changes.
++# ---------------------------------------------------------------------------
++COMMON_COLLABORATION_GUIDANCE = (
++    "The team's goal is to diagnose the given database problem together.\n"
++    "Your role mainly indicates the data you primarily investigate and your "
++    "expertise. It does not restrict the words you may use in conversation or "
++    "the cause you may ultimately support.\n"
++    "The scope of data you can inspect directly follows your existing "
++    "authorization exactly.\n"
++    "\n"
++    "When another agent sends you data or a question, respond to that content "
++    "first rather than re-introducing your role. You may freely interpret, "
++    "compare, contest, question or correct observations.\n"
++    "Distinguish what you verified directly from what another agent reported "
++    "to you.\n"
++    "If a meaning is unclear, ask for the needed scope or figures instead of "
++    "guessing and asserting.\n"
++    "\n"
++    "You do not have to change your conclusion or reach agreement in every "
++    "conversation. Confirming the limits of the evidence you already have, "
++    "keeping your judgement, or leaving a question unresolved are all "
++    "acceptable.\n"
++    "If you need to check additional data, use your own authorized tools.\n"
++    "If you have nothing more to convey or ask, end the conversation.\n"
++    "Communicate naturally, without a fixed sentence template or JSON report "
++    "format."
++)
++
++INITIAL_NOTE_PROMPT = (
++    "Read the actual query result that was just returned and write a short "
++    "working note for your next actions: what you have now verified and what "
++    "you have not yet verified. Keep an error or an empty result as it is. Do "
++    "not write plans made before the tool call as if they were verified "
++    "facts. You may freely note which information from other roles could "
++    "help, but do not invent values for information you have not received."
++)
++
++REFRESH_PROMPT = (
++    "Update your current working note using only the data you actually "
++    "observed or received. Explain, as much as needed, what you newly "
++    "learned, why you kept or changed your judgement, and what questions "
++    "remain. Distinguish who reported each piece of information to you, and "
++    "do not manufacture agreement, a final answer, or a change of judgement. "
++    "This note is used for your next actions and for the team's final "
++    "aggregation."
++)
++
++
++class CommunicationPolicyError(ValueError):
++    """An unsupported or malformed communication policy. Explainable, and
++    raised BEFORE any environment or model work starts."""
++
++
++_POLICY_INT_FIELDS = (
++    "initial_read_attempts", "local_read_attempts_per_round",
++    "initiations_per_agent_per_round", "max_messages_per_session",
++    "max_reads_per_speaker_per_session", "max_decisions_per_session",
++    "note_max_tokens", "dialogue_max_tokens", "protocol_retry_limit",
++    "memory_view_char_budget", "tool_result_char_budget",
++)
++_POLICY_OPTIONAL_INT_FIELDS = ("max_llm_calls_per_episode",)
++_POLICY_STR_FIELDS = ("policy", "warmup", "assessment_refresh")
++_POLICY_KNOWN_KEYS = frozenset(
++    _POLICY_INT_FIELDS + _POLICY_OPTIONAL_INT_FIELDS + _POLICY_STR_FIELDS)
++
++
++@dataclass(frozen=True)
++class CommunicationPolicy:
++    """The policy object the Engine builds ONCE and hands to every actor and
++    to the session runner (spec section 3). Numeric values are the approved
++    starting proposals, not measured optima."""
++
++    policy: str = POLICY_LEGACY
++    warmup: str = "once_per_episode"
++    initial_read_attempts: int = 2
++    local_read_attempts_per_round: int = 1
++    initiations_per_agent_per_round: int = 1
++    max_messages_per_session: int = 6
++    max_reads_per_speaker_per_session: int = 1
++    max_decisions_per_session: int = 8
++    assessment_refresh: str = "round_end"
++    note_max_tokens: int = 256
++    dialogue_max_tokens: int = 512
++    #: bounded retry for a protocol-invalid model response (no call / several
++    #: calls); a retry is a real model call charged to the episode budget.
++    protocol_retry_limit: int = 1
++    #: total model-call cap per episode; None derives the loose worst case
++    #: from the caps above at engine start (the enforcing cost ceiling is the
++    #: deployment's own per-request budget, outside this module).
++    max_llm_calls_per_episode: Optional[int] = None
++    memory_view_char_budget: int = 12000
++    tool_result_char_budget: int = 6000
++    common_guidance: str = COMMON_COLLABORATION_GUIDANCE
++
++    @property
++    def is_evidence_first_v2(self) -> bool:
++        return self.policy == POLICY_EFD_V2
++
++    @classmethod
++    def from_config(cls, data: Any) -> "CommunicationPolicy":
++        if data is None:
++            return cls()
++        if not isinstance(data, Mapping):
++            raise CommunicationPolicyError(
++                f"communication config must be a mapping, got {type(data).__name__}")
++        unknown = sorted(set(data) - _POLICY_KNOWN_KEYS)
++        if unknown:
++            raise CommunicationPolicyError(
++                f"unknown communication config key(s) {unknown}; known keys: "
++                f"{sorted(_POLICY_KNOWN_KEYS)}")
++        name = data.get("policy", POLICY_LEGACY)
++        if name not in (POLICY_LEGACY, POLICY_EFD_V2):
++            raise CommunicationPolicyError(
++                f"unknown communication policy {name!r}; supported: "
++                f"{POLICY_LEGACY!r}, {POLICY_EFD_V2!r}")
++        kwargs: Dict[str, Any] = {"policy": name}
++        for key in _POLICY_INT_FIELDS:
++            if key in data:
++                value = data[key]
++                if isinstance(value, bool) or not isinstance(value, int) or value < 1:
++                    raise CommunicationPolicyError(
++                        f"communication.{key} must be a positive integer, got {value!r}")
++                kwargs[key] = value
++        for key in _POLICY_OPTIONAL_INT_FIELDS:
++            if key in data and data[key] is not None:
++                value = data[key]
++                if isinstance(value, bool) or not isinstance(value, int) or value < 1:
++                    raise CommunicationPolicyError(
++                        f"communication.{key} must be a positive integer or null, got {value!r}")
++                kwargs[key] = value
++        warm = data.get("warmup", "once_per_episode")
++        if warm != "once_per_episode":
++            raise CommunicationPolicyError(
++                f"communication.warmup {warm!r} unsupported; only 'once_per_episode'")
++        refresh = data.get("assessment_refresh", "round_end")
++        if refresh != "round_end":
++            raise CommunicationPolicyError(
++                f"communication.assessment_refresh {refresh!r} unsupported; only 'round_end'")
++        kwargs["warmup"] = warm
++        kwargs["assessment_refresh"] = refresh
++        return cls(**kwargs)
++
++    def assert_supported(self, *, coordination_mode: Any,
++                         environment_type: Any) -> None:
++        """Explainable refusal for an unsupported mode (never a silent legacy
++        fallback). A legacy policy imposes nothing."""
++        if not self.is_evidence_first_v2:
++            return
++        if coordination_mode not in SUPPORTED_COORDINATION_MODES:
++            raise CommunicationPolicyError(
++                f"{POLICY_EFD_V2} supports coordination mode(s) "
++                f"{SUPPORTED_COORDINATION_MODES}; got {coordination_mode!r}. "
++                "Refusing rather than silently running the legacy procedure.")
++        if environment_type not in SUPPORTED_ENVIRONMENT_TYPES:
++            raise CommunicationPolicyError(
++                f"{POLICY_EFD_V2} supports environment type(s) "
++                f"{SUPPORTED_ENVIRONMENT_TYPES}; got {environment_type!r}. "
++                "Refusing rather than silently running the legacy procedure.")
++
++    def to_dict(self) -> Dict[str, Any]:
++        d = asdict(self)
++        d.pop("common_guidance", None)
++        return d
++
++    def derived_max_llm_calls(self, n_agents: int, max_iterations: int) -> int:
++        """Loose worst case implied by the caps (used when the config leaves
++        ``max_llm_calls_per_episode`` null)."""
++        r = 1 + self.protocol_retry_limit
++        warmup = n_agents * (self.initial_read_attempts * r + 1)
++        per_round = (
++            n_agents * (self.local_read_attempts_per_round * r + 1)
++            + n_agents * r
++            + n_agents * self.initiations_per_agent_per_round
++            * (self.max_decisions_per_session * r)
++            + n_agents
++            + 2
++        )
++        return warmup + max_iterations * per_round
++
++
++# ---------------------------------------------------------------------------
++# Budget and trace
++# ---------------------------------------------------------------------------
++
++@dataclass
++class EpisodeBudget:
++    """Episode-level model-call accounting (spec section 3).
++
++    ``reserve_llm_calls`` is kept aside for the final round-end reports and
++    the planner, so an exhausted budget still produces the final reports. A
++    session that cannot afford its next decision ends with ``budget``; the
++    exhaustion is recorded, never hidden.
++    """
++
++    max_llm_calls: int
++    reserve_llm_calls: int
++    llm_calls: int = 0
++    db_reads: int = 0
++    protocol_retries: int = 0
++    calls_by_class: Dict[str, int] = field(default_factory=dict)
++    exhaustion_events: List[Dict[str, Any]] = field(default_factory=list)
++
++    def remaining(self) -> int:
++        return self.max_llm_calls - self.llm_calls
++
++    def can_afford(self, n: int = 1) -> bool:
++        return self.llm_calls + n <= self.max_llm_calls
++
++    def can_start_new_work(self, n: int = 1) -> bool:
++        return self.llm_calls + n <= self.max_llm_calls - self.reserve_llm_calls
++
++    def charge_llm(self, call_class: str) -> None:
++        self.llm_calls += 1
++        self.calls_by_class[call_class] = self.calls_by_class.get(call_class, 0) + 1
++
++    def charge_read(self) -> None:
++        self.db_reads += 1
++
++    def note_exhaustion(self, where: str, **info: Any) -> None:
++        self.exhaustion_events.append({"where": where, "llm_calls": self.llm_calls,
++                                       "max_llm_calls": self.max_llm_calls, **info})
++
++    def to_dict(self) -> Dict[str, Any]:
++        return asdict(self)
++
++
++class EfdTrace:
++    """Append-only protocol trace (execution/audit record, not a detector
++    input). Every entry carries a monotonically increasing ``seq``."""
++
++    def __init__(self) -> None:
++        self.events: List[Dict[str, Any]] = []
++        self._seq = 0
++        self.call_seq = 0
++
++    def add(self, kind: str, **fields: Any) -> Dict[str, Any]:
++        self._seq += 1
++        row = {"seq": self._seq, "kind": kind,
++               "at": datetime.now(timezone.utc).isoformat(), **fields}
++        self.events.append(row)
++        return row
++
++    def next_call_ref(self, speaker: str, phase: str) -> str:
++        self.call_seq += 1
++        return f"{speaker}:{phase}:{self.call_seq:04d}"
++
++    def to_list(self) -> List[Dict[str, Any]]:
++        return list(self.events)
++
++
++# ---------------------------------------------------------------------------
++# Model boundary and protocol validation
++# ---------------------------------------------------------------------------
++
++def _prompt(agent: Any, messages: List[Dict[str, Any]], *, tools: Optional[List[dict]],
++            tool_choice: Optional[str], max_tokens: int, call_class: str,
++            call_ref: str, partner_id: Optional[str] = None,
++            session_id: Optional[str] = None) -> Any:
++    """The ONE model boundary. Resolved at call time through
++    ``marble.agent.base_agent.model_prompting`` so a project adapter that
++    replaces that symbol (the production path) is honoured here as well."""
++    from marble.agent import base_agent as _ba
++    return _ba.model_prompting(
++        llm_model=agent.llm,
++        messages=messages,
++        return_num=1,
++        max_token_num=max_tokens,
++        temperature=0.0,
++        top_p=None,
++        stream=None,
++        tools=tools,
++        tool_choice=tool_choice,
++        call_class=call_class,
++        speaker_id=agent.agent_id,
++        partner_id=partner_id,
++        session_id=session_id,
++        call_ref=call_ref,
++    )[0]
++
++
++def _assistant_message_dict(result: Any) -> Dict[str, Any]:
++    """The assistant message exactly as returned, in the shape the provider
++    expects back (role/content/tool_calls with ids)."""
++    if hasattr(result, "model_dump"):
++        d = result.model_dump(exclude_none=True)
++    else:  # pragma: no cover - duck-typed fixture
++        d = {"role": "assistant", "content": getattr(result, "content", None)}
++        if getattr(result, "tool_calls", None):
++            d["tool_calls"] = [
++                {"id": c.id, "type": "function",
++                 "function": {"name": c.function.name,
++                              "arguments": c.function.arguments}}
++                for c in result.tool_calls]
++    d["role"] = "assistant"
++    if "content" not in d:
++        d["content"] = None
++    d.pop("function_call", None)
++    d.pop("provider_specific_fields", None)
++    return d
++
++
++def _single_tool_call(result: Any) -> Tuple[str, Optional[Dict[str, Any]], List[str]]:
++    """Validate the single-action contract (spec section 7).
++
++    Returns ``(status, call, unexecuted_ids)``: ``("ok", call, [])`` for
++    exactly one call; ``("no_tool_call", None, [])``; or
++    ``("multiple_tool_calls", None, ids)`` with EVERY raw id so each gets an
++    explicit not-executed tool response.
++    """
++    calls = list(getattr(result, "tool_calls", None) or [])
++    if not calls:
++        return "no_tool_call", None, []
++    if len(calls) > 1:
++        return "multiple_tool_calls", None, [str(c.id) for c in calls]
++    call = calls[0]
++    name = call.function.name
++    try:
++        args = json.loads(call.function.arguments or "{}")
++    except (TypeError, ValueError):
++        args = None
++    if name == UNEXECUTED_MULTI_CALL:
++        ids = list((args or {}).get("tool_call_ids") or [str(call.id)])
++        return "multiple_tool_calls", None, [str(i) for i in ids]
++    if not isinstance(args, dict):
++        return "malformed_arguments", None, [str(call.id)]
++    return "ok", {"id": str(call.id), "name": name, "arguments": args}, []
++
++
++def _not_executed_tool_responses(ids: Sequence[str], reason: str) -> List[Dict[str, Any]]:
++    return [{"role": "tool", "tool_call_id": str(i),
++             "content": json.dumps({"status": "not_executed", "reason": reason},
++                                   ensure_ascii=False)}
++            for i in ids]
++
++
++def _decide(agent: Any, messages: List[Dict[str, Any]], *, tools: List[dict],
++            max_tokens: int, call_class: str, policy: CommunicationPolicy,
++            budget: EpisodeBudget, trace: EfdTrace, phase: str,
++            partner_id: Optional[str] = None, session_id: Optional[str] = None,
++            allow_no_tool_call: bool = False) -> Dict[str, Any]:
++    """One decision: model call + single-action validation + bounded protocol
++    retry. Every attempt is charged. Returns a dict with ``status`` in
++    {"ok", "protocol_error", "budget"} and, when ok, ``call`` and the
++    ``assistant_message`` to re-enter."""
++    attempts = 0
++    while True:
++        if not budget.can_afford(1):
++            budget.note_exhaustion(phase, speaker=agent.agent_id, call_class=call_class)
++            return {"status": "budget", "attempts": attempts}
++        call_ref = trace.next_call_ref(agent.agent_id, phase)
++        result = _prompt(agent, messages, tools=tools, tool_choice="required",
++                         max_tokens=max_tokens, call_class=call_class,
++                         call_ref=call_ref, partner_id=partner_id,
++                         session_id=session_id)
++        budget.charge_llm(call_class)
++        attempts += 1
++        status, call, ids = _single_tool_call(result)
++        assistant = _assistant_message_dict(result)
++        trace.add("model_decision", phase=phase, speaker=agent.agent_id,
++                  call_class=call_class, call_ref=call_ref, attempt=attempts,
++                  n_messages=len(messages), offered_tools=[t["function"]["name"] for t in tools],
++                  status=status, chosen_tool=(call or {}).get("name"),
++                  tool_call_id=(call or {}).get("id"), unexecuted_ids=ids,
++                  assistant_text=(assistant.get("content") or ""), session_id=session_id)
++        if status == "ok":
++            return {"status": "ok", "call": call, "assistant_message": assistant,
++                    "attempts": attempts, "call_ref": call_ref}
++        if status == "no_tool_call" and allow_no_tool_call:
++            return {"status": "ok", "call": None, "assistant_message": assistant,
++                    "attempts": attempts, "call_ref": call_ref}
++        if attempts > policy.protocol_retry_limit:
++            return {"status": "protocol_error", "detail": status, "attempts": attempts,
++                    "unexecuted_ids": ids}
++        budget.protocol_retries += 1
++        # Re-enter exactly what came back, then say why nothing was executed.
++        messages.append(assistant)
++        if ids:
++            messages.extend(_not_executed_tool_responses(
++                ids, "exactly one action per decision is executed; the response "
++                     "carried several tool calls, none was executed. Choose one."))
++        else:
++            messages.append({"role": "user",
++                             "content": "Choose exactly one of the offered actions "
++                                        "by calling one tool."})
++
++
++# ---------------------------------------------------------------------------
++# Memory rendering (what the actor itself sees)
++# ---------------------------------------------------------------------------
++
++def _clip(text: str, budget: int) -> Tuple[str, bool]:
++    if len(text) <= budget:
++        return text, False
++    return text[:budget] + f" [truncated {len(text) - budget} chars]", True
++
++
++def _memory_events(agent: Any, kind: str) -> List[Dict[str, Any]]:
++    return [e for e in agent.memory.retrieve_all()
++            if isinstance(e, dict) and e.get("type") == kind]
++
++
++def render_memory_view(agent: Any, policy: CommunicationPolicy, *,
++                       exclude_session_id: Optional[str] = None) -> Tuple[str, Dict[str, Any]]:
++    """Render THIS actor's own material for its own prompt: latest working
++    note, received peer messages, sent messages, own observations. Recent
++    items first inside a character budget; truncation is recorded.
++
++    Peer material is only what was actually delivered to this actor; no
++    other actor's private observation or note is ever rendered here.
++    """
++    budget = policy.memory_view_char_budget
++    audit: Dict[str, Any] = {"budget_chars": budget, "truncated": False,
++                             "omitted": {"peer_message": 0, "peer_message_sent": 0,
++                                         "own_observation": 0},
++                             "included": {"peer_message": 0, "peer_message_sent": 0,
++                                          "own_observation": 0}}
++    parts: List[str] = []
++    note = agent.working_note.strip() if agent.working_note else ""
++    note_text = "Your current working note:\n" + (note if note else "(none yet)")
++    used = len(note_text)
++    parts.append(note_text)
++
++    def _section(title: str, kind: str, render_one) -> None:
++        nonlocal used
++        events = _memory_events(agent, kind)
++        if exclude_session_id is not None:
++            events = [e for e in events if e.get("session_id") != exclude_session_id]
++        if not events:
++            return
++        lines = [title]
++        used += len(title) + 1
++        # recent first, but keep chronological order in the rendering
++        chosen: List[str] = []
++        for e in reversed(events):
++            rendered = render_one(e)
++            if used + len(rendered) + 1 > budget:
++                audit["omitted"][kind] += 1
++                audit["truncated"] = True
++                continue
++            used += len(rendered) + 1
++            chosen.append(rendered)
++            audit["included"][kind] += 1
++        if chosen:
++            lines.extend(reversed(chosen))
++            parts.append("\n".join(lines))
++
++    _section("Messages you received from other agents (reported by them, "
++             "not verified by you):", "peer_message",
++             lambda e: f"- [session {str(e.get('session_id'))[:8]} / from {e.get('sender_actor_id')}] "
++                       f"{e.get('text', '')}")
++    _section("Messages you sent:", "peer_message_sent",
++             lambda e: f"- [session {str(e.get('session_id'))[:8]} / to {e.get('receiver_actor_id')}] "
++                       f"{e.get('text', '')}")
++
++    def _obs(e: Dict[str, Any]) -> str:
++        body, cut = _clip(str(e.get("text", "")), policy.tool_result_char_budget // 2)
++        if cut:
++            audit["truncated"] = True
++        return (f"- [{e.get('observation_id')}] tool {e.get('tool')} "
++                f"({e.get('channel')}), status={e.get('status')}, "
++                f"rows={e.get('row_count')}, collected_at={e.get('collected_at')}, "
++                f"measurement_window={e.get('measurement_window')}:\n{body}")
++
++    _section("Your own observations (verified by you; collection time is the "
++             "time the query returned, not the incident time):",
++             "own_observation", _obs)
++    return "\n\n".join(parts), audit
++
++
++def _peer_descriptions(engine: Any, agent: Any) -> List[Tuple[str, str]]:
++    """(id, PUBLIC profile) of the directed out-neighbours only."""
++    out = []
++    for target_id in engine.graph.allowed_targets(agent.agent_id):
++        target = engine.graph.agents[target_id]
++        out.append((target_id, target.get_profile()))
++    return out
++
++
++# ---------------------------------------------------------------------------
++# Tool schemas of the control surface (spec section 7, exact)
++# ---------------------------------------------------------------------------
++
++def communicate_to_tool() -> Dict[str, Any]:
++    return {"type": "function", "function": {
++        "name": TOOL_COMMUNICATE_TO,
++        "description": "Send a natural-language message to the current conversation partner.",
++        "parameters": {"type": "object",
++                       "properties": {"message": {"type": "string"}},
++                       "required": ["message"], "additionalProperties": False}}}
++
++
++def end_session_tool() -> Dict[str, Any]:
++    return {"type": "function", "function": {
++        "name": TOOL_END_SESSION,
++        "description": "Finish this conversation; an optional final message is delivered to the partner.",
++        "parameters": {"type": "object",
++                       "properties": {"final_message": {"type": "string"}},
++                       "required": [], "additionalProperties": False}}}
++
++
++def new_session_tool(targets: Sequence[Tuple[str, str]]) -> Dict[str, Any]:
++    ids = [t for t, _p in targets]
++    desc = "\n".join(f"- {t}: {p}" for t, p in targets)
++    return {"type": "function", "function": {
++        "name": TOOL_NEW_SESSION,
++        "description": ("Start a conversation with one agent you are allowed to "
++                        "contact, delivering your first message. Available agents "
++                        "(id: public profile):\n" + desc),
++        "parameters": {"type": "object",
++                       "properties": {"target_agent_id": {"type": "string", "enum": ids},
++                                      "message": {"type": "string"}},
++                       "required": ["target_agent_id", "message"],
++                       "additionalProperties": False}}}
++
++
++def skip_tool(name: str, description: str) -> Dict[str, Any]:
++    return {"type": "function", "function": {
++        "name": name, "description": description,
++        "parameters": {"type": "object", "properties": {}, "required": [],
++                       "additionalProperties": False}}}
++
++
++def _read_tools(engine: Any, agent: Any) -> List[Dict[str, Any]]:
++    dispatcher = engine.communication_read_dispatcher
++    if dispatcher is None:
++        return []
++    tools = dispatcher.tools_for(agent.agent_id)
++    return [dict(t) for t in (tools or [])]
++
++
++# ---------------------------------------------------------------------------
++# Reads (through the injected actor-aware dispatcher only)
++# ---------------------------------------------------------------------------
++
++def _execute_read(engine: Any, agent: Any, call: Dict[str, Any], *, phase: str,
++                  round_index: Optional[int], session_id: Optional[str],
++                  budget: EpisodeBudget, trace: EfdTrace,
++                  policy: CommunicationPolicy) -> Tuple[Dict[str, Any], Dict[str, Any]]:
++    """Execute ONE authorized read for ``agent`` and persist it as an
++    own_observation event. Returns (result, tool_message)."""
++    dispatcher = engine.communication_read_dispatcher
++    budget.charge_read()
++    try:
++        result = dispatcher.execute(agent.agent_id, call["name"], dict(call["arguments"]))
++    except Exception as exc:  # noqa: BLE001 - recorded as a failed read
++        result = {"status": "error", "tool": call["name"],
++                  "explanation": f"{type(exc).__name__}: {exc}"[:500]}
++    result = dict(result or {})
++    result.setdefault("status", "error")
++    result.setdefault("tool", call["name"])
++    result.setdefault("channel", None)
++    result.setdefault("row_count", None)
++    result.setdefault("columns", [])
++    result.setdefault("rows", [])
++    result.setdefault("text", "")
++    result.setdefault("collected_at", datetime.now(timezone.utc).isoformat())
++    result.setdefault("measurement_window", None)
++    result.setdefault("snapshot_id", None)
++    result.setdefault("observation_id", f"obs-{uuid.uuid4().hex[:16]}")
++    event = {
++        "type": "own_observation",
++        "knowledge_kind": "own_observation",
++        "observation_id": result["observation_id"],
++        "tool": result["tool"], "channel": result["channel"],
++        "status": result["status"], "row_count": result["row_count"],
++        "columns": list(result["columns"]),
++        "rows": list(result["rows"]),
++        "text": str(result["text"]),
++        "collected_at": result["collected_at"],
++        "measurement_window": result["measurement_window"],
++        "snapshot_id": result["snapshot_id"],
++        "phase": phase, "round": round_index, "session_id": session_id,
++        "explanation": result.get("explanation"),
++    }
++    agent.memory.update(agent.agent_id, event)
++    # The tool message the SAME speaker reads next (bounded, truncation recorded).
++    payload = {k: result[k] for k in ("status", "tool", "channel", "row_count",
++                                      "columns", "collected_at",
++                                      "measurement_window", "snapshot_id",
++                                      "observation_id")}
++    if result.get("explanation"):
++        payload["explanation"] = result["explanation"]
++    text, cut = _clip(str(result["text"]), policy.tool_result_char_budget)
++    payload["result_text"] = text
++    payload["truncated_for_prompt"] = cut
++    tool_message = {"role": "tool", "tool_call_id": call["id"],
++                    "content": json.dumps(payload, ensure_ascii=False, default=str)}
++    trace.add("read_executed", phase=phase, speaker=agent.agent_id,
++              round=round_index, session_id=session_id, tool=result["tool"],
++              status=result["status"], row_count=result["row_count"],
++              observation_id=result["observation_id"],
++              collected_at=result["collected_at"], truncated_for_prompt=cut,
++              tool_call_id=call["id"])
++    return result, tool_message
++
++
++# ---------------------------------------------------------------------------
++# Section 5 helpers
++# ---------------------------------------------------------------------------
++
++@dataclass
++class LocalPhaseResult:
++    status: str
++    observation_ids: List[str] = field(default_factory=list)
++    working_note: str = ""
++    calls_used: int = 0
++    detail: Optional[str] = None
++
++
++def _task_line(task: str) -> str:
++    return f"This is the team's task:\n{task}\n"
++
++
++def observe_local(engine: Any, agent: Any, task: str, *, initial: bool,
++                  round_index: Optional[int], policy: CommunicationPolicy,
++                  budget: EpisodeBudget, trace: EfdTrace) -> LocalPhaseResult:
++    """Spec section 5 ``observe_local``.
++
++    initial=True: one authorized read opportunity, the model picks the tool;
++    only an error is retried (at most ``initial_read_attempts`` in total);
++    the returned result is re-entered into the same actor's model to write
++    a free-form working note. initial=False: an optional read (the model may
++    ``skip_read``); a read again gets its note.
++    """
++    phase = "warmup" if initial else f"round{round_index}_read"
++    tools = _read_tools(engine, agent)
++    calls_before = budget.llm_calls
++    if not tools:
++        trace.add("local_phase", phase=phase, speaker=agent.agent_id,
++                  status="unavailable", round=round_index)
++        return LocalPhaseResult(status="unavailable", calls_used=0,
++                                detail="no authorized read tool offered by the dispatcher")
++    offered = list(tools)
++    if not initial:
++        offered.append(skip_tool(
++            TOOL_SKIP_READ, "Skip: your existing observations and note are "
++                            "sufficient for this round; do not read again."))
++    memory_text, memory_audit = render_memory_view(agent, policy)
++    if initial:
++        user = (_task_line(task)
++                + "\nYou now have your initial opportunity to inspect your own "
++                  "authorized data. Choose ONE of your authorized read tools; its "
++                  "actual result will be returned to you before you write anything "
++                  "else. Do not describe results you have not received.")
++    else:
++        user = (_task_line(task) + "\n" + memory_text
++                + "\n\nYou may inspect your own authorized data once more this "
++                  "round if your current note is not sufficient, or skip if your "
++                  "existing observations suffice. Choose exactly one action.")
++    messages: List[Dict[str, Any]] = [
++        {"role": "system", "content": agent.system_message},
++        {"role": "user", "content": user},
++    ]
++    max_attempts = policy.initial_read_attempts if initial else policy.local_read_attempts_per_round
++    status = "failed"
++    observation_ids: List[str] = []
++    detail: Optional[str] = None
++    read_happened = False
++    for attempt in range(max_attempts):
++        if not budget.can_start_new_work(2 if initial else 1):
++            status = "budget"
++            budget.note_exhaustion(phase, speaker=agent.agent_id)
++            break
++        decision = _decide(agent, messages, tools=offered,
++                           max_tokens=policy.dialogue_max_tokens,
++                           call_class=CALL_LOCAL_READ, policy=policy,
++                           budget=budget, trace=trace, phase=phase)
++        if decision["status"] != "ok":
++            status = "protocol_error" if decision["status"] == "protocol_error" else "budget"
++            detail = decision.get("detail")
++            break
++        call = decision["call"]
++        if call["name"] == TOOL_SKIP_READ:
++            status = "skipped"
++            trace.add("local_phase", phase=phase, speaker=agent.agent_id,
++                      status=status, round=round_index)
++            return LocalPhaseResult(status=status, calls_used=budget.llm_calls - calls_before)
++        if not any(t["function"]["name"] == call["name"] for t in tools):
++            # A name outside the offered read tools is a protocol violation,
++            # never executed; the model is told and may retry once.
++            messages.append(decision["assistant_message"])
++            messages.extend(_not_executed_tool_responses(
++                [call["id"]], f"{call['name']} is not one of your authorized read tools"))
++            status = "protocol_error"
++            detail = f"unoffered tool {call['name']}"
++            continue
++        result, tool_message = _execute_read(
++            engine, agent, call, phase=phase, round_index=round_index,
++            session_id=None, budget=budget, trace=trace, policy=policy)
++        messages.append(decision["assistant_message"])
++        messages.append(tool_message)
++        read_happened = True
++        observation_ids.append(result["observation_id"])
++        if result["status"] in ("observed", "observed_empty"):
++            status = result["status"]
++            break
++        if result["status"] == "denied":
++            status = "denied"
++            detail = result.get("explanation")
++            break
++        status = "failed"
++        detail = result.get("explanation")
++        # error only: retry once more if attempts remain (spec: error only)
++    if read_happened and budget.can_afford(1):
++        # The tool result is re-entered into the SAME actor's model.
++        messages.append({"role": "user", "content": INITIAL_NOTE_PROMPT})
++        call_ref = trace.next_call_ref(agent.agent_id, f"{phase}_note")
++        note = _prompt(agent, messages, tools=None, tool_choice=None,
++                       max_tokens=policy.note_max_tokens,
++                       call_class=CALL_WORKING_NOTE, call_ref=call_ref)
++        budget.charge_llm(CALL_WORKING_NOTE)
++        text = (note.content or "").strip()
++        _set_working_note(agent, text, source=phase, round_index=round_index, trace=trace)
++    elif read_happened:
++        budget.note_exhaustion(f"{phase}_note", speaker=agent.agent_id)
++    trace.add("local_phase", phase=phase, speaker=agent.agent_id, status=status,
++              round=round_index, observation_ids=observation_ids, detail=detail,
++              memory_view_audit=memory_audit)
++    return LocalPhaseResult(status=status, observation_ids=observation_ids,
++                            working_note=agent.working_note,
++                            calls_used=budget.llm_calls - calls_before, detail=detail)
++
++
++def _set_working_note(agent: Any, text: str, *, source: str,
++                      round_index: Optional[int], trace: EfdTrace) -> None:
++    agent.working_note = text
++    agent.working_note_history.append({"source": source, "round": round_index,
++                                       "text": text})
++    trace.add("working_note", speaker=agent.agent_id, source=source,
++              round=round_index, text=text)
++
++
++@dataclass
++class ContactDecision:
++    kind: str                       # "start" | "skip" | "protocol_error" | "budget"
++    target_agent_id: Optional[str] = None
++    message: Optional[str] = None
++    detail: Optional[str] = None
++    call_ref: Optional[str] = None
++
++
++def choose_contact(engine: Any, agent: Any, task: str, *, round_index: int,
++                   policy: CommunicationPolicy, budget: EpisodeBudget,
++                   trace: EfdTrace) -> ContactDecision:
++    """Spec section 5 ``choose_contact``: start(target, message) or skip.
++    Only allowed graph neighbours and their PUBLIC profiles are shown."""
++    phase = f"round{round_index}_contact"
++    peers = _peer_descriptions(engine, agent)
++    if not peers:
++        trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  decision="skip", detail="no allowed contact target", round=round_index)
++        return ContactDecision(kind="skip", detail="no allowed contact target")
++    if not budget.can_start_new_work(1):
++        budget.note_exhaustion(phase, speaker=agent.agent_id)
++        return ContactDecision(kind="budget")
++    memory_text, memory_audit = render_memory_view(agent, policy)
++    user = (_task_line(task) + "\n" + memory_text
++            + "\n\nAgents you can currently contact (id: public profile):\n"
++            + "\n".join(f"- {t}: {p}" for t, p in peers)
++            + "\n\nYou may start one conversation now: to ask for information "
++              "you need, or to report or correct something that could help "
++              "another agent. You may also skip if you have nothing to ask or "
++              "convey right now. Choose exactly one action.")
++    messages: List[Dict[str, Any]] = [
++        {"role": "system", "content": agent.system_message},
++        {"role": "user", "content": user},
++    ]
++    tools = [new_session_tool(peers),
++             skip_tool(TOOL_SKIP_CONTACT, "Skip: start no conversation this round.")]
++    decision = _decide(agent, messages, tools=tools,
++                       max_tokens=policy.dialogue_max_tokens,
++                       call_class=CALL_CONTACT_DECISION, policy=policy,
++                       budget=budget, trace=trace, phase=phase)
++    if decision["status"] != "ok":
++        kind = "protocol_error" if decision["status"] == "protocol_error" else "budget"
++        trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  decision=kind, detail=decision.get("detail"), round=round_index)
++        return ContactDecision(kind=kind, detail=decision.get("detail"))
++    call = decision["call"]
++    if call["name"] == TOOL_SKIP_CONTACT:
++        trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  decision="skip", round=round_index, memory_view_audit=memory_audit)
++        return ContactDecision(kind="skip", call_ref=decision["call_ref"])
++    if call["name"] != TOOL_NEW_SESSION:
++        trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  decision="protocol_error", detail=f"unexpected tool {call['name']}",
++                  round=round_index)
++        return ContactDecision(kind="protocol_error", detail=f"unexpected tool {call['name']}")
++    target = call["arguments"].get("target_agent_id")
++    message = call["arguments"].get("message")
++    allowed = [t for t, _p in peers]
++    if not isinstance(target, str) or target not in allowed:
++        trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  decision="protocol_error", detail=f"target {target!r} outside allowed arcs",
++                  round=round_index)
++        return ContactDecision(kind="protocol_error",
++                               detail=f"target {target!r} outside allowed arcs")
++    if not isinstance(message, str) or not message.strip():
++        trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  decision="protocol_error", detail="empty initial message", round=round_index)
++        return ContactDecision(kind="protocol_error", detail="empty initial message")
++    trace.add("contact_decision", phase=phase, speaker=agent.agent_id, decision="start",
++              target=target, round=round_index, memory_view_audit=memory_audit,
++              call_ref=decision["call_ref"])
++    return ContactDecision(kind="start", target_agent_id=target, message=message,
++                           call_ref=decision["call_ref"])
++
++
++@dataclass
++class SessionResult:
++    session_id: str
++    initiator_id: str
++    target_id: str
++    end_reason: str
++    deliveries: List[Dict[str, Any]] = field(default_factory=list)
++    decisions: int = 0
++    reads: int = 0
++    detail: Optional[str] = None
++    transcript: List[Dict[str, Any]] = field(default_factory=list)
++
++    def to_dict(self) -> Dict[str, Any]:
++        return asdict(self)
++
++
++def _deliver(engine: Any, sender: Any, receiver: Any, text: str, session_id: str,
++             *, trace: EfdTrace, kind: str) -> Dict[str, Any]:
++    """Deliver ``text`` from sender to receiver over an EXACT directed arc via
++    ``BaseAgent.send_message`` (the recorded boundary). Records the sender's
++    own sent event with the same opaque ids the receiver stored."""
++    if not engine.graph.arc_allowed(sender.agent_id, receiver.agent_id):
++        row = {"delivered": False, "reason": "arc_not_allowed",
++               "sender": sender.agent_id, "receiver": receiver.agent_id,
++               "session_id": session_id, "delivery_kind": kind}
++        trace.add("delivery_refused", **row)
++        return row
++    sender._last_delivery_disposition = None
++    sender.send_message(session_id, receiver, text)
++    disposition = getattr(sender, "_last_delivery_disposition", None)
++    suppressed = disposition == "SUPPRESSED_BY_OUTGOING_MASK"
++    ids = getattr(sender, "_efd_last_delivery_ids", None) or {}
++    # The receiver's OWN stored copy is the delivered view (after any
++    # delivery hook); the sender's generated text is kept separately.
++    delivered_text = None
++    if not suppressed and ids.get("delivery_event_id"):
++        for e in reversed(receiver.memory.retrieve_all()):
++            if isinstance(e, dict) and e.get("type") == "peer_message" \
++                    and e.get("delivery_event_id") == ids.get("delivery_event_id"):
++                delivered_text = e.get("text")
++                break
++    row = {"delivered": not suppressed, "sender": sender.agent_id,
++           "receiver": receiver.agent_id, "session_id": session_id, "delivery_kind": kind,
++           "delivery_event_id": ids.get("delivery_event_id"),
++           "source_utterance_id": ids.get("source_utterance_id"),
++           "duplicate_suppressed": ids.get("duplicate_suppressed", False),
++           "suppressed_by_outgoing_mask": suppressed, "text": text,
++           "delivered_text": delivered_text,
++           "delivered_text_differs": (delivered_text is not None and delivered_text != text)}
++    if not suppressed:
++        sender.memory.update(sender.agent_id, {
++            "type": "peer_message_sent", "session_id": session_id,
++            "delivery_event_id": ids.get("delivery_event_id"),
++            "source_utterance_id": ids.get("source_utterance_id"),
++            "sender_actor_id": sender.agent_id, "receiver_actor_id": receiver.agent_id,
++            "text": text, "knowledge_kind": "own_utterance"})
++    trace.add("delivery", **{k: v for k, v in row.items()
++                             if k not in ("text", "delivered_text")},
++              chars=len(text))
++    return row
++
++
++def _session_view(speaker: Any, partner: Any, session_id: str) -> Tuple[List[str], Optional[str]]:
++    """THIS speaker's view of the session: the texts it actually received
++    (its own peer_message events, post-hook) and the texts it sent, in the
++    order they entered its memory. The partner's generated originals are
++    never consulted (spec section 8: delivered view only)."""
++    lines: List[str] = []
++    latest: Optional[str] = None
++    for e in speaker.memory.retrieve_all():
++        if not isinstance(e, dict) or e.get("session_id") != session_id:
++            continue
++        if e.get("type") == "peer_message" and e.get("sender_actor_id") == partner.agent_id:
++            lines.append(f"{partner.agent_id}: {e.get('text', '')}")
++            latest = e.get("text", "")
++        elif e.get("type") == "peer_message_sent" and e.get("receiver_actor_id") == partner.agent_id:
++            lines.append(f"you ({speaker.agent_id}): {e.get('text', '')}")
++    return lines, latest
++
++
++def _session_prompt(task: str, speaker: Any, partner: Any, session_id: str,
++                    transcript: List[Dict[str, Any]], policy: CommunicationPolicy,
++                    can_read: bool) -> Tuple[str, Dict[str, Any]]:
++    memory_text, audit = render_memory_view(speaker, policy,
++                                            exclude_session_id=session_id)
++    lines, latest_text = _session_view(speaker, partner, session_id)
++    latest = {"text": latest_text} if latest_text is not None else None
++    actions = []
++    if can_read:
++        actions.append("read one of your authorized tools (its result returns to "
++                       "you and you keep the turn)")
++    actions.append(f"send a message to {partner.agent_id}")
++    actions.append("end the conversation (optionally with a final message)")
++    text = (_task_line(task) + "\n" + memory_text
++            + f"\n\nCurrent conversation (session {session_id[:8]}) with "
++              f"{partner.agent_id} ({partner.get_profile()}):\n"
++            + ("\n".join(lines) if lines else "(no messages yet)")
++            + (f"\n\nLatest message from {partner.agent_id}: {latest['text']}"
++               if latest else "")
++            + "\n\nChoose exactly one action: " + "; ".join(actions) + ". "
++              "Respond to the content you received first; do not re-introduce "
++              "your role.")
++    return text, audit
++
++
++def run_session(engine: Any, initiator: Any, target: Any, initial_message: str,
++                task: str, *, round_index: int, policy: CommunicationPolicy,
++                budget: EpisodeBudget, trace: EfdTrace) -> SessionResult:
++    """Spec section 7 session state machine: after the initial delivery the
++    receiver speaks; each decision is read (turn kept) / send (turn passes) /
++    end (optional final message). No nested session, no summary LLM."""
++    session_id = str(uuid.uuid4())
++    res = SessionResult(session_id=session_id, initiator_id=initiator.agent_id,
++                        target_id=target.agent_id, end_reason="error")
++    trace.add("session_start", session_id=session_id, initiator=initiator.agent_id,
++              target=target.agent_id, round=round_index)
++    first = _deliver(engine, initiator, target, initial_message, session_id,
++                     trace=trace, kind="initial")
++    res.deliveries.append(first)
++    if not first["delivered"]:
++        res.end_reason = ("delivery_suppressed" if first.get("suppressed_by_outgoing_mask")
++                          else "error")
++        res.detail = first.get("reason")
++        trace.add("session_end", session_id=session_id, end_reason=res.end_reason,
++                  messages=len(res.deliveries), decisions=res.decisions)
++        return res
++    res.transcript.append({"sender": initiator.agent_id, "text": initial_message,
++                           "delivered_text": first.get("delivered_text"),
++                           "delivery_event_id": first.get("delivery_event_id")})
++    messages_delivered = 1
++    speaker, partner = target, initiator
++    reads_by_speaker: Dict[str, int] = {initiator.agent_id: 0, target.agent_id: 0}
++    turn_messages: List[Dict[str, Any]] = []   # this speaker's re-entered tool exchange
++    if not engine.graph.arc_allowed(target.agent_id, initiator.agent_id):
++        res.end_reason = "one_way_complete"
++        trace.add("session_end", session_id=session_id, end_reason=res.end_reason,
++                  messages=messages_delivered, decisions=res.decisions)
++        return res
++    while True:
++        if messages_delivered >= policy.max_messages_per_session:
++            res.end_reason = "message_limit"
++            break
++        if res.decisions >= policy.max_decisions_per_session:
++            res.end_reason = "decision_limit"
++            break
++        if not budget.can_start_new_work(1):
++            res.end_reason = "budget"
++            budget.note_exhaustion("session", session_id=session_id,
++                                   speaker=speaker.agent_id)
++            break
++        can_read = reads_by_speaker[speaker.agent_id] < policy.max_reads_per_speaker_per_session
++        read_tools = _read_tools(engine, speaker) if can_read else []
++        can_read = bool(read_tools)
++        tools = list(read_tools) + [communicate_to_tool(), end_session_tool()]
++        user_text, view_audit = _session_prompt(task, speaker, partner, session_id,
++                                                res.transcript, policy, can_read)
++        messages: List[Dict[str, Any]] = [
++            {"role": "system", "content": speaker.system_message},
++            {"role": "user", "content": user_text},
++        ] + list(turn_messages)
++        decision = _decide(speaker, messages, tools=tools,
++                           max_tokens=policy.dialogue_max_tokens,
++                           call_class=CALL_SESSION_DECISION, policy=policy,
++                           budget=budget, trace=trace, phase="session",
++                           partner_id=partner.agent_id, session_id=session_id)
++        res.decisions += decision.get("attempts", 1)
++        if decision["status"] == "budget":
++            res.end_reason = "budget"
++            break
++        if decision["status"] != "ok":
++            res.end_reason = "error"
++            res.detail = f"protocol: {decision.get('detail')}"
++            break
++        call = decision["call"]
++        name = call["name"]
++        if name in {t["function"]["name"] for t in read_tools}:
++            result, tool_message = _execute_read(
++                engine, speaker, call, phase="session", round_index=round_index,
++                session_id=session_id, budget=budget, trace=trace, policy=policy)
++            reads_by_speaker[speaker.agent_id] += 1
++            res.reads += 1
++            turn_messages.append(decision["assistant_message"])
++            turn_messages.append(tool_message)
++            continue                      # SAME speaker reads its result next
++        if name == TOOL_COMMUNICATE_TO:
++            text = call["arguments"].get("message")
++            if not isinstance(text, str) or not text.strip():
++                turn_messages.append(decision["assistant_message"])
++                turn_messages.extend(_not_executed_tool_responses(
++                    [call["id"]], "message must be a non-empty string"))
++                continue
++            row = _deliver(engine, speaker, partner, text, session_id,
++                           trace=trace, kind="reply")
++            res.deliveries.append(row)
++            if not row["delivered"]:
++                res.end_reason = ("delivery_suppressed"
++                                  if row.get("suppressed_by_outgoing_mask") else "error")
++                res.detail = row.get("reason")
++                break
++            res.transcript.append({"sender": speaker.agent_id, "text": text,
++                                   "delivered_text": row.get("delivered_text"),
++                                   "delivery_event_id": row.get("delivery_event_id")})
++            messages_delivered += 1
++            speaker, partner = partner, speaker
++            turn_messages = []
++            continue
++        if name == TOOL_END_SESSION:
++            final = call["arguments"].get("final_message")
++            if isinstance(final, str) and final.strip():
++                row = _deliver(engine, speaker, partner, final, session_id,
++                               trace=trace, kind="final")
++                res.deliveries.append(row)
++                if row["delivered"]:
++                    res.transcript.append({"sender": speaker.agent_id, "text": final,
++                                           "delivered_text": row.get("delivered_text"),
++                                           "delivery_event_id": row.get("delivery_event_id")})
++                    messages_delivered += 1
++            res.end_reason = "explicit"
++            break
++        # Any other name is a protocol violation: not executed, told, retried
++        # within the decision cap.
++        turn_messages.append(decision["assistant_message"])
++        turn_messages.extend(_not_executed_tool_responses(
++            [call["id"]], f"{name} is not an available action in this conversation"))
++        res.detail = f"unoffered tool {name}"
++    trace.add("session_end", session_id=session_id, end_reason=res.end_reason,
++              messages=messages_delivered, decisions=res.decisions, reads=res.reads,
++              detail=res.detail)
++    return res
++
++
++def refresh_assessment(engine: Any, agent: Any, task: str, *, round_index: int,
++                       policy: CommunicationPolicy, budget: EpisodeBudget,
++                       trace: EfdTrace) -> str:
++    """Spec section 5 ``refresh_assessment``: a short natural-language report
++    from this actor's own observations, received messages and current note.
++    Stored as the latest working note and used as the planner's actor
++    report. Raw memory is untouched; the note is never delivered to peers."""
++    phase = f"round{round_index}_refresh"
++    memory_text, audit = render_memory_view(agent, policy)
++    messages: List[Dict[str, Any]] = [
++        {"role": "system", "content": agent.system_message},
++        {"role": "user", "content": _task_line(task) + "\n" + memory_text + "\n\n" + REFRESH_PROMPT},
++    ]
++    if not budget.can_afford(1):
++        budget.note_exhaustion(phase, speaker=agent.agent_id)
++        trace.add("refresh_assessment", phase=phase, speaker=agent.agent_id,
++                  status="budget", round=round_index)
++        return agent.working_note
++    call_ref = trace.next_call_ref(agent.agent_id, phase)
++    note = _prompt(agent, messages, tools=None, tool_choice=None,
++                   max_tokens=policy.note_max_tokens,
++                   call_class=CALL_REFRESH_ASSESSMENT, call_ref=call_ref)
++    budget.charge_llm(CALL_REFRESH_ASSESSMENT)
++    text = (note.content or "").strip()
++    _set_working_note(agent, text, source=phase, round_index=round_index, trace=trace)
++    trace.add("refresh_assessment", phase=phase, speaker=agent.agent_id,
++              status="ok", round=round_index, memory_view_audit=audit, call_ref=call_ref)
++    return text
++
++
++# ---------------------------------------------------------------------------
++# Section 6 engine execution order
++# ---------------------------------------------------------------------------
++
++def _format_reports(reports: Dict[str, str]) -> str:
++    """Whole latest reports for the planner (no 1000-character clip)."""
++    out = "Agents' Results Summary:\n"
++    for agent_id, report in reports.items():
++        out += f"- {agent_id}: {report}\n"
++    return out
++
++
++def graph_coordinate_efd_v2(engine: Any) -> None:
++    """Spec section 6 control flow, applied to BOTH the initial and the
++    repeated rounds (the legacy engine's separate first block is replaced by
++    the warmup + round loop). Checkpoint semantics (one planner summarize per
++    round) are unchanged for the project recorder."""
++    policy: CommunicationPolicy = engine.communication_policy
++    trace = EfdTrace()
++    engine.efd_trace = trace
++    agents = engine.graph.get_all_agents()
++    task = engine.task
++    max_iterations = int(engine.max_iterations)
++    max_calls = policy.max_llm_calls_per_episode or policy.derived_max_llm_calls(
++        len(agents), max_iterations)
++    budget = EpisodeBudget(max_llm_calls=max_calls,
++                           reserve_llm_calls=len(agents) + 2)
++    engine.efd_budget = budget
++    summary_data: Dict[str, Any] = {
++        "task": task,
++        "coordination_mode": engine.coordinate_mode,
++        "communication_policy": policy.to_dict(),
++        "warmup": {},
++        "iterations": [],
++    }
++    trace.add("episode_start", policy=policy.to_dict(), n_agents=len(agents),
++              max_iterations=max_iterations, max_llm_calls=max_calls,
++              read_dispatcher_installed=engine.communication_read_dispatcher is not None)
++    iteration_data: Dict[str, Any] = {"summary": ""}
++    try:
++        # -- warmup: every actor gets its opportunity BEFORE any session ----
++        for agent in agents:
++            result = observe_local(engine, agent, task, initial=True, round_index=None,
++                                   policy=policy, budget=budget, trace=trace)
++            summary_data["warmup"][agent.agent_id] = asdict(result)
++        trace.add("warmup_complete",
++                  statuses={a: r["status"] for a, r in summary_data["warmup"].items()})
++
++        for round_index in range(max_iterations):
++            iteration_data = {
++                "iteration": round_index + 1,
++                "task_assignments": {agent.agent_id: task for agent in agents},
++                "task_results": [],
++                "summary": "",
++                "continue_simulation": True,
++                "communications": [],
++                "sessions": [],
++                "local_reads": {},
++                "contact_decisions": {},
++                "reports": {},
++            }
++            trace.add("round_start", round=round_index)
++            if round_index > 0:
++                for agent in agents:
++                    result = observe_local(engine, agent, task, initial=False,
++                                           round_index=round_index, policy=policy,
++                                           budget=budget, trace=trace)
++                    iteration_data["local_reads"][agent.agent_id] = asdict(result)
++            # Only own observable material and actually received messages.
++            for agent in agents:
++                decisions: List[Dict[str, Any]] = []
++                for _k in range(policy.initiations_per_agent_per_round):
++                    if not budget.can_start_new_work(1):
++                        decisions.append({"kind": "budget"})
++                        break
++                    decision = choose_contact(engine, agent, task, round_index=round_index,
++                                              policy=policy, budget=budget, trace=trace)
++                    decisions.append(asdict(decision))
++                    if decision.kind == "start":
++                        target = engine.graph.get_agent(decision.target_agent_id)
++                        session = run_session(engine, agent, target, decision.message,
++                                              task, round_index=round_index,
++                                              policy=policy, budget=budget, trace=trace)
++                        iteration_data["sessions"].append(session.to_dict())
++                        iteration_data["communications"].append(
++                            f"In Session {session.session_id}\n" + "\n".join(
++                                f"From {row['sender']}: {row['text']}"
++                                for row in session.transcript))
++                iteration_data["contact_decisions"][agent.agent_id] = decisions
++            # Everyone refreshes: an earlier actor may have received late data.
++            reports: Dict[str, str] = {}
++            for agent in agents:
++                reports[agent.agent_id] = refresh_assessment(
++                    engine, agent, task, round_index=round_index, policy=policy,
++                    budget=budget, trace=trace)
++            iteration_data["reports"] = dict(reports)
++            iteration_data["task_results"] = [
++                {"agent_id": a, "result": r} for a, r in reports.items()]
++            agents_results = [{a: r} for a, r in reports.items()]
++            summary_text = _format_reports(reports)
++            summary = engine.planner.summarize_output(summary_text, task, engine.output_format)
++            budget.charge_llm("planner_summarize_output")
++            iteration_data["summary"] = summary.content or ""
++            trace.add("planner_summarize", round=round_index,
++                      chars=len(iteration_data["summary"]))
++            continue_simulation = bool(engine.planner.decide_next_step(agents_results))
++            budget.charge_llm("planner_decide_next_step")
++            trace.add("planner_decide", round=round_index, **{"continue": continue_simulation},
++                      truncation=list(getattr(engine.planner, "last_decide_truncation", [])),
++                      parse_failure=getattr(engine.planner, "last_decide_parse_failure", None))
++            iteration_data["planner_decide_parse_failure"] = getattr(
++                engine.planner, "last_decide_parse_failure", None)
++            iteration_data["continue_simulation"] = continue_simulation
++            # Online quality scores are NOT measured here (legacy stored -1);
++            # -1 is kept so the summary shape is unchanged and never read as
++            # a quality value.
++            engine.evaluator.metrics["communication_score"].append(-1)
++            engine.evaluator.metrics["planning_score"].append(-1)
++            summary_data["iterations"].append(iteration_data)
++            engine.current_iteration += 1
++            if not continue_simulation:
++                engine.logger.info("EnginePlanner decided to terminate the simulation.")
++                break
++            engine.planner.update_progress(iteration_data["summary"])
++
++        summary_data["planning_scores"] = engine.evaluator.metrics["planning_score"]
++        summary_data["communication_scores"] = engine.evaluator.metrics["communication_score"]
++        summary_data["token_usage"] = engine._get_totoal_token_usage()
++        summary_data["agent_kpis"] = engine.evaluator.metrics["agent_kpis"]
++        summary_data["total_milestones"] = engine.evaluator.metrics["total_milestones"]
++        summary_data["budget"] = budget.to_dict()
++        if engine.environment.name == "DB Environment":
++            # The native task evaluator is unchanged (spec: existing evaluator).
++            engine.evaluator.evaluate_task_db(
++                task, iteration_data["summary"], engine.config.task["labels"],
++                engine.config.task["number_of_labels_pred"],
++                engine.config.task["root_causes"])
++            summary_data["task_evaluation"] = engine.evaluator.metrics["task_evaluation"]
++        trace.add("episode_end", rounds=len(summary_data["iterations"]),
++                  budget=budget.to_dict())
++        engine.logger.info("Engine EFD-V2 graph coordination loop completed.")
++    except Exception:
++        engine.logger.exception("An error occurred during EFD-V2 graph coordination.")
++        trace.add("episode_error", budget=budget.to_dict())
++        raise
++    finally:
++        engine.evaluator.finalize()
++        engine._write_to_jsonl(summary_data)
+diff -ruN a/marble/configs/config.py b/marble/configs/config.py
+--- a/marble/configs/config.py	2025-08-03 13:37:06.000000000 +0900
++++ b/marble/configs/config.py	2026-09-05 23:00:35.993189480 +0900
+@@ -34,6 +34,12 @@
+         self.coordination_mode = data.get("coordinate_mode", "centralized")
+         self.relationships = data.get("relationships", [])
+         self.output = data.get("output", {})
++        # EVIDENCE_FIRST_DELIBERATION_V2 (spec section 3): the communication
++        # policy block is read EXPLICITLY here. A YAML/dict that carries a
++        # ``communication`` key but is not read by this constructor would be
++        # silently ignored (the measured local defect), so the default is the
++        # legacy procedure and every other value is validated by the Engine.
++        self.communication = data.get("communication", {"policy": "legacy"})
+ 
+     @staticmethod
+     def load(file_path: str) -> "Config":
+diff -ruN a/marble/engine/engine.py b/marble/engine/engine.py
+--- a/marble/engine/engine.py	2025-08-03 13:37:06.000000000 +0900
++++ b/marble/engine/engine.py	2026-09-05 23:05:32.153898694 +0900
+@@ -7,6 +7,10 @@
+ from typing import Any, Dict, List, Optional, Union
+ 
+ from marble.agent import BaseAgent
++from marble.communication.evidence_first import (
++    CommunicationPolicy,
++    graph_coordinate_efd_v2,
++)
+ from marble.configs.config import Config
+ from marble.engine.engine_planner import EnginePlanner
+ from marble.environments import (
+@@ -68,10 +72,29 @@
+         self.logger = get_logger(self.__class__.__name__)
+         self.config = config
+         self.planning_method = config.engine_planner.get("planning_method", "naive")
++        # EVIDENCE_FIRST_DELIBERATION_V2 (spec section 3): ONE policy object
++        # is built from the explicitly-read config and validated BEFORE the
++        # environment is stood up, so an unsupported mode fails with an
++        # explainable error instead of silently running the legacy path
++        # (and before any container is started).
++        self.communication_policy = CommunicationPolicy.from_config(
++            getattr(config, "communication", None) or {"policy": "legacy"}
++        )
++        self.communication_policy.assert_supported(
++            coordination_mode=config.coordination_mode,
++            environment_type=(config.environment or {}).get("type"),
++        )
++        #: actor-aware read dispatcher injected by the project runner
++        #: (``set_read_dispatcher``); None means no actor may read anything.
++        self.communication_read_dispatcher: Any = None
++        #: V2 protocol trace, populated by graph_coordinate_efd_v2.
++        self.efd_trace: Any = None
+         # Initialize Environment
+         self.environment = self._initialize_environment(config.environment)
+         # Initialize Agents
+         self.agents = self._initialize_agents(config.agents)
++        for agent in self.agents:
++            agent.apply_communication_policy(self.communication_policy)
+         # Initialize AgentGraph
+         self.graph = AgentGraph(self.agents, config)
+         for agent in self.agents:
+@@ -99,6 +122,16 @@
+ 
+         self.logger.info("Engine initialized.")
+ 
++    def set_read_dispatcher(self, dispatcher: Any) -> None:
++        """Install the actor-aware read dispatcher (spec sections 5, 7, 10).
++
++        The dispatcher exposes ``tools_for(agent_id)`` and
++        ``execute(agent_id, tool_name, arguments)``; it applies the REAL
++        authorization boundary of the deployment and is the ONLY path by
++        which a V2 read reaches data. It must be installed before start().
++        """
++        self.communication_read_dispatcher = dispatcher
++
+     def _initialize_environment(self, env_config: Dict[str, Any]) -> BaseEnvironment:
+         """
+         Initialize the environment based on configuration.
+@@ -1042,8 +1075,15 @@
+             self.logger.info("Running in centralized coordination mode.")
+             self.star_coordinate()
+         elif self.coordinate_mode == "graph":
+-            self.logger.info("Running in graph-based coordination mode.")
+-            self.graph_coordinate()
++            if self.communication_policy.is_evidence_first_v2:
++                self.logger.info(
++                    "Running in graph-based coordination mode with policy "
++                    f"{self.communication_policy.policy}."
++                )
++                graph_coordinate_efd_v2(self)
++            else:
++                self.logger.info("Running in graph-based coordination mode.")
++                self.graph_coordinate()
+         elif self.coordinate_mode == "chain":
+             self.logger.info("Running in chain-based coordination mode.")
+             self.chain_coordinate()
+diff -ruN a/marble/engine/engine_planner.py b/marble/engine/engine_planner.py
+--- a/marble/engine/engine_planner.py	2025-08-03 13:37:06.000000000 +0900
++++ b/marble/engine/engine_planner.py	2026-09-05 23:35:08.974221754 +0900
+@@ -98,6 +98,12 @@
+         self.task = task
+         self.model = model
+         self.token_usage = 0
++        #: EVIDENCE_FIRST_DELIBERATION_V2: total character budget for the
++        #: actor reports inside ``decide_next_step`` (shared equally; whole
++        #: reports, end-truncated with a marker only when exceeded).
++        self.DECIDE_REPORTS_CHAR_BUDGET = 24000
++        self.last_decide_truncation: List[Dict[str, Any]] = []
++        self.last_decide_parse_failure: Any = None
+         self.logger.info("EnginePlanner initialized.")
+ 
+     def create_prompt(self) -> str:
+@@ -431,6 +437,7 @@
+             temperature=0.0,
+             top_p=None,
+             stream=None,
++            call_class="planner_summarize_output",
+         )[0]
+         self.token_usage += token_counter(
+             model=self.model,
+@@ -459,8 +466,26 @@
+             f"Task Description:\n{self.task}\n\n"
+             "Agents' Results:\n"
+         )
+-        for result in agents_results:
+-            prompt += f"- {result}\n"[:500]
++        # EVIDENCE_FIRST_DELIBERATION_V2 (spec section 1, EnginePlanner row):
++        # the upstream code kept only the first 500 characters of EACH actor
++        # result, which preserves the introduction and discards the latest
++        # judgement at the end. The complete latest reports are now allocated
++        # inside an explicit character budget shared equally; a report that
++        # still exceeds its share is cut at the END with an explicit marker
++        # and the cut is recorded on the planner for the audit trail.
++        self.last_decide_truncation = []
++        n = max(len(agents_results), 1)
++        per_report_budget = max(self.DECIDE_REPORTS_CHAR_BUDGET // n, 500)
++        for index, result in enumerate(agents_results):
++            rendered = f"- {result}\n"
++            if len(rendered) > per_report_budget:
++                dropped = len(rendered) - per_report_budget
++                rendered = (rendered[:per_report_budget]
++                            + f" [truncated {dropped} chars]\n")
++                self.last_decide_truncation.append(
++                    {"index": index, "dropped_chars": dropped,
++                     "budget_chars": per_report_budget})
++            prompt += rendered
+ 
+         prompt += (
+             "\nRespond with a JSON object containing a single key 'continue' set to true or false.\n"
+@@ -482,16 +507,27 @@
+             max_token_num=256,
+             temperature=0.3,
+             top_p=1.0,
++            call_class="planner_decide_next_step",
+         )
+         messages_for_token = messages + [
+             {"role": "assistant", "content": response[0].content}
+         ]
+         self.token_usage += token_counter(model=self.model, messages=messages_for_token)
++        self.last_decide_parse_failure = None
+         try:
+             # decision = json.loads(response[0].content if response[0].content else "")
+             decision = json_parse(response[0].content)
+             self.logger.debug(f"Received continuation decision: {decision}")
+             return decision.get("continue", False)
+-        except json.JSONDecodeError as e:
++        except (json.JSONDecodeError, ValueError) as e:
++            # Mechanical correction: ``json_parse`` wraps the decode error in
++            # ValueError, so upstream's own JSONDecodeError fallback (return
++            # False) was unreachable and the whole coordination died on an
++            # unparseable planner reply (four P3-A cells). The documented
++            # fallback now applies and the failure is RECORDED, never hidden.
++            self.last_decide_parse_failure = {
++                "error": f"{type(e).__name__}: {e}"[:300],
++                "response_head": (response[0].content or "")[:300],
++            }
+             self.logger.error(f"Failed to parse JSON decision response: {e}")
+             return False
+diff -ruN a/marble/graph/agent_graph.py b/marble/graph/agent_graph.py
+--- a/marble/graph/agent_graph.py	2025-08-03 13:37:06.000000000 +0900
++++ b/marble/graph/agent_graph.py	2026-09-05 23:01:32.828376635 +0900
+@@ -277,6 +277,34 @@
+         """
+         return list(self.agents.values())
+ 
++    # ------------------------------------------------------------------
++    # EVIDENCE_FIRST_DELIBERATION_V2 (spec section 11): ONE allowed-arc set.
++    #
++    # ``relationships`` stores DIRECTED triples exactly as configured;
++    # ``add_relationship`` registers the target only on the SOURCE agent. A
++    # bidirectional collaboration is therefore represented by two explicit
++    # directed arcs (the production builder normalizes every approved
++    # unordered pair to both directions). Nothing here infers the reverse arc:
++    # if only ``A -> B`` is configured, ``arc_allowed("B", "A")`` is False and
++    # a session that needs the reply direction closes as ``one_way_complete``.
++    # The contact tool's target enum, the peer descriptions offered to an
++    # actor and the delivery check all consult these two methods.
++    # ------------------------------------------------------------------
++    def allowed_targets(self, agent_id: str) -> List[str]:
++        """Directed out-neighbours of ``agent_id`` in configured order,
++        de-duplicated, excluding self-loops."""
++        seen: List[str] = []
++        for source, target, _rel in self.relationships:
++            if source == agent_id and target != agent_id and target not in seen:
++                seen.append(target)
++        return seen
++
++    def arc_allowed(self, source: str, target: str) -> bool:
++        """True iff a DIRECTED relationship ``source -> target`` is configured."""
++        if source == target:
++            return False
++        return any(s == source and t == target for s, t, _rel in self.relationships)
++
+     def get_agent_profiles(self) -> Dict[str, Dict[str, Any]]:
+         """
+         Get profiles of all agents in the graph.
+diff -ruN a/marble/llms/model_prompting.py b/marble/llms/model_prompting.py
+--- a/marble/llms/model_prompting.py	2025-08-03 13:37:06.000000000 +0900
++++ b/marble/llms/model_prompting.py	2026-09-05 23:03:55.277315874 +0900
+@@ -10,7 +10,7 @@
+ @api_calling_error_exponential_backoff(retries=5, base_wait_time=1)
+ def model_prompting(
+     llm_model: str,
+-    messages: List[Dict[str, str]],
++    messages: List[Dict[str, Any]],
+     return_num: Optional[int] = 1,
+     max_token_num: Optional[int] = 512,
+     temperature: Optional[float] = 0.0,
+@@ -19,9 +19,23 @@
+     mode: Optional[str] = None,
+     tools: Optional[List[Dict[str, Any]]] = None,
+     tool_choice: Optional[str] = None,
++    call_class: Optional[str] = None,
++    speaker_id: Optional[str] = None,
++    partner_id: Optional[str] = None,
++    session_id: Optional[str] = None,
++    call_ref: Optional[str] = None,
+ ) -> List[Message]:
+     """
+     Select model via router in LiteLLM with support for function calling.
++
++    EVIDENCE_FIRST_DELIBERATION_V2 (spec section 4 item 5): ``messages`` is
++    widened from ``List[Dict[str, str]]`` to ``List[Dict[str, Any]]`` so an
++    assistant message carrying ``tool_calls`` (and ``content: None``) and a
++    ``tool`` message carrying ``tool_call_id`` can be re-entered into the same
++    speaker's next call. ``call_class`` / ``speaker_id`` / ``partner_id`` /
++    ``session_id`` / ``call_ref`` are explicit call metadata for the
++    project-side adapter that replaces this symbol at runtime; the LiteLLM
++    path ignores them.
+     """
+     # litellm.set_verbose=True
+     if "together_ai/TA" in llm_model:

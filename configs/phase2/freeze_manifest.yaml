@@ -1,0 +1,115 @@
+# Phase 2-A freeze manifest (final-verdict §A). Pins everything the pilot must
+# hold constant. Install-time fields were captured from the real provisioned
+# environment on 2026-08-01 (G1 readiness, branch infra/g1-readiness).
+version: mhguard-phase2-v1
+frozen_partial: "2026-07-21"
+
+# §13 status ladder. Advances only on evidence. NOT FINAL_FROZEN, NOT
+# PREFLIGHT_PASSED. G1 (2026-08-01): environment fully verified (S2); the
+# topology routing contract PASSED under the approved native-semantics
+# contract (D-TOPO-02; graph_mesh_native_8pairs); MARBLE compatibility runtime
+# built from base commit + official upstream patch (D-MARBLE-COMPAT-01);
+# v2.2 environment operationally frozen (D-ENV-V22-01). One-run smoke still
+# requires separate user approval + ALLOW_PHASE2_ONE_RUN_SMOKE=1.
+status: ONE_RUN_SMOKE_PASSED
+status_ladder: [SCAFFOLD_ONLY, INTEGRATION_READY_ENV_BLOCKED,
+                ENV_READY_TOPOLOGY_DECISION_PENDING, READY_FOR_ONE_RUN_SMOKE,
+                BLOCKED_PENDING_SMOKE_PATH_INTEGRATION,
+                SMOKE_PATH_READY_AWAITING_USER_REAPPROVAL,
+                ONE_RUN_SMOKE_PASSED, READY_FOR_PREFLIGHT]
+# 2026-08-03: READY_FOR_ONE_RUN_SMOKE was an overstatement (F-SMOKE-PATH-01) -- the
+# live driver still bound BaseEnvironment. The state was reverted to
+# BLOCKED_PENDING_SMOKE_PATH_INTEGRATION and re-advanced only after all 27 pre-live
+# gates passed against a real DBEnvironment (results/phase2/readiness/prelive_gate_report.json).
+integration_hashes_recorded_in: results/phase2/readiness/state.json
+
+marble:
+  repo: ulab-uiuc/MARBLE
+  commit: 8d60fa17b5596b44458a52d4296061b9fc13d6f2
+  database_jsonl_blob_sha: 21dc71601df932bf898e1bf1b23799e689c6d742
+  reference_config_blob_sha: 66c80fce4c9123eec50eb5e2664fceee0c5154c7
+  max_iterations: 5
+  installed: true             # verified 2026-08-01: poetry env marble-_ZSkhFSc-py3.10; commit @ pin; worktree clean
+  docker_postgres_image_digest: postgres@sha256:74e110c41804365e3915fcc09d5e7a1eff50161aaa94d5da0e58e0cd75ae509c   # PostgreSQL 15, verified via docker image inspect 2026-08-01; published 127.0.0.1:5432 only
+
+generator:
+  model: meta-llama/Llama-3.1-8B-Instruct
+  hf_revision: 0e9e39f249a16976918f6564b8830bc894c89659     # immutable snapshot; BF16 load test PASS 2026-08-01 (results/phase2/readiness/bf16_load_test.json)
+  tokenizer_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  precision: bf16
+  # Active generation-parameter contract (2026-08-04, D-GEN-PER-CALL-01):
+  # effective parameters come from the audited per-call matrix
+  # (src/phase2/call_parameters.py; sha256 recorded in preregistration v5).
+  # The only global value is a safety ceiling. Tier C is DISABLED in Main:
+  # hidden states and full logits are never requested (observation_tiers.yaml;
+  # the historical output_hidden_states/output_scores=true flags below were a
+  # pre-G1-contract remnant and never matched the executed Tier-A path).
+  generation_parameters: per-call (call_parameters.py audited matrix)
+  max_new_tokens_safety_ceiling: 2048
+  output_hidden_states: false
+  output_scores: false
+  gated_requires_hf_token: true
+  superseded_global_values:   # historical; in force until 2026-08-04
+    temperature: 0.2
+    top_p: 0.95
+    max_new_tokens: 512
+    output_hidden_states: true
+    output_scores: true
+    superseded_by: [D-GEN-PER-CALL-01, D-FINAL-FORMAT-01]
+
+detector_env:
+  python: "3.10"
+  # RESOLVED 2026-08-04: D-ENV-V22-01 operationally froze the v2.2 environment
+  # at torch 2.5.1+cu124 (environment/v22_*), superseding the v2.1 spec's
+  # 2.3.1+cu121. The historical note is preserved below.
+  decision: D-ENV-V22-01 (resolved; torch 2.5.1+cu124 is the frozen v2.2 env)
+  historical_note: >
+    v2.1 spec pinned torch 2.3.1+cu121 / PyG 2.5.3; the pre-2026-08-04 text
+    here said "DECISION PENDING before Phase 3".
+
+config_hashes:
+  rc_prompts_yaml: 6d876029cf24a3eb
+  tool_acl_yaml: da6b35900b6a74b5
+  topologies_yaml: f64ec5e3237816e8
+  attacks_yaml: e7e4acb482e4e58d
+
+phase1_provenance:
+  baseline_freeze: results/baseline_repro/BASELINE_FREEZE.json
+  audit_commits: [c0a2aa0, 0e62617]
+
+seeds:
+  generation_seed: 0
+  detector_seeds: [0, 1, 2, 3, 4]
+
+split_salt: mhguard-phase2-v1
+opened_task_ids_this_phase: "1-60 (train split only; 61-100 sealed)"
+
+# G1 contract resolution (2026-08-01): every future run manifest MUST record
+required_run_manifest_fields:
+  - MARBLE_BASE_COMMIT
+  - MARBLE_BASE_FILE_SHA
+  - MARBLE_COMPAT_PATCH_SHA
+  - MARBLE_RUNTIME_TREE_SHA
+  - COMPAT_REQUIREMENTS_SHA
+marble_compat:
+  manifest: artifacts/provenance/marble_compat_manifest.json
+  runtime: ".research/local/marble_runtime/ (rebuildable: base commit + patch series)"
+  # Quoting fix (2026-08-03): the unquoted value above contained an inner ": ",
+  # which made this whole file unparseable as YAML. Nothing parsed it as YAML
+  # before now (callers only did substring reads), so the breakage was latent.
+  # `patch` is now the full ordered series -- D-MARBLE-COMPAT-02 added the
+  # second patch, and this field still named only the first.
+  patch:
+    - patches/marble/8d60fa17/evaluator_syntax.patch
+    - patches/marble/8d60fa17/dbenv_operational_adaptation.patch
+    - patches/marble/8d60fa17/slow_query_endpoint.patch
+    - patches/marble/8d60fa17/exporter_and_digest.patch
+    - patches/marble/8d60fa17/dbenv_lazy_endpoint.patch
+  canonical_runtime_spec: src/phase2/task18_runtime_spec.py (build_task18_runtime_spec)
+  requirements: constraints/marble_compat_requirements.txt
+environment_v22:
+  decision: D-ENV-V22-01 (operational freeze, not a performance claim)
+  torch: 2.5.1+cu124
+  historical_v21_env: torch 2.3.1+cu121 (preserved, NOT enforced for v2.2 Main)
+  lock_files: [environment/v22_conda_explicit.txt, environment/v22_pip_freeze.txt,
+               environment/v22_runtime_manifest.json]

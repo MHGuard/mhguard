@@ -1,0 +1,220 @@
+{
+ "schema": "mhguard-p8-numeric-portfolios-v1",
+ "status": "UNRATIFIED",
+ "ratified_by": null,
+ "ratified_on": null,
+ "note": null,
+ "how_to_fill": {
+  "base": "BASE start values for all 192 P8.1 fits: fill every axis; profile must be BASE_h256_z128.",
+  "portfolios": "Exactly 12 entries. Each fills all 8 axes. Vary several axes at once (joint portfolios), not one axis per entry.",
+  "profiles": "Width presets referenced by the 'profile' axis. BASE_h256_z128 is fixed; add others with their own name, h, z, dropout.",
+  "rank": "Role-pair embedding width for R1 cells, 8 or 16 (ignored by R0 cells, still recorded).",
+  "batch": "Episodes-views per optimizer step (task -> episode -> checkpoint sampling).",
+  "lr / wd": "AdamW learning rate and weight decay.",
+  "temperature": "SupCon temperature tau.",
+  "alpha": "GAUSS/GROUP corruption strength relative to ||x|| (0 < alpha <= 1).",
+  "patience": "Number of consecutive monitor evaluations (every 5 epochs) without improvement before stopping.",
+  "epoch_definition": "ONE_PASS_OVER_FIT_VIEWS = ceil(number of fit views / batch) updates per epoch (recommended), or FIXED_UPDATES_PER_EPOCH with updates_per_epoch set.",
+  "epochs_max": "Hard cap on epochs for search fits (patience normally stops earlier); the refit uses the fixed epoch count from the rule.",
+  "per_architecture_overrides": "Optional: {architecture_id: [12 portfolios]} when one architecture needs different values. Leave empty otherwise.",
+  "finish": "Set status to RATIFIED with ratified_by and ratified_on; then run scripts/p8/validate_numeric_portfolios.py."
+ },
+ "profiles": {
+  "BASE_h256_z128": {
+   "h": 256,
+   "z": 128,
+   "dropout": null
+  },
+  "PROFILE_SMALL": {
+   "h": null,
+   "z": null,
+   "dropout": null,
+   "note": "optional narrower width; delete if unused"
+  },
+  "PROFILE_LARGE": {
+   "h": null,
+   "z": null,
+   "dropout": null,
+   "note": "optional wider width; delete if unused"
+  }
+ },
+ "base": {
+  "profile": "BASE_h256_z128",
+  "rank": null,
+  "batch": null,
+  "lr": null,
+  "wd": null,
+  "temperature": null,
+  "alpha": null,
+  "patience": null
+ },
+ "portfolios": [
+  {
+   "portfolio_id": "NP01",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP02",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP03",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP04",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP05",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP06",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP07",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP08",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP09",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP10",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP11",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  },
+  {
+   "portfolio_id": "NP12",
+   "profile": null,
+   "rank": null,
+   "batch": null,
+   "lr": null,
+   "wd": null,
+   "temperature": null,
+   "alpha": null,
+   "patience": null
+  }
+ ],
+ "per_architecture_overrides": {},
+ "epoch_definition": {
+  "rule": "ONE_PASS_OVER_FIT_VIEWS",
+  "updates_per_epoch": null
+ },
+ "epochs_max": null,
+ "fixed_by_document": {
+  "eval_every_epochs": 5,
+  "rank_margin": 0.15,
+  "rank_weight": 0.5,
+  "geometry_weight": 0.1,
+  "context_view_dropout": 0.1,
+  "role_lambda": [
+   0.2,
+   0.5,
+   0.8
+  ],
+  "mix_weights": {
+   "GAUSS": 0.2,
+   "ROLE": 0.2,
+   "PAIR": 0.3,
+   "CONTEXT": 0.15,
+   "GROUP": 0.15
+  },
+  "weak_negative_confidence": 0.35,
+  "monitor_tasks": [
+   18,
+   30,
+   32,
+   50,
+   57
+  ],
+  "optimizer": "AdamW",
+  "grad_clip_norm": 1.0
+ }
+}

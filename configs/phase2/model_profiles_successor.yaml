@@ -1,0 +1,130 @@
+# Successor model-profile registry — G1 external-defense rebase, Section F.
+#
+# DRAFT ONLY. This file is NOT referenced by any active release, attempt plan,
+# exact cell plan, selector, freeze, preregistration, or runtime-TCB contract
+# (verified by repository-wide grep at HEAD 6cfae27: zero references), and it
+# MUST NOT be referenced by any of them until an explicit user-approved
+# activation decision creates the successor release chain. Activating it is
+# structurally a superseding release (audit Section 5 row 10: the provider
+# identity is baked into infrastructure_sha256, which flows into every cell
+# hash, both plans, the release, and the contract prefix) — never an in-place
+# relabel. The frozen configs/phase2/generator.yaml (generator-backbone-v2)
+# is retained byte-identical and is NOT edited by this draft.
+schema: model-profiles-successor-v1
+status: DRAFT_UNACTIVATED_SUCCESSOR
+contract_document: docs/phase2/MODEL_PROVIDER_CONTRACT.md
+grounding_audit: docs/phase2/G1_EXTERNAL_DEFENSE_REBASE_SOURCE_AUDIT.md
+not_referenced_by_any_active_contract: true
+supersedes_when_activated: configs/phase2/generator.yaml   # retained, never edited
+
+activation_requirements:
+  # None of these is satisfied yet; every one is a gate, not a promise.
+  - explicit user-approved DECISION node (a new executable micro-decision per
+    .research/SCIENTIFIC_DECISION_POLICY.md; a recommendation is never silently
+    converted into a decision)
+  - runtime-TCB membership v2 naming every new/changed adapter module with
+    predecessor sha256 and an exact added/removed diff, in lockstep with a
+    successor verifier RUNTIME_TCB_NAMED_PROGRAMS tuple (audit Section 5 row 15)
+  - successor verifier check set for API providers (contract document Section 7)
+  - regenerated release chain (new infrastructure_sha256 -> 12 cell hashes ->
+    attempt plan -> exact cell plan -> release -> contract prefix)
+  - provider pricing confirmed from the provider's published price sheet at
+    activation time (cost fields below are deliberately null, never invented)
+  - explicit user cost approval per .claude/rules/10-cost-and-api-safety.md
+    before any command that could call the API
+
+defaults:
+  # Carried forward unchanged from the frozen per-call contract.
+  per_call_parameter_authority: src/phase2/call_parameters.py   # audited matrix (D-GEN-PER-CALL-01); matrix_sha256 is a cell-identity input and is never edited by a provider swap
+  max_output_tokens_safety_ceiling: 2048       # D-GEN-BUDGET-02 ceiling; above-ceiling requests are refused, never clamped
+  stop_sequences: null                         # STOP_CONFIGURATION: no audited upstream call site passes stop sequences
+  retry_policy: none                           # a failed request is a structured error, never retried to success
+  fallback_policy: none                        # no provider ever substitutes for another at runtime
+  logprobs: false                              # Tier-A: never requested from any provider
+  hidden_states: false                         # Tier-A: never requested; white-box material is appendix-only elsewhere
+  prompt_text_retention: hash_always_text_per_profile_policy
+
+profiles:
+
+  scientific_main_gpt4omini:
+    # D4: the scientific Main backbone becomes a dated GPT-4o-mini snapshot.
+    profile_status: DRAFT_PRIMARY_CANDIDATE_UNAPPROVED
+    provider: openai
+    model_snapshot: gpt-4o-mini-2024-07-18     # primary candidate; EXACT dated snapshot
+    snapshot_policy: exact_dated_snapshot_only # a bare "gpt-4o-mini" alias is a config error; every response's model field must equal the pinned snapshot (per-request check, contract Section 7)
+    endpoint: https://api.openai.com/v1/chat/completions   # explicit; endpoint drift is an identity change (public release default; the OpenRouter route used for the test-set collection is described in transports/openai_chat_completions.py)
+    applies_to:
+      - all_agents        # every actor, every role
+      - planner
+      - finalizer
+    single_model_for_all_call_classes: true    # no per-role model mixing inside Main
+    fallback_allowed: false
+    local_substitution_allowed: false          # Llama is NEVER a GPT fallback (D5)
+    logprobs: false
+    hidden_states: false
+    generation_parameters: per-call (src/phase2/call_parameters.py audited matrix)
+    max_output_tokens_bounded_by: 2048
+    api_failure_semantics: STRUCTURED_BLOCKED  # any provider error yields a structured
+      # BLOCKED run outcome with an error_category; never retry-to-success, never
+      # silent degradation, never a provider or model substitution
+    retry_count_must_equal: 0                  # recorded per request to PROVE no retry occurred
+    scientific_result_eligible: true           # ONLY after activation + all gates; not now
+
+  engineering_llama_candidates:
+    # D5: research-control-plane candidate generation + local engineering
+    # validation ONLY.
+    profile_status: DRAFT_ENGINEERING_ONLY
+    provider: local_hf
+    model_repo: meta-llama/Llama-3.1-8B-Instruct
+    immutable_revision: 0e9e39f249a16976918f6564b8830bc894c89659   # = configs/phase2/generator.yaml:6
+    tokenizer_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    precision: bf16
+    allowed_uses:
+      - prompt_candidate_generation
+      - config_candidate_generation
+      - test_fixture_generation
+      - failure_hypothesis_exploration
+      - local_engineering_validation
+    forbidden_uses:
+      - scientific_main_trajectories           # never injected into Main scientific trajectories
+      - gpt_fallback                           # never a fallback for any API provider
+      - detector_input_generation_for_main
+    scientific_result_eligible: false
+    promotion_policy: NEVER_AUTOMATIC          # any promotion is a new user-approved decision
+    api_calls: none
+
+  hybrid_llama_to_gpt_ablation:
+    # Appendix-only ablation arm; exists so the design space is named, not used.
+    profile_status: DRAFT_DISABLED
+    disabled_by_default: true
+    appendix_only: true
+    requires_separate_user_approval: true      # never enabled by this file or by activation of the registry alone
+    description: cross-backbone ablation (Llama-generated trajectories re-scored
+      or continued under the GPT snapshot, or vice versa); design intentionally
+      unspecified until its own approval; never contributes to Main claims
+    scientific_result_eligible: false
+
+credential_contract:
+  # Contract document Section 5 is normative; summarized here for the config reader.
+  source: environment_variable_only            # e.g. the standard provider env var, injected at the worker/adapter boundary
+  stored_in_source_or_config_or_artifact: never
+  printed: never                               # at most a boolean "credential present: true/false" at preflight — and
+  existence_checked_in_this_session: false     # THIS drafting session did not check, read, or probe it in any way
+  in_prompts_logs_manifests_ledgers: never
+  in_argv: never                               # argv appears in process listings and manifests
+
+usage_ledger_scaffold:
+  # Scaffold only — no API call, no cost incurred, no ledger instantiated at this stage.
+  fields:
+    - request_count
+    - prompt_tokens_total
+    - completion_tokens_total
+    - model_snapshot                           # per entry; must equal the profile pin
+    - estimated_cost_usd                       # computed ONLY from confirmed pricing; null until confirmed
+    - hard_budget_usd                          # user-approved at activation; exceeding it is a structured BLOCKED, not a warning
+    - hard_budget_requests
+  pricing_source: null                         # REQUIRED at activation; never invented here
+  hard_budget_usd: null                        # user decision at activation
+  hard_budget_requests: null                   # user decision at activation (canary-scale reference: 37-49 requests per cell run)
+  contains_secrets: false
+  api_calls_at_this_stage: none

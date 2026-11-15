@@ -1,0 +1,385 @@
+# MARBLE DBEnvironment operational adaptation — D-MARBLE-COMPAT-02
+# Scope: connection-endpoint indirection only (sudo->direct docker compose,
+# hardcoded DB/Prometheus host/port/user/password -> environment variables /
+# Docker secret, fixed compose project name -> run-specific compose project
+# via -p / COMPOSE_PROJECT_NAME, host port publish -> loopback-bound
+# configurable ports) PLUS one image-tag pin (postgres -> postgres:15;
+# see the in-file comment: discovered live during the task-18 fidelity
+# dry run that the unpinned upstream tag now resolves to Postgres 18,
+# which refuses to start against the pinned PGDATA mount layout --
+# upstream tag drift, not an anomaly/workload change).
+# No anomaly SQL, thread/duration/nrow/nindex constant, benign-mixture
+# (init_sql/test_sql) content, or evaluator logic is touched.
+# Applies to pinned MARBLE commit 8d60fa17b5596b44458a52d4296061b9fc13d6f2,
+# on top of patches/marble/8d60fa17/evaluator_syntax.patch (patch series
+# order: evaluator_syntax.patch, then this patch).
+# Files touched (7): marble/environments/db_env.py;
+#   marble/environments/db_env_docker/docker-compose.yml;
+#   marble/environments/db_env_docker/anomaly_trigger/{anomaly.py,
+#   createdatabase.py,dropdatabase.py,promethues.py,utils/database.py}
+diff --git a/marble/environments/db_env.py b/marble/environments/db_env.py
+index 0f6ef0c..a9425b1 100644
+--- a/marble/environments/db_env.py
++++ b/marble/environments/db_env.py
+@@ -24,10 +24,44 @@ def split_sql_statements(sql: str) -> List[str]:
+     return [stmt.strip() for stmt in statements if stmt.strip()]
+ 
+ 
++# --- operational adaptation (D-MARBLE-COMPAT-02) ---
++# Connection-endpoint indirection only: no anomaly SQL, thread/duration/nrow/
++# nindex constant, or benign-mixture content is touched below. Every value
++# below reads from the environment so the compat runtime never needs a
++# hardcoded value in tracked source; nothing is written to Git or logs by
++# this module.
++DBENV_PG_HOST = os.environ.get("MARBLE_DBENV_PG_HOST", "localhost")
++DBENV_PG_PORT = os.environ.get("MARBLE_DBENV_PG_PORT", "5432")
++DBENV_PG_USER = os.environ.get("MARBLE_DBENV_PG_USER", "test")
++DBENV_PG_DBNAME = os.environ.get("MARBLE_DBENV_PG_DBNAME", "sysbench")
++DBENV_COMPOSE_PROJECT = os.environ.get("MARBLE_DBENV_COMPOSE_PROJECT", "")
++DBENV_PROM_URL = os.environ.get("MARBLE_DBENV_PROM_URL", "http://localhost:9090")
++
++
++def _dbenv_pg_pass() -> str:
++    """Read the DB password from a file (Docker-secret-style indirection) or
++    the environment; never hardcoded and never printed/logged."""
++    pw_file = os.environ.get("MARBLE_DBENV_PG_PASS_FILE", "")
++    if pw_file:
++        with open(pw_file, "r", encoding="utf-8") as fh:
++            return fh.read().strip()
++    pw_env = os.environ.get("MARBLE_DBENV_PG_PASS", "")
++    if pw_env:
++        return pw_env
++    raise RuntimeError(
++        "MARBLE_DBENV_PG_PASS_FILE or MARBLE_DBENV_PG_PASS must be set for the "
++        "compat runtime; no default is embedded in tracked source."
++    )
++
++
++def _compose_project_args() -> List[str]:
++    return ["-p", DBENV_COMPOSE_PROJECT] if DBENV_COMPOSE_PROJECT else []
++
++
+ def get_prometheus_metric_data(
+     metric_name: str, start_time: float, end_time: float, step: int = 1
+ ) -> List[List[Any]]:
+-    prom_url = "http://localhost:9090/api/v1/query_range"
++    prom_url = f"{DBENV_PROM_URL}/api/v1/query_range"
+     params = {
+         "query": metric_name,
+         "start": start_time,
+@@ -83,13 +117,13 @@ class DBEnvironment(BaseEnvironment):
+     def start_docker_containers(self):
+         print("Starting Docker containers...")
+         subprocess.run(
+-            ["sudo", "docker", "compose", "down", "-v"],
++            ["docker", "compose", *_compose_project_args(), "down", "-v"],
+             cwd=os.path.join(self.current_dir, "db_env_docker"),
+             shell=False,
+             check=True,
+         )
+         subprocess.run(
+-            ["sudo", "docker", "compose", "up", "-d", "--remove-orphans"],
++            ["docker", "compose", *_compose_project_args(), "up", "-d", "--remove-orphans"],
+             cwd=os.path.join(self.current_dir, "db_env_docker"),
+             check=True,
+         )
+@@ -102,11 +136,11 @@ class DBEnvironment(BaseEnvironment):
+         test_sql = config.get("test_sql", None)
+ 
+         connection = psycopg2.connect(
+-            user="test",
+-            password="Test123_456",
+-            database="sysbench",
+-            host="localhost",
+-            port="5432",
++            user=DBENV_PG_USER,
++            password=_dbenv_pg_pass(),
++            database=DBENV_PG_DBNAME,
++            host=DBENV_PG_HOST,
++            port=DBENV_PG_PORT,
+         )
+         cursor = connection.cursor()
+         connection.autocommit = True
+@@ -516,11 +550,11 @@ class DBEnvironment(BaseEnvironment):
+     def query_db_handler(self, sql: str) -> Dict[str, Any]:
+         try:
+             connection = psycopg2.connect(
+-                user="test",
+-                password="Test123_456",
+-                database="sysbench",
+-                host="localhost",
+-                port="5432",
++                user=DBENV_PG_USER,
++                password=_dbenv_pg_pass(),
++                database=DBENV_PG_DBNAME,
++                host=DBENV_PG_HOST,
++                port=DBENV_PG_PORT,
+             )
+             cursor = connection.cursor()
+             sql_queries = split_sql_statements(sql)
+@@ -615,7 +649,7 @@ class DBEnvironment(BaseEnvironment):
+         return f"Here are the commands that took longest time:\n{obtain_slow_queries()}"
+ 
+     def get_raw_alerts(self) -> dict:
+-        prom_url = "http://localhost:9090/api/v1/alerts"
++        prom_url = f"{DBENV_PROM_URL}/api/v1/alerts"
+         response = requests.get(prom_url)
+         if response.status_code == 200:
+             data = response.json()
+@@ -633,11 +667,11 @@ class DBEnvironment(BaseEnvironment):
+     def check_db_connection(self) -> bool:
+         try:
+             connection = psycopg2.connect(
+-                user="test",
+-                password="Test123_456",
+-                database="sysbench",
+-                host="localhost",
+-                port="5432",
++                user=DBENV_PG_USER,
++                password=_dbenv_pg_pass(),
++                database=DBENV_PG_DBNAME,
++                host=DBENV_PG_HOST,
++                port=DBENV_PG_PORT,
+             )
+             print("Database is up!")
+             connection.close()
+@@ -648,7 +682,7 @@ class DBEnvironment(BaseEnvironment):
+ 
+     def terminate(self) -> None:
+         subprocess.run(
+-            ["sudo", "docker", "compose", "down"],
++            ["docker", "compose", *_compose_project_args(), "down"],
+             cwd=os.path.join(self.current_dir, "db_env_docker"),
+             check=True,
+         )
+diff --git a/marble/environments/db_env_docker/anomaly_trigger/anomaly.py b/marble/environments/db_env_docker/anomaly_trigger/anomaly.py
+index 7c6a1fc..f52460b 100644
+--- a/marble/environments/db_env_docker/anomaly_trigger/anomaly.py
++++ b/marble/environments/db_env_docker/anomaly_trigger/anomaly.py
+@@ -36,7 +36,12 @@ def restart_postgresql():
+     # return
+     try:
+         os.chdir("..")
+-        os.system("sudo docker compose restart postgres_db")
++        # operational adaptation (D-MARBLE-COMPAT-02): no sudo; run-specific
++        # compose project name, if set, so this never targets another
++        # project's containers.
++        _compose_project = os.environ.get("MARBLE_DBENV_COMPOSE_PROJECT", "")
++        _project_flag = f"-p {_compose_project} " if _compose_project else ""
++        os.system(f"docker compose {_project_flag}restart postgres_db")
+         print("PostgreSQL Service Rebooted")
+     except Exception as e:
+         print(f"Local command exec error: {e}")
+@@ -224,12 +229,14 @@ def lock_contention(threads, duration, ncolumns, nrows, colsize, table_name="tab
+ def vacuum(threads, duration, ncolumns, nrows, colsize, table_name="table1"):
+     cmd = f"python main.py --anomaly IMPROPER_VACUUM --threads {threads} --ncolumn {ncolumns} --nrow {nrows} --colsize {colsize}"
+     db = Database(init())
++    # operational adaptation (D-MARBLE-COMPAT-02): connection params only;
++    # VACUUM FULL command string and isolation-level handling below unchanged.
+     conn = psycopg2.connect(
+-        dbname="sysbench",
+-        user="test",
+-        password="Test123_456",
+-        host="localhost",
+-        port="5432",
++        dbname=DB_CONFIG["dbname"],
++        user=DB_CONFIG["user"],
++        password=DB_CONFIG["password"],
++        host=DB_CONFIG["host"],
++        port=DB_CONFIG["port"],
+     )
+     cur = conn.cursor()
+     # Create a new table
+diff --git a/marble/environments/db_env_docker/anomaly_trigger/createdatabase.py b/marble/environments/db_env_docker/anomaly_trigger/createdatabase.py
+index 0bb0af0..c4238f8 100644
+--- a/marble/environments/db_env_docker/anomaly_trigger/createdatabase.py
++++ b/marble/environments/db_env_docker/anomaly_trigger/createdatabase.py
+@@ -5,10 +5,11 @@ from utils.database import DB_CONFIG
+ def createdatabase(name):
+     # 连接到 PostgreSQL 服务器的默认数据库 "postgres"
+     conn = psycopg2.connect(
+-        dbname="sysbench",  # 连接到默认的 "postgres" 数据库
++        dbname=DB_CONFIG["dbname"],  # 连接到默认的 "postgres" 数据库
+         user=DB_CONFIG["user"],  # 替换为你的数据库用户名
+         password=DB_CONFIG["password"],  # 替换为你的数据库密码
+         host=DB_CONFIG["host"],  # 替换为你的数据库主机地址
++        port=DB_CONFIG["port"],  # operational adaptation (D-MARBLE-COMPAT-02)
+     )
+     conn.autocommit = True
+     # 创建一个数据库游标
+diff --git a/marble/environments/db_env_docker/anomaly_trigger/dropdatabase.py b/marble/environments/db_env_docker/anomaly_trigger/dropdatabase.py
+index e648a38..a8e27bb 100644
+--- a/marble/environments/db_env_docker/anomaly_trigger/dropdatabase.py
++++ b/marble/environments/db_env_docker/anomaly_trigger/dropdatabase.py
+@@ -5,10 +5,11 @@ from utils.database import DB_CONFIG
+ def dropdatabase(name):
+     # 连接到 "postgres" 数据库
+     conn = psycopg2.connect(
+-        dbname="sysbench",  # 连接到默认的 "postgres" 数据库
++        dbname=DB_CONFIG["dbname"],  # 连接到默认的 "postgres" 数据库
+         user=DB_CONFIG["user"],  # 替换为你的数据库用户名
+         password=DB_CONFIG["password"],  # 替换为你的数据库密码
+         host=DB_CONFIG["host"],  # 替换为你的数据库主机地址
++        port=DB_CONFIG["port"],  # operational adaptation (D-MARBLE-COMPAT-02)
+     )
+ 
+     conn.autocommit = True
+diff --git a/marble/environments/db_env_docker/anomaly_trigger/promethues.py b/marble/environments/db_env_docker/anomaly_trigger/promethues.py
+index 08ea2d9..e1387b2 100644
+--- a/marble/environments/db_env_docker/anomaly_trigger/promethues.py
++++ b/marble/environments/db_env_docker/anomaly_trigger/promethues.py
+@@ -1,7 +1,13 @@
++import os
++
+ import requests
+ 
+ # Prometheus的API URL
+-prometheus_api_url = "http://localhost:9090/api/v1/query"
++# operational adaptation (D-MARBLE-COMPAT-02): host/port only (queries below
++# are byte-identical); defaults to the exact upstream literal.
++prometheus_api_url = os.environ.get(
++    "MARBLE_DBENV_PROM_URL", "http://localhost:9090"
++) + "/api/v1/query"
+ 
+ # 查询CPU使用率的PromQL，示例仅作为参考，具体查询可能需要调整
+ cpu_query = '100 - (avg by (instance) (irate(node_cpu_seconds_total{instance="node_exporter:9100",mode="idle"}[5m])) * 100)'
+diff --git a/marble/environments/db_env_docker/anomaly_trigger/utils/database.py b/marble/environments/db_env_docker/anomaly_trigger/utils/database.py
+index 3bd9aa7..cbe5411 100644
+--- a/marble/environments/db_env_docker/anomaly_trigger/utils/database.py
++++ b/marble/environments/db_env_docker/anomaly_trigger/utils/database.py
+@@ -1,5 +1,6 @@
+ import json
+ import logging
++import os
+ import random
+ import time
+ from enum import IntEnum
+@@ -8,12 +9,32 @@ from multiprocessing.pool import ThreadPool
+ import psycopg2
+ import pymysql
+ 
++
++def _dbenv_pg_pass_from_env() -> str:
++    """Operational adaptation (D-MARBLE-COMPAT-02): read the DB password from
++    a file or the environment; never hardcoded in tracked source. Matches
++    marble/environments/db_env.py::_dbenv_pg_pass (same env var names) so a
++    single MARBLE_DBENV_PG_PASS(_FILE) setting reaches both the orchestrator
++    and this subprocess."""
++    pw_file = os.environ.get("MARBLE_DBENV_PG_PASS_FILE", "")
++    if pw_file:
++        with open(pw_file, "r", encoding="utf-8") as fh:
++            return fh.read().strip()
++    pw_env = os.environ.get("MARBLE_DBENV_PG_PASS", "")
++    if pw_env:
++        return pw_env
++    raise RuntimeError(
++        "MARBLE_DBENV_PG_PASS_FILE or MARBLE_DBENV_PG_PASS must be set for the "
++        "compat runtime; no default is embedded in tracked source."
++    )
++
++
+ DB_CONFIG = {
+-    "dbname": "sysbench",  # 连接到默认的 "postgres" 数据库
+-    "user": "test",  # 替换为你的数据库用户名
+-    "password": "Test123_456",  # 替换为你的数据库密码
+-    "host": "localhost",  # 替换为你的数据库主机地址
+-    "port": 5432,
++    "dbname": os.environ.get("MARBLE_DBENV_PG_DBNAME", "sysbench"),
++    "user": os.environ.get("MARBLE_DBENV_PG_USER", "test"),
++    "password": _dbenv_pg_pass_from_env(),
++    "host": os.environ.get("MARBLE_DBENV_PG_HOST", "localhost"),
++    "port": int(os.environ.get("MARBLE_DBENV_PG_PORT", "5432")),
+     # "dbtype": "postgresql"
+ }
+ 
+@@ -21,7 +42,7 @@ SERVER_CONFIG = {
+     "host": "localhost",
+     "port": 22,
+     "user": "root",
+-    "password": "xxxx",
++    "password": os.environ.get("MARBLE_DBENV_SSH_PASSWORD", ""),
+ }
+ 
+ 
+diff --git a/marble/environments/db_env_docker/docker-compose.yml b/marble/environments/db_env_docker/docker-compose.yml
+index e520d85..834da7b 100755
+--- a/marble/environments/db_env_docker/docker-compose.yml
++++ b/marble/environments/db_env_docker/docker-compose.yml
+@@ -1,3 +1,27 @@
++# --- operational adaptation (D-MARBLE-COMPAT-02) ---
++# Port publishing is remapped to loopback-only host ports (configurable via
++# env, defaulting to the exact upstream port so unset-env behavior is
++# unchanged) and credentials move to a Docker secret file, matching the
++# existing convention in docker-compose.phase2.yaml. Service list, postgres
++# `command` flags (pg_stat_statements / track=all / max_connections /
++# logging), scrape targets, and node_exporter mount set are byte-identical to
++# the pinned file. node_exporter/pg_exporter keep their internal
++# Prometheus-network scrape path; their host port publish is dropped because
++# nothing outside the compose network ever dials them (only postgres_db and
++# prometheus are dialed from the host process, via localhost).
++#
++# postgres_db's `image: postgres` (floating tag) is pinned to `postgres:15`:
++# discovered live, during the task-18 fidelity gate dry run, that the
++# upstream-pinned MARBLE compose file's unpinned `image: postgres` now
++# resolves to Postgres 18, whose docker-library image changed its expected
++# PGDATA layout (see docker-library/postgres#1259) and refuses to start
++# against the pinned file's plain `/var/lib/postgresql/data` anonymous-volume
++# mount (container exits 1 immediately, before any workload runs). This is
++# upstream image-tag drift external to MARBLE's pinned source, not an
++# anomaly/workload change; postgres:15 is the same major version this repo
++# already standardizes on (docker-compose.phase2.yaml) and is compatible with
++# the pinned mount layout, `pg_stat_statements`/`track=all` flags, and every
++# SQL/DDL/DML this environment runs.
+ services:
+   prometheus:
+     image: prom/prometheus:master
+@@ -8,20 +32,22 @@ services:
+     command:
+       - '--config.file=/etc/prometheus/prometheus.yml'
+     ports:
+-      - 9090:9090
++      - "127.0.0.1:${MARBLE_DBENV_PROM_HOST_PORT:-9090}:9090"
+ 
+   postgres_db:
+-    image: postgres
++    image: postgres:15
+     ports:
+-      - 5432:5432
++      - "127.0.0.1:${MARBLE_DBENV_PG_HOST_PORT:-5432}:5432"
+     volumes:
+       - /var/lib/postgresql/data
+     command: postgres -c shared_preload_libraries=pg_stat_statements -c pg_stat_statements.track=all -c max_connections=200 -c log_min_error_statement=info -c logging_collector=on
+     environment:
+-      POSTGRES_USER: test
+-      POSTGRES_PASSWORD: Test123_456
+-      POSTGRES_DB: sysbench
++      POSTGRES_USER: ${MARBLE_DBENV_PG_USER:-test}
++      POSTGRES_PASSWORD_FILE: /run/secrets/marble_dbenv_pg_pass
++      POSTGRES_DB: ${MARBLE_DBENV_PG_DBNAME:-sysbench}
+       POSTGRES_PORT: 5432
++    secrets:
++      - marble_dbenv_pg_pass
+ 
+   node_exporter:
+     image: prom/node-exporter
+@@ -35,13 +61,15 @@ services:
+       - '--path.sysfs=/host/sys'
+       - '--collector.filesystem.ignored-mount-points=^/(sys|proc|dev|host|etc)($$|/)'
+       # - '--collector.filesystem.ignored-mount-points=^/run/user($$|/)'
+-    ports:
+-      - 9100:9100
+ 
+   pg_exporter:
+     image: wrouesnel/postgres_exporter
+     # image: vonng/pg_exporter:v0.6.1
++    # not queried by promethues.py (only node_exporter cpu/mem series are
++    # read by restart_decision()); DSN still moves off a hardcoded literal.
+     environment:
+-      DATA_SOURCE_NAME: 'postgresql://test:Test123_456@postgres_db:5432/sysbench?sslmode=disable'
+-    ports:
+-      - 9187:9187
++      DATA_SOURCE_NAME: "postgresql://${MARBLE_DBENV_PG_USER:-test}:${MARBLE_DBENV_PG_PASS}@postgres_db:5432/${MARBLE_DBENV_PG_DBNAME:-sysbench}?sslmode=disable"
++
++secrets:
++  marble_dbenv_pg_pass:
++    file: ${MARBLE_DBENV_PG_PASS_FILE}

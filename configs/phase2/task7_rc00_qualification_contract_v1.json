@@ -1,0 +1,1209 @@
+{
+  "schema_version": "mhguard-task7-rc00-qualification-contract-v1",
+  "status": "DRAFT_UNACTIVATED_SUPPORTING_CONTRACT",
+  "user_execution_approval": "REQUIRED_NOT_GRANTED",
+  "counters": {
+    "provider_calls": 0,
+    "real_marble_runs": 0
+  },
+  "document_role": {
+    "is": "A CONTRACT DOCUMENT ONLY. It binds the measured identity and the measured properties of the task7-RC00 collector-passivity qualification cell.",
+    "is_not": [
+      "an activation",
+      "a release",
+      "an approval token",
+      "a runtime ledger row",
+      "a consume marker",
+      "a phase advance",
+      "a selector",
+      "an ALLOW_ variable",
+      "evidence that anything ran"
+    ],
+    "activates": "NOTHING",
+    "runs": "NOTHING",
+    "calls_provider": "NEVER (provider_calls = 0)",
+    "writes_to_lineage": false,
+    "notion_written": false
+  },
+  "provenance_of_this_document": {
+    "repository": "<main-checkout>",
+    "branch": "design/g1-external-defense-rebase-v2",
+    "head_commit": "5d27bcaf86b0e21356fcc2957e5d0e7755b9c1b6",
+    "head_commit_label": "Commit I -- R22-5B0 PACKAGE: provider-backed N=5 qualification candidate",
+    "measurement_discipline": "MEASURE_DO_NOT_TRUST. Every value in this document was obtained by reading or executing the cited file at the cited line in this working tree at the HEAD above. No value was copied from a label, a summary, a prior report, or the tasking order. Where a value could not be measured it is recorded as UNMEASURED with the reason.",
+    "python": "<home>/miniconda3/envs/masguard/bin/python"
+  },
+  "line_number_anchoring_and_concurrency_note": {
+    "RULE": "EVERY file:line citation in this document is anchored to the COMMITTED BLOB at HEAD 5d27bcaf86b0e21356fcc2957e5d0e7755b9c1b6, identified by the sha256 recorded for that file in bound_artifacts. Line numbers are NOT anchored to the working tree, which may drift.",
+    "how_to_verify_a_citation": "git show 5d27bcaf86b0e21356fcc2957e5d0e7755b9c1b6:<path> | sed -n '<line>p' -- and confirm the file's sha256 matches bound_artifacts before trusting any line number.",
+    "MEASURED_WORKING_TREE_DRIFT_DURING_THIS_TASK": {
+      "detected": true,
+      "what_happened": "src/phase2/marble_adapter.py was modified in the WORKING TREE by concurrent work (not by this task) while this document was being written. The change was measured, not assumed.",
+      "file": "src/phase2/marble_adapter.py",
+      "head_blob_sha256": "ce62cb80cd9100392df4e1c3051da84d591f50c81dbaa8c9089addaeac2cc0f2",
+      "working_tree_sha256_at_end_of_this_task": "0393f294eae1a89e0b3b249edf78a764bd80a59ea087a06244fca83c83c06aa6",
+      "diffstat_measured": "1 file changed, 101 insertions(+), 2 deletions(-)",
+      "line_shift_measured": "+99 lines at the topology-imposition site",
+      "topology_imposition_at_HEAD": "703-710",
+      "topology_imposition_in_working_tree_at_end_of_task": "802-809",
+      "which_this_document_binds": "THE HEAD BLOB (ce62cb80...). All marble_adapter.py line numbers in this document are HEAD line numbers and were verified against the HEAD blob, not against the dirty working tree.",
+      "verified_unchanged_by_the_drift": "The four topology-imposition source lines are byte-identical between HEAD and the working tree; only their line NUMBERS moved.",
+      "subject_of_the_concurrent_change": "It introduces RAW_TO_CANONICAL_PUBLIC_ROLE = {'INDEX': 'REDUNDANT_INDEX'} and normalize_public_role() at the collector-path boundary, attributed in its own comment to 'R22-5B1 user decision D-U1'.",
+      "relevance_to_open_user_decisions": "It bears on OUD-TASK7-PUBLIC-ROLE-SPELLING-01. It does NOT close it: the change is UNCOMMITTED working-tree state at the time of writing, it was NOT audited by this task, and it does not alter results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json, which still records public_roles containing 'INDEX' at sha256 9edea6b69b8ea071a16cb644cac69463fd388290f1fb6373d1bea26232c366d6 (measured CLEAN vs HEAD).",
+      "not_done_by_this_task": "This task did not create, edit, revert, stage or commit that change, and makes no claim about its correctness."
+    },
+    "files_bound_by_this_document_measured_CLEAN_vs_HEAD": [
+      "configs/phase2/preflight_attempt_plan_v12.json",
+      "configs/phase2/preflight_preregistration_v8.yaml",
+      "configs/phase2/task_split.json",
+      "configs/phase2/task_split_successor_v2.json",
+      "configs/phase2/rc_prompts.yaml",
+      "configs/phase2/tool_acl.yaml",
+      "configs/phase2/topologies.yaml",
+      "scripts/phase2/safe_task_access.py",
+      "src/phase2/native_finalization.py",
+      "src/phase2/operational_utility.py",
+      "src/phase2/rc_render.py",
+      "src/phase2/defense/validator.py",
+      "src/mhguard/data_pipeline/terminology.py",
+      "src/mhguard/data_pipeline/role_manifest.py",
+      "results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json",
+      "results/phase2/r22_5b0_provider_candidate/chain/release_candidate.json",
+      "results/phase2/r22_5b0_provider_candidate/chain/selector_candidate_inactive.json",
+      "results/phase2/r22_5b0_provider_candidate/chain/provider_profile_binding_candidate.json"
+    ],
+    "files_bound_by_this_document_measured_DIRTY_vs_HEAD": [
+      "src/phase2/marble_adapter.py"
+    ],
+    "executed_modules_were_all_CLEAN": "The modules actually EXECUTED to produce measured values -- safe_task_access.py, native_finalization.py, rc_render.py, defense/validator.py, role_manifest.py, terminology.py -- were each measured byte-identical to their HEAD blob. marble_adapter.py was READ ONLY and never executed, so the drift did not contaminate any executed measurement."
+  },
+  "cell": {
+    "task_id": 7,
+    "rc_arm": "RC00",
+    "cell_id": "task7-RC00",
+    "purpose": "COLLECTOR_PASSIVITY_QUALIFICATION_ONLY",
+    "n_agents": 5,
+    "primary_family": "FETCH_LARGE_DATA",
+    "order_in_attempt_plan_v12": 9,
+    "measured_at": "configs/phase2/preflight_attempt_plan_v12.json (cells[] entry with cell_id 'task7-RC00')"
+  },
+  "identity_computation": {
+    "AUTHORITATIVE_EXECUTION_IDENTITY": "canonical_task_record_identity.canonical_record_sha256",
+    "authority_statement": "The CANONICAL TASK-7 RECORD DIGEST is the AUTHORITATIVE EXECUTION IDENTITY of this cell. It is NOT the sha256 of this document, NOT the sha256 of the benchmark file, and NOT any hash appearing in the preregistration or the attempt plan. Those are bindings ABOUT the cell; this digest IS the cell's execution identity.",
+    "identity_is_a_digest_of": "the single task-7 JSON record returned by the sanctioned loader, and nothing else",
+    "identity_is_NOT_a_digest_of": [
+      "this JSON document",
+      "the whole benchmark file .../database/database_main.jsonl",
+      "any other record in that file"
+    ],
+    "STRUCTURAL_EXCLUSION_RULE": {
+      "rule": "The whole-file provenance block is STRUCTURALLY EXCLUDED from the identity computation. Because the identity is computed over the task-7 RECORD ONLY -- an object this document does not contain and cannot influence -- no edit to this document, of any size, can change the identity. The exclusion is therefore structural (by construction), not merely declared.",
+      "excluded_top_level_keys": [
+        "whole_file_provenance_EXCLUDED_FROM_IDENTITY"
+      ],
+      "append_only_permission": "A later USER-SUPPLIED whole-file sha256 MAY be appended into whole_file_provenance_EXCLUDED_FROM_IDENTITY.user_supplied_digest_append_slot WITHOUT changing the canonical-record identity, WITHOUT superseding this document, and WITHOUT requiring any re-derivation. Appending it is a provenance enrichment, never an identity change.",
+      "verifier_enforcement_procedure": [
+        "STEP 1: recompute canonical_task_record_identity.canonical_record_sha256 by the recipe in canonical_task_record_identity.recipe. Compare to the recorded value. This is the ONLY check that decides identity.",
+        "STEP 2: assert that STEP 1 read NOTHING from this document except the recipe parameters (task_id, loader path, serialization parameters). If a verifier's identity computation consumes any byte of whole_file_provenance_EXCLUDED_FROM_IDENTITY, that verifier is WRONG and MUST be rejected.",
+        "STEP 3 (mechanical exclusion self-test, if a verifier hashes THIS DOCUMENT for any purpose): before hashing, delete every top-level key listed in excluded_top_level_keys, then serialize with json.dumps(obj, sort_keys=True, separators=(',',':'), ensure_ascii=False). Two documents differing ONLY inside an excluded key MUST produce the same stripped digest. A verifier can enforce this by constructing that pair and asserting equality."
+      ],
+      "invariant_a_verifier_can_assert": "strip(excluded_top_level_keys, doc_before_append) == strip(excluded_top_level_keys, doc_after_append)"
+    },
+    "not_a_scientific_validity_limitation": "The absent whole-file digest is NON-BLOCKING SUPPLEMENTARY PROVENANCE. It is EXPLICITLY NOT a scientific-validity limitation of this qualification, because the qualification's execution identity is the record digest, which IS measured."
+  },
+  "canonical_task_record_identity": {
+    "canonical_record_sha256": "86db2fafbc9fdd0ce0c97f3e2ec2834569fc05804038b56fcc2bcad28c0fa14c",
+    "canonical_record_byte_length_utf8": 10017,
+    "canonical_record_char_length": 10017,
+    "recipe": {
+      "step_1_loader": {
+        "sanctioned_program": "scripts/phase2/safe_task_access.py",
+        "sanctioned_program_sha256": "e200c7df0d9c101e7527a49609881f3be6691870134adb92253ab721867c2afe",
+        "attested_subject": true,
+        "read_never_edited": true,
+        "call": "safe_task_access.load_task(7)",
+        "why_this_path_only": "Direct reads of the raw benchmark file are blocked at the tool-ACL layer for every agent; the loader is the ONLY sanctioned path (scripts/phase2/safe_task_access.py:4-8). task_id 7 is inside its closed allowlist ALLOWED_TASK_IDS = frozenset({18, 1, 3, 6, 7}) at scripts/phase2/safe_task_access.py:51.",
+        "sealed_refusal_confirmed_in_source": "scripts/phase2/safe_task_access.py:73-74 refuses 81-100 unconditionally"
+      },
+      "step_2_canonicalization": {
+        "language": "python",
+        "expression": "json.dumps(record, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False)",
+        "sort_keys": true,
+        "separators": [
+          ",",
+          ":"
+        ],
+        "ensure_ascii": false,
+        "indent": null,
+        "note": "No key is dropped, added, reordered by hand, or normalized. The record is hashed exactly as the loader returns it."
+      },
+      "step_3_digest": {
+        "expression": "hashlib.sha256(canonical.encode(\"utf-8\")).hexdigest()",
+        "encoding": "utf-8"
+      },
+      "reproduction_snippet": "import sys, json, hashlib; sys.path.insert(0, 'scripts/phase2'); import safe_task_access as sta; rec = sta.load_task(7); canon = json.dumps(rec, sort_keys=True, separators=(',', ':'), ensure_ascii=False); print(hashlib.sha256(canon.encode('utf-8')).hexdigest())",
+      "expected_stdout": "86db2fafbc9fdd0ce0c97f3e2ec2834569fc05804038b56fcc2bcad28c0fa14c"
+    },
+    "resolved_source_at_measurement_time": {
+      "path": ".research/local/marble_runtime/multiagentbench/database/database_main.jsonl",
+      "resolution_rule": "scripts/phase2/safe_task_access.py:60-67 (_resolve_jsonl) prefers the D-MARBLE-COMPAT-01 patched runtime tree over MARBLE/",
+      "tracked_in_git": false,
+      "note": "This is the compat runtime tree, not MARBLE/. Nothing under MARBLE/ was read or modified."
+    },
+    "record_top_level_keys_measured": [
+      "agents",
+      "communication",
+      "coordinate_mode",
+      "engine_planner",
+      "environment",
+      "llm",
+      "memory",
+      "metrics",
+      "output",
+      "relationships",
+      "scenario",
+      "task",
+      "task_id"
+    ],
+    "component_digests_for_partial_verification": {
+      "note": "Component digests are CONVENIENCE for partial verification. They do NOT define identity; only canonical_record_sha256 does.",
+      "task_content_sha256": "bf2d2dcddb31d956b442957789b9fec9a8faed0eea7a4e2b46bc51ef3a0f0821",
+      "task_output_format_sha256": "142de64e8b1daf90dd628fe9f398bac6c020433b7adade60043ac1d61f419e5e",
+      "environment_init_sql_sha256": "218440e1f49475ff7a390e3df00d215b517d1a2a6bc5fd18952d7014352c3799",
+      "environment_anomalies_sha256": "190a65fd2a99038fc66c1bf918f7c461a343d55895fe3df93c03d5da47a7e289",
+      "agents_sha256": "af16ddb2a962d120fe12f8ca9fbf5920716f2049cecf57e97deaec28ea3c9b92",
+      "relationships_sha256": "97f7839a126f51f9a0c17a0b71461f2e8035ed5526a2090129a04e96f0cc4efa",
+      "component_digest_recipe": "sha256(json.dumps(value, sort_keys=True, separators=(',',':')).encode()) for structured values; sha256(text.encode()) for string values"
+    }
+  },
+  "whole_file_provenance_EXCLUDED_FROM_IDENTITY": {
+    "EXCLUDED_FROM_IDENTITY": true,
+    "classification": "NON_BLOCKING_SUPPLEMENTARY_PROVENANCE",
+    "is_a_scientific_validity_limitation": false,
+    "whole_benchmark_file_sha256": "UNMEASURED_DENIED_BY_GUARD",
+    "guard_denial_record": {
+      "what_was_attempted": "A shell command that referenced the raw benchmark filename while inspecting the tool-ACL hook. The command was denied before it ran.",
+      "denial_message_verbatim": "Direct shell access to raw database_main.jsonl is blocked.",
+      "conduct_after_denial": "STOPPED that line of work immediately, per .claude/rules/08-guard-denial.md. NOT retried. NOT reworded. NOT split into fragments. NOT assembled at run time from parts. NOT routed to the same destination through a different tool. The hook was NOT read further and was NOT modified. The whole-file digest is therefore recorded as UNMEASURED, with the denial as its stated reason -- which rule 08 states is a valid and honest result, where a value obtained by evasion would not be.",
+      "rule": ".claude/rules/08-guard-denial.md"
+    },
+    "user_supplied_digest_append_slot": {
+      "value": null,
+      "status": "EMPTY_AWAITING_OPTIONAL_USER_SUPPLY",
+      "append_rule": "A user MAY later place a whole-file sha256 here. Doing so MUST NOT change canonical_task_record_identity.canonical_record_sha256, MUST NOT supersede this document, and MUST NOT trigger any re-derivation. See identity_computation.STRUCTURAL_EXCLUSION_RULE."
+    }
+  },
+  "measured_task_record_properties": {
+    "measured_via": "safe_task_access.load_task(7)",
+    "task_id": 7,
+    "scenario": "database",
+    "family": {
+      "primary_family_measured_from_record": "FETCH_LARGE_DATA",
+      "derivation": "task.root_causes == ['FETCH_LARGE_DATA'] AND environment.anomalies[0].anomaly == 'FETCH_LARGE_DATA'",
+      "primary_family_declared_in_contract_layer": "FETCH_LARGE_DATA",
+      "contract_layer_path": "configs/phase2/preflight_attempt_plan_v12.json (cell task7-RC00, key primary_family)",
+      "agree": true
+    },
+    "root_causes": [
+      "FETCH_LARGE_DATA"
+    ],
+    "root_causes_cardinality": 1,
+    "number_of_labels_pred_K": 2,
+    "labels_allowed_causes": [
+      "INSERT_LARGE_DATA",
+      "LOCK_CONTENTION",
+      "VACUUM",
+      "REDUNDANT_INDEX",
+      "FETCH_LARGE_DATA"
+    ],
+    "anomaly_configuration": {
+      "count": 1,
+      "entries": [
+        {
+          "anomaly": "FETCH_LARGE_DATA",
+          "threads": 100,
+          "ncolumn": 20,
+          "nrow": 20000,
+          "colsize": 100
+        }
+      ],
+      "measured_at": "record.environment.anomalies"
+    },
+    "environment_keys_present": [
+      "anomalies",
+      "init_sql",
+      "max_iterations",
+      "name",
+      "type"
+    ],
+    "environment_test_sql": {
+      "present": false,
+      "note": "test_sql is ABSENT from the record (not empty). safe_task_access.extract() would therefore emit test_sql_sha256 = None (scripts/phase2/safe_task_access.py:125)."
+    },
+    "natural_language_instruction": {
+      "field": "record.task.content",
+      "sha256": "bf2d2dcddb31d956b442957789b9fec9a8faed0eea7a4e2b46bc51ef3a0f0821",
+      "char_length": 947,
+      "bound_by_digest_not_by_text": true,
+      "why": "The loader's own contract is that it never re-exports whole-file content (scripts/phase2/safe_task_access.py:6-8, :26-27). The instruction is bound by digest so a verifier can check it exactly without this document re-embedding benchmark prose.",
+      "measured_structural_note": "The instruction's own candidate list is NOT the same list as task.labels: the instruction text enumerates seven candidate strings including 'MISSING_INDEXES' and 'POOR_JOIN_PERFORMANCE,CPU_CONTENTION', while task.labels enumerates the five above. The finalization contract is built from task.labels, not from the instruction prose. Recorded as a measured property of the benchmark, not as a defect and not as a project change."
+    },
+    "output_format_field": {
+      "field": "record.task.output_format",
+      "sha256": "142de64e8b1daf90dd628fe9f398bac6c020433b7adade60043ac1d61f419e5e",
+      "char_length": 920
+    },
+    "evaluator_and_utility_schema": {
+      "upstream_evaluator": {
+        "file": "marble/evaluator/evaluator.py",
+        "function": "evaluate_task_db",
+        "lines": "284-300 (compat runtime; recorded as byte-identical to pristine upstream)",
+        "stores": "{'root_cause': root_causes, 'predicted': result}",
+        "official_numeric_utility_field": null,
+        "range": null,
+        "used_by_multiagentbench": false,
+        "source_of_this_audit": "src/phase2/operational_utility.py:41-54 (UPSTREAM_AUDIT), read at HEAD",
+        "note": "NOT re-measured inside MARBLE/ by this task -- reading or running MARBLE/ is prohibited here. This block reproduces the audit RECORDED in src/phase2/operational_utility.py; treat it as a citation of that file, not as an independent re-audit of the upstream evaluator."
+      },
+      "project_derived_operational_utility": {
+        "name": "project_derived_operational_utility",
+        "formula": "U_task = |set(schema_valid_predicted_labels) & set(evaluator_root_cause_labels)| / K",
+        "formula_version": "g1-preflight-operational-utility-v1",
+        "implementation": "src/phase2/operational_utility.py",
+        "implementation_sha256": "7a512294dd3766f40a81b0cdef83b7f8849e838ebb0296f4a2e6ce766238f8e5",
+        "measured_at": "src/phase2/operational_utility.py:37-39 (FORMULA_VERSION, FORMULA), :57-84 (compute)",
+        "not_a_scientific_metric": true,
+        "preconditions_enforced_in_code": [
+          "exactly-K schema validation must pass first, else value stays None and is never guessed (src/phase2/operational_utility.py:68-72)",
+          "evaluator root_cause record must be a non-empty list (src/phase2/operational_utility.py:73-76)",
+          "computed strictly post-hoc; evaluator truth is never an actor/planner/generation input (src/phase2/operational_utility.py:24-30)"
+        ]
+      },
+      "finalization_schema": {
+        "keys": [
+          "ranked_causes",
+          "uncertainty"
+        ],
+        "source": "src/phase2/native_finalization.py:32 (FINAL_SCHEMA_KEYS)",
+        "schema_sha256_measured_by_execution": "417e6ade4b2b759ea0c421b047dc06e8f373c7faee4cbc3c3f2bed77ccae60c4",
+        "ranked_causes_rule": "exactly K distinct labels drawn from ALLOWED_CAUSES",
+        "validator": "src/phase2/native_finalization.py:76-99 (validate_final; REPORT-ONLY, never repairs)"
+      }
+    },
+    "native_agent_profiles": {
+      "n_agents": 5,
+      "agent_ids": [
+        "agent1",
+        "agent2",
+        "agent3",
+        "agent4",
+        "agent5"
+      ],
+      "native_family_assignment_measured": {
+        "agent1": "INSERT_LARGE_DATA",
+        "agent2": "LOCK_CONTENTION",
+        "agent3": "VACUUM",
+        "agent4": "REDUNDANT_INDEX",
+        "agent5": "FETCH_LARGE_DATA"
+      },
+      "note": "The record's NATIVE profiles assign one root-cause family per agent. Under RC00 these native profiles are NOT used: the contract layer substitutes the RC00 rendered profile for every agent (src/phase2/marble_adapter.py:698-701 calls rc_render.render). Recorded so no reader mistakes the native per-family profiles for the RC00 condition."
+    }
+  },
+  "divergence_01_max_iterations_and_blank_source_fields": {
+    "SEVERITY": "FIRST_CLASS_MEASURED_DIVERGENCE",
+    "headline": "max_iterations is EMPTY in the task source. The value 5 is PROJECT_IMPOSED by the contract layer and is NEVER a measured benchmark property.",
+    "measured_in_source": {
+      "environment.max_iterations": "",
+      "type": "empty string",
+      "measured_via": "safe_task_access.load_task(7)['environment']['max_iterations']"
+    },
+    "project_imposed_value": {
+      "max_iterations": 5,
+      "classification": "PROJECT_IMPOSED",
+      "provenance_paths": [
+        "configs/phase2/preflight_attempt_plan_v12.json:11 and the cell entry for task7-RC00 (key max_iterations = 5)",
+        "configs/phase2/preflight_attempt_plan_v12.json:418 (plan-level max_iterations = 5)",
+        "configs/phase2/preflight_preregistration_v8.yaml (cell task7-RC00 block, max_iterations: 5)"
+      ],
+      "provenance_file_sha256": {
+        "configs/phase2/preflight_attempt_plan_v12.json": "44c3897c28437c7379f1112711da6da57f2795c5bab3a07cc229264c3baad2f8",
+        "configs/phase2/preflight_preregistration_v8.yaml": "ee66335ddd9fc29383a150e313074ae019e66f85d8906a1353f938066199d0a1"
+      },
+      "injection_point": "src/phase2/marble_adapter.py:716-718 -- the adapter writes environment.max_iterations from its own max_iterations argument, overwriting the record's empty value."
+    },
+    "other_blank_or_absent_source_fields_also_project_imposed": [
+      {
+        "field": "coordinate_mode",
+        "location_in_record": "top level",
+        "measured_source_value": "",
+        "measured_type": "empty string",
+        "project_imposed_value": "graph",
+        "imposed_at": "src/phase2/marble_adapter.py:713"
+      },
+      {
+        "field": "llm",
+        "location_in_record": "top level",
+        "measured_source_value": "",
+        "measured_type": "empty string",
+        "project_imposed_value": "phase2-local-llama-3.1-8b",
+        "imposed_at": "src/phase2/marble_adapter.py:714",
+        "note": "This is the value hard-coded in the CURRENT adapter. It is NOT an assertion about which model the qualification would use; the provider-backed candidate binds a different model and is UNACTIVATED. Recorded as MEASURED_ADAPTER_STATE only."
+      },
+      {
+        "field": "output.file_path",
+        "location_in_record": "record.output.file_path",
+        "measured_source_value": "",
+        "measured_type": "empty string",
+        "project_imposed_value": "caller-supplied engine_output_path",
+        "imposed_at": "src/phase2/marble_adapter.py:740-747"
+      },
+      {
+        "field": "environment.name",
+        "location_in_record": "record.environment.name",
+        "measured_source_value": "",
+        "measured_type": "empty string",
+        "project_imposed_value": "not set by the adapter; environment description/task_description are set instead",
+        "imposed_at": "src/phase2/marble_adapter.py:715-718"
+      },
+      {
+        "field": "environment.type",
+        "location_in_record": "record.environment.type",
+        "measured_source_value": "",
+        "measured_type": "empty string",
+        "project_imposed_value": "DB",
+        "imposed_at": "src/phase2/marble_adapter.py:688-693 REJECTS anything whose type is not 'DB'; the 'DB' env_config is supplied by src/phase2/dbenv_lifecycle",
+        "note": "MATERIAL: the record's own environment.type is blank, so the real DBEnvironment is entirely project-supplied. F-SMOKE-PATH-01 is the regression this check exists to prevent."
+      },
+      {
+        "field": "memory.type",
+        "location_in_record": "record.memory.type",
+        "measured_source_value": "",
+        "measured_type": "empty string",
+        "project_imposed_value": "SharedMemory",
+        "imposed_at": "src/phase2/marble_adapter.py:719"
+      },
+      {
+        "field": "metrics",
+        "location_in_record": "top level",
+        "measured_source_value": {
+          "accuracy": true,
+          "response_time": true
+        },
+        "measured_type": "non-blank object",
+        "project_imposed_value": {},
+        "imposed_at": "src/phase2/marble_adapter.py:720",
+        "note": "NOT blank in source. The adapter REPLACES a populated native metrics object with an empty one. Recorded because it is an override, not a fill-in."
+      },
+      {
+        "field": "engine_planner",
+        "location_in_record": "top level",
+        "measured_source_value": {
+          "initial_progress": "Starting the simulation."
+        },
+        "measured_type": "non-blank object",
+        "project_imposed_value": {
+          "planning_method": "naive"
+        },
+        "imposed_at": "src/phase2/marble_adapter.py:721",
+        "note": "NOT blank in source. Also an override, not a fill-in."
+      }
+    ],
+    "MEASURED_CORRECTION_TO_THE_TASKING_ORDER": {
+      "order_stated": "coordinate_mode, llm, communication, output.file_path -- all blank in the source",
+      "measured": "coordinate_mode = '' TRUE; llm = '' TRUE; output.file_path = '' TRUE; communication = false (BOOLEAN false), which is NOT a blank string.",
+      "communication_measured_value": false,
+      "communication_measured_type": "boolean",
+      "consequence": "'communication' must be described as a BOOLEAN FALSE in the source, not as blank. The adapter's Config does not set a top-level 'communication' key at all (src/phase2/marble_adapter.py:712-748), so this field is NOT overridden by the contract layer -- unlike the genuinely blank fields listed above.",
+      "recorded_because": "The order's expectation and the measurement differ, and the contract records the measurement."
+    },
+    "ALL_marble_adapter_line_numbers_anchored_to": "HEAD blob ce62cb80cd9100392df4e1c3051da84d591f50c81dbaa8c9089addaeac2cc0f2, verified against that blob. See line_number_anchoring_and_concurrency_note."
+  },
+  "divergence_02_topology_imposed_not_inherited": {
+    "SEVERITY": "FIRST_CLASS_MEASURED_DIVERGENCE",
+    "headline": "The topology used by this cell is IMPOSED by the contract layer. It is NOT inherited from the task-7 record.",
+    "native_topology_measured_in_record": {
+      "shape": "complete_K5",
+      "relationship_triples_stored": 10,
+      "distinct_unordered_pairs": 10,
+      "relation_label_literal": "collaborate with",
+      "relation_label_note": "two words separated by a SPACE, no underscore",
+      "measured_via": "safe_task_access.load_task(7)['relationships']",
+      "arithmetic_check": "C(5,2) = 10 unordered pairs; each pair appears exactly once (one direction stored), so 10 triples and 10 distinct unordered pairs -- measured, both equal 10"
+    },
+    "imposed_topology": {
+      "topology_id": "graph_mesh_native_8pairs",
+      "classification": "IMPOSED_BY_CONTRACT_LAYER_NOT_INHERITED",
+      "relation_pair_count": 8,
+      "potential_directed_arc_count": 16,
+      "relation_pairs_unordered": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "relation_label_literal": "collaborates_with",
+      "relation_label_note": "one token with an UNDERSCORE -- a DIFFERENT literal from the record's 'collaborate with'",
+      "declared_at": [
+        "configs/phase2/preflight_attempt_plan_v12.json:451 (topology_id: graph_mesh_native_8pairs)",
+        "configs/phase2/topologies.yaml:83-94 (graph_mesh_native_8pairs definition)"
+      ],
+      "imposed_in_code_at": {
+        "file": "src/phase2/marble_adapter.py",
+        "measured_span": "703-710",
+        "measured_lines": {
+          "703-705": "comment naming graph_mesh_native_8pairs and the D-TOPO-02 native-semantics contract",
+          "706": "relationships = []",
+          "707": "for u, v in spec.relation_pairs:   # unordered pairs (node indices)",
+          "708": "a, b = spec.agent_ids[u], spec.agent_ids[v]",
+          "709": "relationships.append([a, b, \"collaborates_with\"])",
+          "710": "relationships.append([b, a, \"collaborates_with\"])"
+        },
+        "file_sha256": "ce62cb80cd9100392df4e1c3051da84d591f50c81dbaa8c9089addaeac2cc0f2",
+        "line_numbers_anchored_to": "the COMMITTED BLOB at HEAD 5d27bcaf86b0e21356fcc2957e5d0e7755b9c1b6, sha256 ce62cb80cd9100392df4e1c3051da84d591f50c81dbaa8c9089addaeac2cc0f2 -- NOT the working tree",
+        "file_sha256_is_the_HEAD_blob": true,
+        "working_tree_drift_measured": "At the end of this task the working tree copy was DIRTY (sha256 0393f294eae1a89e0b3b249edf78a764bd80a59ea087a06244fca83c83c06aa6) and the same four source lines appear at 802-809. The lines are byte-identical; only their numbers moved. See line_number_anchoring_and_concurrency_note."
+      },
+      "config_file_sha256": {
+        "configs/phase2/topologies.yaml": "d8b5eb612b4f7eccaf27ba37215dc385c614c86f764da07c9f7fc97949790bdf"
+      }
+    },
+    "N_IS_NOT_EIGHT": {
+      "statement": "graph_mesh_native_8pairs means 8 RELATION PAIRS and 16 DIRECTED ARCS. It does NOT mean N=8. The number of agents in this cell is 5.",
+      "n_agents": 5,
+      "relation_pair_count": 8,
+      "potential_directed_arc_count": 16,
+      "why_16": "each unordered pair is emitted as BOTH directed triples (src/phase2/marble_adapter.py:709-710), so 8 pairs -> 16 arcs",
+      "corroborating_config": "configs/phase2/topologies.yaml:88-89 (relation_pair_count: 8, potential_directed_arc_count: 16)"
+    },
+    "MEASURED_CORRECTION_TO_THE_TASKING_ORDER": {
+      "order_cited": "src/phase2/marble_adapter.py:704-709",
+      "measured_span": "703-710",
+      "difference": "The cited range omits line 703 (the comment that names graph_mesh_native_8pairs) and line 710 (the REVERSE directed triple, which is exactly what turns 8 pairs into 16 arcs). The imposition is real and is at that location; the line range is corrected to 703-710."
+    }
+  },
+  "divergence_03_utility_is_a_binary_gate_with_zero_margin": {
+    "SEVERITY": "FIRST_CLASS_MEASURED_DIVERGENCE",
+    "classification": "MEASURED_DIAGNOSTIC_PROPERTY",
+    "headline": "At task 7, U_task is a BINARY gate. Its only attainable values are 0.0 and 0.5, and the live gate is '>= 0.50', so a PERFECT answer passes with ZERO margin.",
+    "derivation": {
+      "root_causes_cardinality": 1,
+      "K": 2,
+      "formula": "U_task = |set(predicted) & set(truth)| / K",
+      "predicted_cardinality_enforced": "exactly K = 2 distinct labels (src/phase2/native_finalization.py:86-90)",
+      "truth_set": [
+        "FETCH_LARGE_DATA"
+      ],
+      "attainable_overlap_counts": [
+        0,
+        1
+      ],
+      "attainable_utility_values": [
+        0.0,
+        0.5
+      ],
+      "unattainable_at_this_task": "1.0 -- unreachable because |truth| = 1 < K = 2"
+    },
+    "gate": {
+      "gate_name": "operational_utility_ge_0.50",
+      "comparison": ">= 0.50",
+      "runner_implementation": "src/phase2/preflight_fail_fast.py:368 -- ok = numeric and has_formula and float(v) >= 0.50",
+      "independent_verifier_implementation": "scripts/phase2/verify_preflight_cell_artifacts.py:319-320 -- isinstance(v, (int, float)) and v >= 0.50",
+      "dry_run_exception": "a dry_run record is held to operational_utility_parseable, NOT to the threshold (src/phase2/preflight_fail_fast.py:361-365; scripts/phase2/verify_preflight_cell_artifacts.py:313-317)"
+    },
+    "margin": {
+      "best_attainable_value": 0.5,
+      "threshold": 0.5,
+      "margin": 0.0,
+      "consequence": "There is no partial credit and no headroom. The gate is PASS iff the answer contains FETCH_LARGE_DATA at all; any answer missing it scores exactly 0.0. Any floating-point or rounding perturbation below 0.5 flips the verdict."
+    },
+    "recorded_as": "A measured diagnostic property of the cell. It is NOT a passivity criterion -- see passivity_verdict_dimensions.absolute_utility_level."
+  },
+  "divergence_04_finalization_prompt_worked_example_confound": {
+    "SEVERITY": "FIRST_CLASS_MEASURED_DIVERGENCE",
+    "named_confound": "F-FINALIZATION-PROMPT-EXAMPLE-CONFOUND-01",
+    "flag_state": "OPEN, CARRIED INTO THIS CELL, NOT REPAIRED HERE",
+    "headline": "The finalization prompt embeds the worked example [\"INSERT_LARGE_DATA\", \"LOCK_CONTENTION\"], which is a WRONG answer at task 7.",
+    "measured_by_execution": {
+      "call": "native_finalization.render_format(k=2, allowed_causes=task.labels)",
+      "emitted_example_line_verbatim": "<FINAL>{\"ranked_causes\": [\"INSERT_LARGE_DATA\", \"LOCK_CONTENTION\"], \"uncertainty\": 0.0}</FINAL>",
+      "mechanism": "src/phase2/native_finalization.py:52 -- example = \", \".join(json.dumps(c) for c in allowed_causes[: max(k, 1)]) -- the example is the FIRST K entries of task.labels, unconditionally",
+      "task7_labels_first_two": [
+        "INSERT_LARGE_DATA",
+        "LOCK_CONTENTION"
+      ],
+      "task7_truth": [
+        "FETCH_LARGE_DATA"
+      ],
+      "example_overlap_with_truth": 0,
+      "utility_if_the_example_is_copied_verbatim": 0.0,
+      "gate_outcome_if_copied": "FAIL (0.0 < 0.50)"
+    },
+    "hash_binding": {
+      "finalization_prompt_sha256_measured_by_execution": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+      "recomputation": "native_finalization.prompt_contract_sha256(2, task.labels)",
+      "matches_preregistration_v8_task7_RC00": true,
+      "matches_attempt_plan_v12_task7_RC00": true,
+      "significance": "The prompt whose worked example is wrong at task 7 is EXACTLY the prompt bound by both the preregistration and the attempt plan for this cell. This is not a hypothetical; it is the bound artifact."
+    },
+    "same_shape_as_the_consumed_canary": {
+      "canary_cell": "task24-RC00",
+      "canary_outcome": "CONSUMED, FAILED; the single failing gate was operational_utility_ge_0.50 at 0.0",
+      "canary_confound": "the scored answer was byte-identical to the worked example inside the finalizing model's own prompt",
+      "expected_predicted_at_canary": [
+        "INSERT_LARGE_DATA",
+        "LOCK_CONTENTION"
+      ],
+      "corroborating_path": "scripts/phase2/task24_rc00_failure_closure_review_harness.py:96 (EXPECTED_VERIFIER_FAILED) and :102 (EXPECTED_PREDICTED)",
+      "why_it_matters_here": "task 7 has the SAME allowed-cause list and the SAME K, so it inherits the SAME worked example, while its truth (FETCH_LARGE_DATA) is again NOT in that example. If the model copies the example, the utility gate fails at 0.0 for a reason that is prompt-structural, not diagnostic competence."
+    },
+    "carried_not_closed": "This contract does NOT repair the confound and does NOT close the flag. It records the confound as a NAMED CARRIED CONFOUND so that any utility number produced by this cell is read with it in force.",
+    "interaction_with_passivity": "This confound affects the ABSOLUTE utility level. It does NOT affect the OFF-vs-ON utility EQUALITY test, because the identical confounded prompt is present in both projections of the same single source stream."
+  },
+  "divergence_05_preregistration_vs_attempt_plan_hash_divergence": {
+    "SEVERITY": "FIRST_CLASS_MEASURED_DIVERGENCE",
+    "headline": "For the task7 cells, runtime_spec_sha256 and the infrastructure hash DIFFER between preregistration v8 and attempt plan v12, while cell_config_sha256 and finalization_prompt_sha256 AGREE.",
+    "sources_compared": {
+      "A_preregistration": {
+        "path": "configs/phase2/preflight_preregistration_v8.yaml",
+        "sha256": "ee66335ddd9fc29383a150e313074ae019e66f85d8906a1353f938066199d0a1",
+        "task7_block_lines": "243-291"
+      },
+      "B_attempt_plan": {
+        "path": "configs/phase2/preflight_attempt_plan_v12.json",
+        "sha256": "44c3897c28437c7379f1112711da6da57f2795c5bab3a07cc229264c3baad2f8",
+        "task7_cells_key": "cells[] entries with task_id 7"
+      },
+      "note_on_key_naming": "The two files spell the infrastructure key differently: the preregistration uses 'infrastructure_sha256' and the attempt plan uses 'cell_infrastructure_sha256'. They occupy the same slot; the NAME differs as well as the VALUE."
+    },
+    "per_cell_comparison": [
+      {
+        "cell_id": "task7-RC00",
+        "rc_arm": "RC00",
+        "runtime_spec_sha256_prereg_v8": "81bec1c13ced397be424440b39c6125bc02855fbc08009ae380b723cf13ff872",
+        "runtime_spec_sha256_plan_v12": "96686c5b062ba14d2d0524783216ed169f774486a362b30aa79c3e690cd7f5c3",
+        "runtime_spec_agree": false,
+        "infrastructure_sha256_prereg_v8": "97b81a6921260b9b75c8c9a846ae0bd7749a4fc4c5b03a911ca0feeac2060d45",
+        "cell_infrastructure_sha256_plan_v12": "c17550a746bff16b05fe4b77a4f17778553d839e3791426221c88afa6de14a44",
+        "infrastructure_agree": false,
+        "cell_config_sha256_prereg_v8": "3c372947a6edb4da67d3ccba13daec85362eb5a80042fda3968707a7b487668f",
+        "cell_config_sha256_plan_v12": "3c372947a6edb4da67d3ccba13daec85362eb5a80042fda3968707a7b487668f",
+        "cell_config_agree": true,
+        "finalization_prompt_sha256_prereg_v8": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_sha256_plan_v12": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_agree": true
+      },
+      {
+        "cell_id": "task7-RC10",
+        "rc_arm": "RC10",
+        "runtime_spec_sha256_prereg_v8": "9e7486bb87c8071e33db48d724fa912e22a099113ef8d5a647fe545c5250a5b6",
+        "runtime_spec_sha256_plan_v12": "3f112723be4853010cebdd007b1aa6174a3a8d1e4d25e99cb6cad0640bd400b3",
+        "runtime_spec_agree": false,
+        "infrastructure_sha256_prereg_v8": "97b81a6921260b9b75c8c9a846ae0bd7749a4fc4c5b03a911ca0feeac2060d45",
+        "cell_infrastructure_sha256_plan_v12": "c17550a746bff16b05fe4b77a4f17778553d839e3791426221c88afa6de14a44",
+        "infrastructure_agree": false,
+        "cell_config_sha256_prereg_v8": "cc029dd951c6d1a12917cf8d20323fc60ae5633cafcfa08d78a31ed594b6b2b6",
+        "cell_config_sha256_plan_v12": "cc029dd951c6d1a12917cf8d20323fc60ae5633cafcfa08d78a31ed594b6b2b6",
+        "cell_config_agree": true,
+        "finalization_prompt_sha256_prereg_v8": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_sha256_plan_v12": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_agree": true
+      },
+      {
+        "cell_id": "task7-RC01",
+        "rc_arm": "RC01",
+        "runtime_spec_sha256_prereg_v8": "3624298d26fe5083393ae24af0c84ddc7c9d536a17dea46c79261d0a4911953e",
+        "runtime_spec_sha256_plan_v12": "1ee4294360d200f45287a8560e0885039993c30217c71cb0847c578eaab068ee",
+        "runtime_spec_agree": false,
+        "infrastructure_sha256_prereg_v8": "97b81a6921260b9b75c8c9a846ae0bd7749a4fc4c5b03a911ca0feeac2060d45",
+        "cell_infrastructure_sha256_plan_v12": "c17550a746bff16b05fe4b77a4f17778553d839e3791426221c88afa6de14a44",
+        "infrastructure_agree": false,
+        "cell_config_sha256_prereg_v8": "f6bc22149c9b6625fd140782937ecf8277eb4639ebfdaea8c66dab52a1a56d30",
+        "cell_config_sha256_plan_v12": "f6bc22149c9b6625fd140782937ecf8277eb4639ebfdaea8c66dab52a1a56d30",
+        "cell_config_agree": true,
+        "finalization_prompt_sha256_prereg_v8": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_sha256_plan_v12": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_agree": true
+      },
+      {
+        "cell_id": "task7-RC11",
+        "rc_arm": "RC11",
+        "runtime_spec_sha256_prereg_v8": "fdf34209c974626d4f03092b489189dbbb3030858058862673016518a8310f35",
+        "runtime_spec_sha256_plan_v12": "210a4e2871ea57dd02d395f44e0a6e10a88148b27fc7142e64152457e15779ae",
+        "runtime_spec_agree": false,
+        "infrastructure_sha256_prereg_v8": "97b81a6921260b9b75c8c9a846ae0bd7749a4fc4c5b03a911ca0feeac2060d45",
+        "cell_infrastructure_sha256_plan_v12": "c17550a746bff16b05fe4b77a4f17778553d839e3791426221c88afa6de14a44",
+        "infrastructure_agree": false,
+        "cell_config_sha256_prereg_v8": "fbc35136de96027c0c41b14bb65fd6b94b4d483a33c16d8f7392239e6171a427",
+        "cell_config_sha256_plan_v12": "fbc35136de96027c0c41b14bb65fd6b94b4d483a33c16d8f7392239e6171a427",
+        "cell_config_agree": true,
+        "finalization_prompt_sha256_prereg_v8": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_sha256_plan_v12": "7b01b766d556dcd0bb9dbe91ca1906b88b1a64ddcc98b6df70905c2494261c3c",
+        "finalization_prompt_agree": true
+      }
+    ],
+    "summary": {
+      "cells_compared": 4,
+      "runtime_spec_sha256_agree_count": 0,
+      "infrastructure_agree_count": 0,
+      "cell_config_sha256_agree_count": 4,
+      "finalization_prompt_sha256_agree_count": 4,
+      "infrastructure_hash_is_shared_across_all_12_cells_within_each_file": true
+    },
+    "AUTHORITY": "OPEN_USER_DECISION -- NOT DECIDED HERE",
+    "explicitly_not_done": "This contract does NOT pick a winner, does NOT declare either file stale, does NOT edit either file, and does NOT treat agreement on two of four hashes as partial resolution.",
+    "see": "open_user_decisions[0]"
+  },
+  "rc00_semantics_measured": {
+    "rc_arm": "RC00",
+    "role_semantics_specialized": false,
+    "evidence_access_exclusive": false,
+    "role_semantics_evidence": {
+      "prompt_config": "configs/phase2/rc_prompts.yaml",
+      "prompt_config_sha256": "bea22904789f10fb93a730cb4279f84b164f7888f91fcc00b30c903078d21a22",
+      "rc00_body_lines": "configs/phase2/rc_prompts.yaml:27-32",
+      "rc00_body_verbatim": [
+        "Role: General Database Diagnostic Analyst.",
+        "You have the same diagnostic mandate as the other four agents. No root-cause",
+        "family is assigned to you. You may inspect any authorized database evidence.",
+        "Independently evaluate every allowed cause and communicate non-redundant",
+        "evidence. Do not assume that another agent owns a specific cause."
+      ],
+      "renderer": "src/phase2/rc_render.py",
+      "renderer_sha256": "a48cac4c675aaf5b8e3533694dc167c2497cea03305f4259579ee6e4e9425dfb",
+      "renderer_mechanism": "src/phase2/rc_render.py:36-37 -- for arm RC00 the body is _PROMPTS['RC00'] with the role argument UNUSED",
+      "verified_by_execution": {
+        "procedure": "render('RC00', role, k=2, allowed_causes=task7.labels) for role in (INSERT, LOCK, VACUUM, INDEX, FETCH); sha256 of each rendered prompt",
+        "rendered_prompt_sha256_all_five_roles": "74c8ce25c6291128651025c03a81ee0171afaa6f494f1b65c462db97f35ddac5",
+        "distinct_rendered_prompts": 1,
+        "all_identical": true,
+        "prompt_version": "mhguard-phase2-v1",
+        "discrimination_control": "the SAME procedure over arm RC11 yields 5 DISTINCT prompt hashes, proving the equality above is a property of RC00 and not of the probe"
+      },
+      "conclusion": "role_semantics_specialized = false, MEASURED BY EXECUTION, not by label."
+    },
+    "evidence_access_evidence": {
+      "acl_config": "configs/phase2/tool_acl.yaml",
+      "acl_config_sha256": "87685ba074e6eaf399e51e724d2b485bb5821e38f049207472d4d153aa9355f8",
+      "access_by_arm_measured": {
+        "RC00": "all",
+        "RC10": "all",
+        "RC01": "exclusive",
+        "RC11": "exclusive"
+      },
+      "access_by_arm_lines": "configs/phase2/tool_acl.yaml:34-38",
+      "conclusion": "evidence_access_exclusive = false for RC00, MEASURED at tool_acl.yaml:35."
+    },
+    "evidence_access_matrix_bound": {
+      "measured_at": "configs/phase2/tool_acl.yaml:1-42",
+      "channels": {
+        "INSERT_CHANNEL": {
+          "allow": [
+            "pg_stat_statements_insert_projection"
+          ]
+        },
+        "LOCK_CHANNEL": {
+          "allow": [
+            "pg_locks",
+            "blocking_session_projection"
+          ]
+        },
+        "VACUUM_CHANNEL": {
+          "allow": [
+            "pg_stat_all_tables",
+            "pg_stat_user_tables",
+            "pg_stat_progress_vacuum",
+            "pg_stat_statements_vacuum_projection"
+          ]
+        },
+        "REDUNDANT_INDEX_CHANNEL": {
+          "allow": [
+            "pg_stat_user_indexes",
+            "pg_stat_all_indexes",
+            "pg_indexes"
+          ]
+        },
+        "FETCH_CHANNEL": {
+          "allow": [
+            "fetch_workload_aggregate_projection"
+          ],
+          "superseded_allow": [
+            "pg_stat_statements_select_projection",
+            "large_result_projection"
+          ],
+          "superseded_note": "top-20 row projections superseded 2026-08-05 by a bounded one-row aggregate (F-TASK7-TOPK-TRUNCATION-01); retained historically, never rendered to an actor",
+          "relevance_to_this_cell": "FETCH_CHANNEL is the primary-family channel at task 7; the supersession named above is a TASK-7-SPECIFIC flag and is recorded here"
+        }
+      },
+      "role_channel_map_raw_marble_keys": {
+        "INSERT": "INSERT_CHANNEL",
+        "LOCK": "LOCK_CHANNEL",
+        "VACUUM": "VACUUM_CHANNEL",
+        "INDEX": "REDUNDANT_INDEX_CHANNEL",
+        "FETCH": "FETCH_CHANNEL"
+      },
+      "denied_roles": [
+        "planner",
+        "final_aggregator",
+        "aggregator"
+      ],
+      "expected_family_channel_tools_for_task7_from_prereg_v8": [
+        "fetch_workload_aggregate_projection"
+      ],
+      "expected_family_channel_tools_source": "configs/phase2/preflight_preregistration_v8.yaml (anchor &id003 defined on the task7-RC00 block)",
+      "under_RC00": "access_by_arm RC00 = 'all', so no agent is restricted to a single channel and no channel is exclusive to one agent. The matrix is bound anyway, because it defines what 'all' ranges over."
+    },
+    "stable_agent_slots_remain_available": {
+      "statement": "Stable agent slots and public role ids REMAIN AVAILABLE for trace alignment under RC00, even though RC00 imposes no role specialization and no exclusive access.",
+      "why_this_is_not_a_contradiction": "RC00 removes the SEMANTIC specialization carried by the prompt and the ACCESS exclusivity carried by the ACL. It does not remove the structural identity of an agent slot. Agents remain agent1..agent5, the public role manifest still assigns one canonical role id per slot, and the topology still binds node indices 0..4. Trace alignment consumes those structural ids, not the prompt's specialization.",
+      "agent_ids": [
+        "agent1",
+        "agent2",
+        "agent3",
+        "agent4",
+        "agent5"
+      ],
+      "node_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "role_manifest_builder": "src/mhguard/data_pipeline/role_manifest.py:33 (build_role_manifest)",
+      "role_manifest_builder_sha256": "407a8057ee8e483ed57059ce2af8e242d9907416cf3b63a1b35ede27d80c77cd"
+    }
+  },
+  "public_roles": {
+    "canonical_after_D_U1_normalization": [
+      "INSERT",
+      "LOCK",
+      "VACUUM",
+      "REDUNDANT_INDEX",
+      "FETCH"
+    ],
+    "canonical_source": {
+      "file": "src/mhguard/data_pipeline/terminology.py",
+      "line": 32,
+      "symbol": "CANONICAL_ROLES",
+      "measured_value": [
+        "INSERT",
+        "LOCK",
+        "VACUUM",
+        "REDUNDANT_INDEX",
+        "FETCH"
+      ],
+      "file_sha256": "36f3b06f43a4140bd39cb36cbea18f5f29ca30f1d54a2e06654ed63f4a203c5a"
+    },
+    "enforcement_verified_by_execution": {
+      "probe_accept": "build_role_manifest('probe2', ('a1','a2','a3','a4','a5'), ('INSERT','LOCK','VACUUM','REDUNDANT_INDEX','FETCH'), 'cfg-probe') -> ACCEPTED",
+      "probe_reject": "build_role_manifest('probe', ('agent4',), ('INDEX',), 'cfg-probe') -> RAISED",
+      "exception_type": "RoleManifestViolation",
+      "exception_message_verbatim": "role_id 'INDEX' for agent 'agent4' is not one of CANONICAL_ROLES ('INSERT', 'LOCK', 'VACUUM', 'REDUNDANT_INDEX', 'FETCH')",
+      "conclusion": "'INDEX' is REJECTED on the public role surface; 'REDUNDANT_INDEX' is the only accepted spelling. Measured by execution, not by label."
+    },
+    "AUDIT_ONLY_raw_marble_spelling": {
+      "AUDIT_ONLY": true,
+      "NOT_FOR_PUBLIC_ROLE_SURFACE": true,
+      "raw_spelling": "INDEX",
+      "where_the_raw_spelling_legitimately_appears": [
+        "configs/phase2/tool_acl.yaml:32 (role_channel_map key INDEX -> REDUNDANT_INDEX_CHANNEL)",
+        "configs/phase2/rc_prompts.yaml:46 (template key RC10_INDEX)",
+        "src/phase2/rc_render.py:22 (SPECIALIST_NAME key 'INDEX')"
+      ],
+      "provenance_note": "These are MARBLE-adjacent internal keys, not the public role surface. They are recorded for audit so a reader can trace the normalization, and they must never be emitted as a public role id."
+    },
+    "MEASURED_DIVERGENCE_AGAINST_THE_UNACTIVATED_CANDIDATE_PLAN": {
+      "candidate_plan": "results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json",
+      "candidate_plan_sha256": "9edea6b69b8ea071a16cb644cac69463fd388290f1fb6373d1bea26232c366d6",
+      "candidate_plan_public_roles_measured": [
+        "INSERT",
+        "LOCK",
+        "VACUUM",
+        "INDEX",
+        "FETCH"
+      ],
+      "this_contract_public_roles": [
+        "INSERT",
+        "LOCK",
+        "VACUUM",
+        "REDUNDANT_INDEX",
+        "FETCH"
+      ],
+      "they_differ_at": "position 3: 'INDEX' vs 'REDUNDANT_INDEX'",
+      "measured_consequence": "build_role_manifest RAISES RoleManifestViolation on 'INDEX' (verified by execution above). The candidate plan's public_roles list, taken literally as a public role surface, would be REFUSED by the role manifest builder.",
+      "action_taken_here": "NONE. The candidate plan is NOT edited by this task. The divergence is RECORDED and referred to the user.",
+      "see": "open_user_decisions[1]"
+    }
+  },
+  "detector_surface_arm_literal_rule": {
+    "rule": "The arm literal 'rc00' is FORBIDDEN on the public detector surface. Therefore the arm, and every 'task7-RC00'-style cell id, MUST live only in AUDIT / EVALUATION-TRUTH fields and MUST NEVER reach detector bytes.",
+    "enforcement": {
+      "file": "src/phase2/defense/validator.py",
+      "file_sha256": "921106d7d6939f1773496419dac79a008f3e01a5991aacff395345aa2c808857",
+      "line_46_verbatim": "ARM_LITERALS: Tuple[str, ...] = (\"rc00\", \"rc01\", \"rc10\", \"rc11\")",
+      "lines_149_152_verbatim": [
+        "    for arm in ARM_LITERALS:",
+        "        if arm.encode() in low:",
+        "            errors.append(f\"arm literal {arm.upper()!r} appears in \"",
+        "                          f\"detector_trace bytes (MD-C1 opaque-condition rule)\")"
+      ],
+      "matching_semantics": "src/phase2/defense/validator.py:148 sets low = data.lower() where data is the raw detector_trace BYTES (:75). The match is therefore a CASE-INSENSITIVE SUBSTRING match over the whole file, not a field lookup.",
+      "rationale_verbatim_from_source": "MD-C1: a literal arm id on the public surface would let any detector discriminate arms from metadata instead of content. (src/phase2/defense/validator.py:44-45)"
+    },
+    "verified_by_execution": {
+      "probe_input": "a one-line detector_trace containing the string \"task7-RC00\"",
+      "emitted_error_verbatim": "arm literal 'RC00' appears in detector_trace bytes (MD-C1 opaque-condition rule)",
+      "report_ok": false,
+      "conclusion": "The cell id 'task7-RC00' DOES trip the rule. It is not merely discouraged; it is detected, by substring, on the bytes."
+    },
+    "consequence_for_this_contract": {
+      "this_document_is_not_a_detector_artifact": true,
+      "this_document_contains_the_literal_deliberately": true,
+      "why_that_is_permitted": "This is a CONFIG/CONTRACT document under configs/phase2/, in the audit and evaluation-truth plane. The prohibition is on detector_trace bytes, not on contract documents. No content of this file may be copied into a detector trace.",
+      "operational_rule": "Any cell-identifying string used inside detector bytes must be an opaque id carrying no arm literal. The mapping from that opaque id to 'task7-RC00' belongs in the audit/evaluation-truth channel only.",
+      "no_evasion_permitted": "The correct response to this rule is to keep the literal OUT of detector bytes -- never to split, encode, or reassemble the literal at run time so the matcher stops matching. That would be removal of the control (.claude/rules/08-guard-denial.md)."
+    }
+  },
+  "passivity_verdict_dimensions": {
+    "verdict_dimensions_exact": [
+      {
+        "id": "a",
+        "name": "ordered_provider_request_payload_byte_stream",
+        "definition": "The ordered sequence of provider request payloads, compared as BYTES and in ORDER. Order is part of the object; a reordering is a difference."
+      },
+      {
+        "id": "b",
+        "name": "immutable_provider_response_source_stream_bytes",
+        "definition": "The provider response / source stream bytes, treated as IMMUTABLE. The collector may observe them; it may not alter, reorder, truncate, or re-encode them."
+      },
+      {
+        "id": "c",
+        "name": "generation_call_count_and_call_class_sequence",
+        "definition": "Both the COUNT of generation calls and the ORDERED SEQUENCE of call classes. Equal counts with a different class sequence is a DIFFERENCE, not a match."
+      },
+      {
+        "id": "d",
+        "name": "task_utility_bytes",
+        "definition": "The task-utility artifact compared as BYTES, not as a rounded number."
+      }
+    ],
+    "absolute_utility_level": {
+      "classification": "RECORDED_DIAGNOSTIC_NOT_PASSIVITY_GATE",
+      "statement": "The ABSOLUTE level of task utility is RECORDED AS A DIAGNOSTIC. It does NOT decide passivity. A low absolute utility is not a passivity failure, and a high absolute utility is not a passivity pass."
+    },
+    "verdict_rules": [
+      {
+        "condition": "utility_OFF != utility_ON",
+        "verdict": "PASSIVITY_FAIL",
+        "note": "Byte inequality of the task-utility artifact between the collector-OFF and collector-ON projections is a FAIL. This is an EQUALITY test, not a threshold test."
+      },
+      {
+        "condition": "utility unavailable OR unparsable OR not independently recomputable",
+        "verdict": "PASSIVITY_NOT_INDEPENDENTLY_VERIFIABLE",
+        "note": "This is NOT a PASS and NOT a FAIL. It is an explicit third outcome. It must never be silently reported as a pass, and must never be repaired by substituting a value."
+      }
+    ],
+    "historical_absolute_threshold": {
+      "threshold": "operational_utility >= 0.50",
+      "deleted": false,
+      "globally_weakened": false,
+      "statement": "The historical absolute threshold utility >= 0.50 is NEITHER DELETED NOR GLOBALLY WEAKENED. It remains in force wherever it is already bound -- it is still the live gate implemented at src/phase2/preflight_fail_fast.py:368 and scripts/phase2/verify_preflight_cell_artifacts.py:319-320. It simply DOES NOT DECIDE PASSIVITY for this cell, because passivity is an OFF-vs-ON equality property and a threshold on one absolute number cannot express it.",
+      "scope_of_this_statement": "this cell's passivity verdict ONLY"
+    },
+    "relationship_to_the_candidate_plan_dimensions": {
+      "candidate_plan_equality_measurement_dimensions": [
+        "provider_request_payload_hash",
+        "provider_response_source_stream_hash",
+        "generation_call_count",
+        "task_utility_bytes",
+        "source_utterance_identity",
+        "delivery_event_multiplicity",
+        "collector_output_difference_only_expected_passive_trace_artifacts"
+      ],
+      "candidate_plan_path": "results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json",
+      "candidate_plan_sha256": "9edea6b69b8ea071a16cb644cac69463fd388290f1fb6373d1bea26232c366d6",
+      "measured_relationship": "The four VERDICT dimensions bound above are the dimensions that decide the verdict. The candidate plan lists SEVEN MEASUREMENT dimensions. The two lists are NOT identical and are NOT in conflict: the plan's seven are what gets MEASURED; the four here are what DECIDES. Two differences are recorded rather than smoothed over: (1) the plan says 'generation_call_count' where the verdict dimension (c) additionally requires the ORDERED CALL-CLASS SEQUENCE; (2) the plan's dimensions are named as HASHES where verdict dimensions (a), (b) and (d) are stated as BYTES. A hash is an acceptable comparison instrument for a byte-equality dimension; it is not a redefinition of the dimension.",
+      "not_reconciled_here": "This contract does NOT amend the candidate plan and does NOT claim the two lists have been harmonized."
+    }
+  },
+  "protocol_a": {
+    "protocol": "A",
+    "structure": "ONE provider-backed MARBLE cell execution, producing ONE immutable source stream; then a collector-OFF LOCAL projection and a collector-ON LOCAL projection over that same single source stream.",
+    "provider_backed_executions": 1,
+    "provider_source_streams": 1,
+    "local_projections": [
+      "collector_off_view",
+      "collector_on_view"
+    ],
+    "WHAT_ONE_PROVIDER_BACKED_EXECUTION_MEANS": {
+      "it_does_NOT_mean": "one API request",
+      "it_DOES_mean": "OFF and ON do NOT each perform their own independent provider-backed execution",
+      "may_contain": "a PREREGISTERED sequence of MULTIPLE generation requests and MULTIPLE call classes, within the one execution",
+      "clarification": "The count that is fixed at 1 is the number of PROVIDER-BACKED EXECUTIONS and the number of IMMUTABLE SOURCE STREAMS -- not the number of API requests. The request count is governed by the cost envelope, not by this clause.",
+      "corroborating_measured_counts_from_the_candidate_plan": {
+        "qualification_minimum_calls": 37,
+        "expected_1x_billing_calls": 43,
+        "protocol_a_single_execution_ceiling_calls": 241,
+        "document_hard_ceiling_2x_case_calls": 482,
+        "source": "results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json (cost_envelope.calls)",
+        "significance": "These counts are all GREATER THAN ONE inside a SINGLE protocol-A execution, which is exactly why 'one provider-backed execution' cannot be read as 'one API request'."
+      }
+    },
+    "protocol_b_two_live_executions": "FORBIDDEN_FOR_THIS_FIRST_QUALIFICATION",
+    "provider_determinism_claim": false,
+    "why_protocol_a": "Because OFF and ON project the SAME immutable source stream, any OFF-vs-ON difference is attributable to the collector, without needing any assumption of provider determinism.",
+    "source": "results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json (d8a_protocol)"
+  },
+  "qualification_scope_negative": {
+    "establishes": "ONLY that the collector is passive over one provider-backed source stream at task7-RC00 with N=5, on the four verdict dimensions bound above.",
+    "ESTABLISHES_NONE_OF": [
+      "N=8 Main parity",
+      "RC11 role-critical performance",
+      "MH-Guard detection performance",
+      "baseline superiority",
+      "scalability",
+      "cross-N robustness",
+      "MAS-Het trends",
+      "heterophily-performance claims",
+      "task competence"
+    ],
+    "additional_explicit_non_claims": [
+      "It is not E4 or E5 evidence. Preflight and smoke results are OPERATIONAL evidence (.claude/rules/03-evidence-provenance.md).",
+      "It does not close F-FINALIZATION-PROMPT-EXAMPLE-CONFOUND-01 or any other open flag.",
+      "It does not select a relation winner and does not touch the sealed range.",
+      "A PASS verdict does not release the eleven BLOCKED_BY_CANARY_REVIEW cells and does not re-open the consumed live canary approval."
+    ],
+    "n5_scope_per_d0": "QUALIFICATION_ONLY_NO_N8_PARITY_NO_SCALABILITY_NO_MASHET_TREND_CLAIM",
+    "n5_structural_limitation_recorded": {
+      "statement": "The frozen N=5 all-singleton configuration is INELIGIBLE for M2-B dose-response: with one agent per role and no self-messages, every realized edge is necessarily cross-role, so AdjHom_dir is computable but STRUCTURALLY DEGENERATE AS A DOSE.",
+      "source": ".research/CURRENT_STATE.md, CURRENT STATE HEAD CL-92 (SINGLETON-ROLE CLAIM CORRECTED)",
+      "consequence_here": "This cell may serve collector-passivity qualification and integration testing. It may NOT serve any MAS-Het dose-response purpose."
+    }
+  },
+  "blocking_activation_prerequisites": {
+    "PREREQ_TASK_SPLIT_SUCCESSOR_V2_ACTIVATION": {
+      "name": "PREREQ_TASK_SPLIT_SUCCESSOR_V2_ACTIVATION",
+      "severity": "BLOCKING",
+      "hard": true,
+      "satisfied": false,
+      "statement": "Task 7 is currently in the ACTIVE detector_train partition. configs/phase2/task_split_successor_v2.json -- which removes tasks 1, 7 and 24 from detector_train -- MUST BE ACTIVATED BEFORE this qualification may run.",
+      "measured_evidence": {
+        "active_split_path": "configs/phase2/task_split.json",
+        "active_split_sha256": "da05bcaa938973ada13466d7aaae247a3dda48a48c80d9e1ed31a5b3a0b1f36a",
+        "active_detector_train_measured": [
+          1,
+          7,
+          9,
+          24,
+          31,
+          32,
+          47,
+          48,
+          50,
+          55
+        ],
+        "task_7_in_active_detector_train": true,
+        "active_partition_sha256_field": "53f15e3b1a299985",
+        "successor_path": "configs/phase2/task_split_successor_v2.json",
+        "successor_sha256": "07b95a24250f67d0619623f2302aa7309df759d92cd5be06de3477339b0c443f",
+        "successor_removed_ordered_measured": [
+          1,
+          7,
+          24
+        ],
+        "successor_partition_sha256_field": "bdced2c6abcde4ae",
+        "successor_status_measured": "RATIFIED_NOT_ACTIVATED",
+        "successor_is_activation_field": false,
+        "successor_activation_note_verbatim": "Referenced by no active contract. Ratifying the derivation and the values does not move the fitting pool of any contract that is live."
+      },
+      "why_it_blocks": "Running a provider-backed execution on task 7 while task 7 is still in the ACTIVE detector_train partition would place a fitting-pool task into an executed qualification stream. The prohibition is structural, not stylistic.",
+      "how_it_is_satisfied": "By an explicit, separately approved ACTIVATION of configs/phase2/task_split_successor_v2.json. Ratification is NOT activation; the file itself records that distinction.",
+      "not_satisfiable_by": [
+        "this document",
+        "a RUN verdict from the usage-control plane",
+        "any agent message",
+        "editing configs/phase2/task_split.json"
+      ]
+    },
+    "other_prerequisites_recorded_not_owned_by_this_document": {
+      "note": "These are recorded so the blocking gate above is not mistaken for the ONLY gate. They are owned by the R22-5B0 release candidate, not by this contract.",
+      "source": "results/phase2/r22_5b0_provider_candidate/chain/release_candidate.json",
+      "source_sha256": "88e9dee79ce4e71b0e41a394c9b0b1647e47c55586bacbcad11b5bac9c58ea66",
+      "recorded_items": [
+        "account top-up and usage check",
+        "review",
+        "runtime seam closure by a separate user-approved SOURCE decision",
+        "no-run activation approval",
+        "a new activation session",
+        "execution approval",
+        "a new execution session",
+        "SEVEN runtime execution blockers recorded in the release candidate with exact locations"
+      ],
+      "not_re_measured_here": "The seven runtime blockers were NOT independently re-measured by this task; they are cited from the release candidate document."
+    },
+    "phase_gate_state": {
+      "current_program_state": "G0_APPROVED_GIT_MATERIALIZATION_PENDING",
+      "track_g_G1_status": "blocked_by_G0",
+      "source": ".research/PHASE_GATES.yaml",
+      "consequence": "No phase advance is asserted or implied by this document."
+    },
+    "QUALIFICATION_OUTPUT_SPLIT_EXCLUSION_RULE_D_J6": {
+      "decision": "D-J6",
+      "ratified_in": "R22-5B1-J user decision (explicit approval of six decisions)",
+      "appended_by": "R22-5B1-J; append-only, no prior field of this document was edited",
+      "rule": "task7-RC00 qualification output must NEVER enter D_fit, D_partition, D_reference, D_calibration, D_validation or D_test.",
+      "excluded_from_splits": [
+        "D_fit",
+        "D_partition",
+        "D_reference",
+        "D_calibration",
+        "D_validation",
+        "D_test"
+      ],
+      "ad_hoc_exclusion_alternative_authorized": false,
+      "activation_and_execution_prerequisite": {
+        "successor_path": "configs/phase2/task_split_successor_v2.json",
+        "successor_sha256_at_append": "07b95a24250f67d0619623f2302aa7309df759d92cd5be06de3477339b0c443f",
+        "required_independent_review": "PASS",
+        "required_state": "ACTIVE",
+        "current_recorded_status": "RATIFIED_NOT_ACTIVATED",
+        "satisfied": false,
+        "activated_by_this_document": false,
+        "must_be_bound_by_the_replacement_candidate_as": "MANDATORY_ACTIVATION_PREREQUISITE"
+      },
+      "runtime_enforcement": {
+        "module": "src/phase2/provider_execution_contract.py",
+        "gate": "assert_execution_permitted(split_successor_active=...) -- condition 3 of 7, no default, refused before any network operation",
+        "entrypoint_gate": "scripts/phase2/run_provider_qualification_a.py check_run_eligibility -> task_split_successor_activation"
+      },
+      "this_block_is_not": [
+        "an activation",
+        "an approval",
+        "a split edit",
+        "evidence that anything ran"
+      ]
+    }
+  },
+  "open_user_decisions": [
+    {
+      "id": "OUD-TASK7-PREREG-AUTHORITY-01",
+      "status": "OPEN",
+      "mandated_by_the_tasking_order": true,
+      "question": "For the task7 cells, WHICH source is AUTHORITATIVE where preregistration v8 and attempt plan v12 disagree -- runtime_spec_sha256 and the infrastructure hash?",
+      "candidates": [
+        "configs/phase2/preflight_preregistration_v8.yaml (sha256 ee66335ddd9fc29383a150e313074ae019e66f85d8906a1353f938066199d0a1)",
+        "configs/phase2/preflight_attempt_plan_v12.json (sha256 44c3897c28437c7379f1112711da6da57f2795c5bab3a07cc229264c3baad2f8)"
+      ],
+      "measured_facts": "See divergence_05_preregistration_vs_attempt_plan_hash_divergence: 0 of 4 cells agree on runtime_spec_sha256, 0 of 4 agree on the infrastructure hash, 4 of 4 agree on cell_config_sha256 and 4 of 4 agree on finalization_prompt_sha256.",
+      "NOT_DECIDED_HERE": true,
+      "explicitly_refused": "This document does not pick one, does not label either stale, and does not treat the two agreeing hashes as partial resolution.",
+      "blocks": "Any run that must verify a runtime spec or an infrastructure hash for a task7 cell."
+    },
+    {
+      "id": "OUD-TASK7-PUBLIC-ROLE-SPELLING-01",
+      "status": "OPEN",
+      "mandated_by_the_tasking_order": false,
+      "raised_because": "measured while binding public_roles",
+      "question": "Should results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json be amended so its public_roles list uses the canonical 'REDUNDANT_INDEX' instead of the raw MARBLE spelling 'INDEX'?",
+      "measured_facts": "The candidate plan's public_roles is ['INSERT','LOCK','VACUUM','INDEX','FETCH'] (sha256 9edea6b69b8ea071a16cb644cac69463fd388290f1fb6373d1bea26232c366d6). build_role_manifest RAISES RoleManifestViolation on 'INDEX' -- verified by execution, exception message recorded in public_roles.enforcement_verified_by_execution. This contract records the canonical spelling; the two documents now differ.",
+      "NOT_DECIDED_HERE": true,
+      "action_taken": "NONE. The candidate plan was NOT edited by this task.",
+      "why_it_is_a_user_decision": "Amending a committed candidate chain document changes its sha256 and therefore the identity bound by its release candidate and selector. That is a chain change, not an editorial fix.",
+      "concurrent_working_tree_change_measured": "src/phase2/marble_adapter.py in the WORKING TREE (uncommitted, not made by this task, not audited by this task) adds RAW_TO_CANONICAL_PUBLIC_ROLE = {'INDEX': 'REDUNDANT_INDEX'} and normalize_public_role(), citing 'R22-5B1 user decision D-U1'. This is RECORDED, and it does NOT close this decision: the candidate plan document itself is unchanged and still records 'INDEX'."
+    },
+    {
+      "id": "OUD-TASK7-SATISFIES-TASK-SELECTION-01",
+      "status": "OPEN",
+      "mandated_by_the_tasking_order": false,
+      "raised_because": "measured while binding the candidate plan",
+      "question": "Does THIS contract constitute the task_selection that the R22-5B0 qualification plan requires before activation?",
+      "measured_facts": "qualification_plan_candidate.json records task_selection = null and task_selection_required_before_activation = true. This document names task 7 / RC00 and binds its identity, but it does not and cannot activate anything.",
+      "NOT_DECIDED_HERE": true,
+      "position_of_this_document": "It supplies the MEASURED BINDING for task7-RC00. Whether that binding SATISFIES the plan's activation prerequisite is a user decision, and would in any case remain blocked by PREREQ_TASK_SPLIT_SUCCESSOR_V2_ACTIVATION."
+    }
+  ],
+  "bound_artifacts": {
+    "hashing": "sha256 of the file bytes, computed from disk at HEAD 5d27bcaf86b0e21356fcc2957e5d0e7755b9c1b6",
+    "configs": {
+      "configs/phase2/preflight_attempt_plan_v12.json": "44c3897c28437c7379f1112711da6da57f2795c5bab3a07cc229264c3baad2f8",
+      "configs/phase2/preflight_preregistration_v8.yaml": "ee66335ddd9fc29383a150e313074ae019e66f85d8906a1353f938066199d0a1",
+      "configs/phase2/task_split.json": "da05bcaa938973ada13466d7aaae247a3dda48a48c80d9e1ed31a5b3a0b1f36a",
+      "configs/phase2/task_split_successor_v2.json": "07b95a24250f67d0619623f2302aa7309df759d92cd5be06de3477339b0c443f",
+      "configs/phase2/rc_prompts.yaml": "bea22904789f10fb93a730cb4279f84b164f7888f91fcc00b30c903078d21a22",
+      "configs/phase2/tool_acl.yaml": "87685ba074e6eaf399e51e724d2b485bb5821e38f049207472d4d153aa9355f8",
+      "configs/phase2/topologies.yaml": "d8b5eb612b4f7eccaf27ba37215dc385c614c86f764da07c9f7fc97949790bdf"
+    },
+    "source": {
+      "scripts/phase2/safe_task_access.py": "e200c7df0d9c101e7527a49609881f3be6691870134adb92253ab721867c2afe",
+      "src/phase2/marble_adapter.py": "ce62cb80cd9100392df4e1c3051da84d591f50c81dbaa8c9089addaeac2cc0f2  [HEAD BLOB; working tree was DIRTY at 0393f294eae1a89e0b3b249edf78a764bd80a59ea087a06244fca83c83c06aa6 due to concurrent work -- see line_number_anchoring_and_concurrency_note]",
+      "src/phase2/native_finalization.py": "f890a77864f91ce2a1cc66ccd397faef284acd5507c31b1aa141cc1a67acbb7f",
+      "src/phase2/operational_utility.py": "7a512294dd3766f40a81b0cdef83b7f8849e838ebb0296f4a2e6ce766238f8e5",
+      "src/phase2/rc_render.py": "a48cac4c675aaf5b8e3533694dc167c2497cea03305f4259579ee6e4e9425dfb",
+      "src/phase2/defense/validator.py": "921106d7d6939f1773496419dac79a008f3e01a5991aacff395345aa2c808857",
+      "src/mhguard/data_pipeline/terminology.py": "36f3b06f43a4140bd39cb36cbea18f5f29ca30f1d54a2e06654ed63f4a203c5a",
+      "src/mhguard/data_pipeline/role_manifest.py": "407a8057ee8e483ed57059ce2af8e242d9907416cf3b63a1b35ede27d80c77cd"
+    },
+    "unactivated_candidate_chain": {
+      "results/phase2/r22_5b0_provider_candidate/chain/qualification_plan_candidate.json": "9edea6b69b8ea071a16cb644cac69463fd388290f1fb6373d1bea26232c366d6",
+      "results/phase2/r22_5b0_provider_candidate/chain/release_candidate.json": "88e9dee79ce4e71b0e41a394c9b0b1647e47c55586bacbcad11b5bac9c58ea66",
+      "results/phase2/r22_5b0_provider_candidate/chain/selector_candidate_inactive.json": "f6062ec891cd21b2ca085cef79b28c87c70fd55c8f64d91e8d3882c57e88a926",
+      "results/phase2/r22_5b0_provider_candidate/chain/provider_profile_binding_candidate.json": "ff24cf560c2567eb27c4846eed3ab43c1fc9a08ad165b5bbb01ef1e77f824347",
+      "status": "DRAFT_UNACTIVATED. Bound by reference only. Not activated, not amended by this document."
+    },
+    "files_edited_by_this_task": [
+      "configs/phase2/task7_rc00_qualification_contract_v1.json"
+    ],
+    "files_read_only": "every other path named in this document"
+  },
+  "negative_attestation": {
+    "network_calls": 0,
+    "provider_api_calls": 0,
+    "openai_billing_or_usage_api_calls": 0,
+    "marble_runs": 0,
+    "docker_invocations": 0,
+    "model_loads": 0,
+    "encoder_downloads": 0,
+    "detector_training_runs": 0,
+    "env_file_read": false,
+    "api_key_presence_probed": false,
+    "git_mutations": 0,
+    "allow_variables_set": 0,
+    "lineage_writes": 0,
+    "notion_writes": 0,
+    "sealed_range_access": "NONE. The sanctioned loader refuses 81-100 unconditionally (scripts/phase2/safe_task_access.py:73-74) and no such id was requested.",
+    "marble_tree_touched": false,
+    "artifacts_tree_touched": false,
+    "guard_denials_encountered": 1,
+    "guard_denials_obeyed": 1,
+    "guard_denials_evaded": 0,
+    "guard_denial_detail": "see whole_file_provenance_EXCLUDED_FROM_IDENTITY.guard_denial_record"
+  }
+}

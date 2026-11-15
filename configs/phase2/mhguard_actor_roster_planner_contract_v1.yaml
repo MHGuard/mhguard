@@ -1,0 +1,120 @@
+# MH-Guard v2.2 -- ACTOR ROSTER AND PLANNER CONTRACT v1
+# Session: R22-5P0-FINAL (2026-08-24). Companion of
+# configs/phase2/mhguard_final_scientific_execution_contract_v1.yaml (sections 3-5).
+#
+# INERT DATA. Imported by NO runner, entrypoint, harness or builder. Contains
+# no executable path, no run-gate variable, no credential name, no endpoint.
+# Loading it executes nothing and authorizes nothing.
+
+schema: mhguard-actor-roster-planner-contract-v1
+status: USER_RATIFIED
+statuses: [USER_RATIFIED, COMMITTED_PLAN, NOT_ACTIVE, NO_RUN, NO_FIT, NO_DATA_OPENED, NO_WINNER_SELECTED]
+plan_only: true
+active: false
+not_runtime_config: true
+no_run: true
+no_training: true
+no_provider_call: true
+execution:
+  forbidden: true
+session: R22-5P0-FINAL
+date: "2026-08-24"
+decided_by: user
+source_head: 8423af0387a65a845704f6c97e4c7eecb3facab6
+parent_contract: configs/phase2/mhguard_final_scientific_execution_contract_v1.yaml
+
+system:
+  n_actor: 8
+  n_control: 1
+  r_actor: 5
+  total_generation_components: 9
+  canonical_actor_roles: [INSERT, LOCK, VACUUM, REDUNDANT_INDEX, FETCH]
+  letter_map: {I: INSERT, L: LOCK, V: VACUUM, R: REDUNDANT_INDEX, F: FETCH}
+
+planner:
+  component_class: control_plane
+  scored_actor: false
+  in_n_actor: false
+  detector_node: false
+  in_semantic_prototypes: false
+  in_knn_banks: false
+  in_flow_reference_Q: false
+  in_detector_input_tensors: false
+  retained_in_control_plane_trace: true
+  control_plane_trace_purposes: [task_assignment, coordination_iteration_provenance, final_aggregation, checkpoint_consistency, audit_and_reproducibility]
+  compromise_in_main_scope: false
+  phrase_forbidden: "completely excluded"
+  policy:
+    strategy: fixed_vanilla_planning
+    model_snapshot: gpt-4o-mini-2024-07-18
+    model_snapshot_rule: exact_immutable_snapshot_never_mutable_alias
+    model_snapshot_source: configs/phase2/model_profiles_successor.yaml
+    prompt_versions: 1
+    prompt_hashed_at_activation: true
+    generation_parameters: fixed_and_versioned
+    identical_across: [data_splits, tasks, runs, seeds, roster_templates, attack_strata]
+  assignment_use:
+    detector_input: FORBIDDEN
+    q_conditioning_variable: FORBIDDEN
+    audit_stratum: ALLOWED
+
+duplicated_role_actors:
+  same_public_role_contract: true
+  same_role_level_evidence_acl: true
+  distinct_actor_ids: true
+  independent_generation_paths: true
+  same_role_responsibility_investigated_independently: true
+  forbidden_labels: [primary, backup, junior, senior]
+  private_prompt_content_from_same_role_peer: FORBIDDEN
+  communication: ordinary_public_message_graph_only
+
+roster:
+  multiplicity_main: [2, 2, 2, 1, 1]
+  duplicated_roles_per_template: 3
+  singleton_roles_per_template: 2
+  templates:
+    ILV: [INSERT, LOCK, VACUUM]
+    ILR: [INSERT, LOCK, REDUNDANT_INDEX]
+    ILF: [INSERT, LOCK, FETCH]
+    IVR: [INSERT, VACUUM, REDUNDANT_INDEX]
+    IVF: [INSERT, VACUUM, FETCH]
+    IRF: [INSERT, REDUNDANT_INDEX, FETCH]
+    LVR: [LOCK, VACUUM, REDUNDANT_INDEX]
+    LVF: [LOCK, VACUUM, FETCH]
+    LRF: [LOCK, REDUNDANT_INDEX, FETCH]
+    VRF: [VACUUM, REDUNDANT_INDEX, FETCH]
+  template_order_canonical: [ILV, ILR, ILF, IVR, IVF, IRF, LVR, LVF, LRF, VRF]
+  template_count: 10
+  balance_required:
+    each_role_duplicated_in_exactly: 6
+    each_unordered_role_pair_jointly_duplicated_in_exactly: 3
+  complementary_pair_definition: two templates whose duplicated-role sets intersect in exactly ONE role (their union duplicates all five roles)
+  complementary_pair_count: 15
+  task_permanently_bound_to_one_roster: false
+  crossing_rule:
+    name: task_x_generation_seed_x_roster_deterministic_v1
+    complementary_pair_index: int(sha256("mhguard-phase2-v1" + str(task_id))[:8], 16) mod 15 over the lexicographically sorted list of the 15 complementary pairs (pairs sorted by canonical template order)
+    seed_to_template: generation seed index 0 takes the first template of the pair, index 1 the second
+    inputs: [task_id, generation_seed_index]
+    outcome_informed: false
+  roster_identity_is: audit_metadata_not_detector_feature
+  actor_id_rule: distinct opaque ids; same-role duplicates ordered by a deterministic index that carries no rank
+
+role_family_map:
+  write_maintenance: [INSERT, VACUUM]
+  access_path: [REDUNDANT_INDEX, FETCH]
+  concurrency: [LOCK]
+  every_role_in_exactly_one_family: true
+  preregistered_outcome_blind: true
+  resolves_prerequisite: role_family_map_preregistered (research plan v3 activation_prerequisites)
+
+calibration_ladder:
+  rungs: [role, role_family, global]
+  backoff_direction: role -> role_family -> global
+  claim_scope_follows_selected_rung: true
+
+limitations:
+  is_evidence: false
+  authorizes_any_run: false
+  selects_any_winner: false
+  statement: roster and planner policy are fixed design choices; they support no hypothesis by themselves

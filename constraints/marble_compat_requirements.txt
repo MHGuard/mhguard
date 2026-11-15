@@ -1,0 +1,39 @@
+# MARBLE compat requirements (G1 contract-resolution decision B)
+#
+# Root cause: MARBLE @ 8d60fa17b5596b44458a52d4296061b9fc13d6f2 imports
+# `ruamel.yaml` in marble/evaluator/evaluator.py, marble/environments/
+# coding_utils/coder.py, and marble/environments/coding_utils/reviewer.py,
+# but ruamel.yaml appears in NEITHER MARBLE/pyproject.toml NOR
+# MARBLE/poetry.lock (verified 2026-08-01): a genuinely missing upstream
+# dependency, not a wrong-group declaration. Upstream files are not modified.
+#
+# Offline provenance (network restricted to upstream MARBLE git only, so no
+# PyPI download; PyPI hash cross-verification pending network approval):
+#   source artifact : <conda-pkgs>/ruamel.yaml-0.18.16-py314h4aee224_0.conda
+#   source sha256   : 821890394cfb1acc2b39de475123260566375553ea2e127a23f8cc6f8735d777
+#   source channel  : https://repo.anaconda.com/pkgs/main (per info/about.json)
+#   wheel rebuilt by: scripts/phase2/build_ruamel_wheel_offline.py
+#                     (RECORD-sha256-verified files, deterministic zip; upstream
+#                     wheel metadata preserved: py3-none-any, Requires-Python >=3.8)
+#   wheel location  : constraints/wheels/ruamel.yaml-0.18.16-py3-none-any.whl
+#
+# Install command (run 2026-08-01 into the MARBLE poetry env
+# <home>/.cache/pypoetry/virtualenvs/marble-_ZSkhFSc-py3.10, Python 3.10.20):
+#   <home>/.cache/pypoetry/virtualenvs/marble-_ZSkhFSc-py3.10/bin/pip install \
+#     --no-index --no-deps --require-hashes \
+#     --find-links constraints/wheels \
+#     -r constraints/marble_compat_requirements.txt
+#
+# --no-deps note: upstream METADATA declares the optional C accelerator
+# `ruamel.yaml.clib>=0.2.7` for CPython < 3.14. No local distribution of clib
+# exists; ruamel.yaml transparently falls back to its pure-Python
+# implementation, which is sufficient for MARBLE's YAML() round-trip usage.
+ruamel.yaml==0.18.16 \
+    --hash=sha256:1eb93366e59e8eac4aad36c840dec2db990ffe15345fe9bfa2e6c7d766362156
+
+# Runtime interpreter dependency note (G1, 2026-08-01) — NOT installed by this
+# file: the MARBLE poetry venv already provides litellm==1.62.1, which is
+# exactly the version pinned in the upstream MARBLE poetry.lock (pyproject
+# constraint ^1.52.1). No arbitrary/latest upgrade was performed. The masguard
+# detector environment deliberately does NOT carry it (detector code must run
+# without API client libraries). Runs must use the MARBLE poetry interpreter.

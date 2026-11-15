@@ -1,0 +1,354 @@
+{
+ "schema": "mhguard-p8-baseline-numeric-v1",
+ "status": "SUPERSEDED",
+ "ratified_by": "user",
+ "ratified_on": "2026-09-14",
+ "how_to_fill": "Four numeric configurations per family (each fills every axis listed for that family); MH portfolios live in numeric_portfolios.json, never here. Row policy for every comparator: scored at EVERY checkpoint like MH-Guard (user 2026-09-13). Epoch = episode pass, monitor = D_dev clean, optimizer Adam + cosine T_max 10 (user 2026-09-14) for every family.",
+ "row_policy": "EVERY_CHECKPOINT",
+ "epoch_rule": "EPISODE_PASS",
+ "optimizer": "Adam",
+ "scheduler": "COSINE_T_MAX_10_ETA_MIN_1E-5",
+ "grad_clip_norm": null,
+ "epochs_max": 200,
+ "families": {
+  "NATIVE_BLINDGUARD": {
+   "axes": [
+    "lr",
+    "wd",
+    "batch",
+    "temperature",
+    "k_corrupt",
+    "strength",
+    "hidden",
+    "out",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "NATIVE_BLINDGUARD:C01",
+     "basis": "DEFAULT",
+     "lr": 0.001,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "hidden": 1024,
+     "out": 512,
+     "patience": 6
+    },
+    {
+     "config_id": "NATIVE_BLINDGUARD:C02",
+     "basis": "LR_DOWN_x1/3",
+     "lr": 0.0003333333333333333,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "hidden": 1024,
+     "out": 512,
+     "patience": 6
+    },
+    {
+     "config_id": "NATIVE_BLINDGUARD:C03",
+     "basis": "LR_UP_x3",
+     "lr": 0.003,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "hidden": 1024,
+     "out": 512,
+     "patience": 6
+    },
+    {
+     "config_id": "NATIVE_BLINDGUARD:C04",
+     "basis": "WIDTH_HALF",
+     "lr": 0.001,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "hidden": 512,
+     "out": 512,
+     "patience": 6
+    }
+   ],
+   "native_source": "BlindGuard/PI/train_un1.py + TAM.py defaults @1889c20 (lr 1e-3, wd 2e-4, hidden 1024, latent 512, batch 32, tau .3, min(3,N) corrupted, 0.8||x||)"
+  },
+  "NATIVE_G_SAFEGUARD": {
+   "axes": [
+    "lr",
+    "wd",
+    "batch",
+    "dropout",
+    "hidden",
+    "heads",
+    "layers",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C01",
+     "basis": "DEFAULT",
+     "lr": 0.001,
+     "wd": 0.0002,
+     "batch": 32,
+     "dropout": 0.2,
+     "hidden": 1024,
+     "heads": 8,
+     "layers": 2,
+     "patience": 6
+    },
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C02",
+     "basis": "LR_DOWN_x1/3",
+     "lr": 0.0003333333333333333,
+     "wd": 0.0002,
+     "batch": 32,
+     "dropout": 0.2,
+     "hidden": 1024,
+     "heads": 8,
+     "layers": 2,
+     "patience": 6
+    },
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C03",
+     "basis": "LR_UP_x3",
+     "lr": 0.003,
+     "wd": 0.0002,
+     "batch": 32,
+     "dropout": 0.2,
+     "hidden": 1024,
+     "heads": 8,
+     "layers": 2,
+     "patience": 6
+    },
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C04",
+     "basis": "WIDTH_HALF",
+     "lr": 0.001,
+     "wd": 0.0002,
+     "batch": 32,
+     "dropout": 0.2,
+     "hidden": 512,
+     "heads": 8,
+     "layers": 2,
+     "patience": 6
+    }
+   ],
+   "native_source": "G-safeguard/PI/train.py defaults @890c99f (lr 1e-3, wd 2e-4, dropout .2, hidden 1024, heads 8, layers 2, batch 32, Adam + cosine T_max 10)"
+  },
+  "EGO_ONLY_MLP": {
+   "axes": [
+    "h",
+    "z",
+    "dropout",
+    "batch",
+    "lr",
+    "wd",
+    "temperature",
+    "alpha",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "EGO_ONLY_MLP:C01",
+     "basis": "DEFAULT",
+     "h": 256,
+     "z": 128,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 0.0003,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    },
+    {
+     "config_id": "EGO_ONLY_MLP:C02",
+     "basis": "LR_DOWN_x1/3",
+     "h": 256,
+     "z": 128,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 9.999999999999999e-05,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    },
+    {
+     "config_id": "EGO_ONLY_MLP:C03",
+     "basis": "LR_UP_x3",
+     "h": 256,
+     "z": 128,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 0.0009,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    },
+    {
+     "config_id": "EGO_ONLY_MLP:C04",
+     "basis": "WIDTH_HALF",
+     "h": 128,
+     "z": 64,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 0.0003,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    }
+   ],
+   "basis": "MH BASE numeric (user 2026-09-14)"
+  },
+  "TYPED_ARC_MLP": {
+   "axes": [
+    "h",
+    "z",
+    "dropout",
+    "batch",
+    "lr",
+    "wd",
+    "temperature",
+    "alpha",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "TYPED_ARC_MLP:C01",
+     "basis": "DEFAULT",
+     "h": 256,
+     "z": 128,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 0.0003,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    },
+    {
+     "config_id": "TYPED_ARC_MLP:C02",
+     "basis": "LR_DOWN_x1/3",
+     "h": 256,
+     "z": 128,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 9.999999999999999e-05,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    },
+    {
+     "config_id": "TYPED_ARC_MLP:C03",
+     "basis": "LR_UP_x3",
+     "h": 256,
+     "z": 128,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 0.0009,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    },
+    {
+     "config_id": "TYPED_ARC_MLP:C04",
+     "basis": "WIDTH_HALF",
+     "h": 128,
+     "z": 64,
+     "dropout": 0.1,
+     "batch": 32,
+     "lr": 0.0003,
+     "wd": 0.0001,
+     "temperature": 0.1,
+     "alpha": 0.2,
+     "patience": 6
+    }
+   ],
+   "basis": "MH BASE numeric (user 2026-09-14)"
+  },
+  "ROLE_AWARE_BLIND_EXTENSION": {
+   "axes": [
+    "lr",
+    "wd",
+    "batch",
+    "temperature",
+    "k_corrupt",
+    "strength",
+    "out",
+    "role_dim",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C01",
+     "basis": "DEFAULT",
+     "lr": 0.001,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "out": 512,
+     "role_dim": 16,
+     "patience": 6
+    },
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C02",
+     "basis": "LR_DOWN_x1/3",
+     "lr": 0.0003333333333333333,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "out": 512,
+     "role_dim": 16,
+     "patience": 6
+    },
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C03",
+     "basis": "LR_UP_x3",
+     "lr": 0.003,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "out": 512,
+     "role_dim": 16,
+     "patience": 6
+    },
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C04",
+     "basis": "WIDTH_HALF",
+     "lr": 0.001,
+     "wd": 0.0002,
+     "batch": 32,
+     "temperature": 0.3,
+     "k_corrupt": 3,
+     "strength": 0.8,
+     "out": 256,
+     "role_dim": 16,
+     "patience": 6
+    }
+   ],
+   "basis": "native Blind defaults + role_dim 16 (user 2026-09-14)"
+  }
+ },
+ "note": "Filled 2026-09-14 per the user's approval of the proposal (G/Blind native defaults; EGO/TYPED = MH BASE; ROLE_AWARE = Blind + role_dim 16; C02–C04 = lr/3, lr×3, width half); patience 6 and epochs_max 200 follow MH. Awaiting ratification together with numeric_portfolios.json v2.",
+ "ratification_basis": "user message 2026-09-14 (item 4 confirmed); comparators keep the native optimizer (Adam) and the native periodic cosine scheduler; if the scheduler decision changes it, a v2 with unchanged values follows",
+ "superseded_on": "2026-09-14",
+ "superseded_by": "baseline_numeric.json (v2: Blind C04 acting width)"
+}

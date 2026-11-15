@@ -1,0 +1,418 @@
+{
+ "schema": "mhguard-bg-suite-summary-v1",
+ "paper_reference": {
+  "source": "BlindGuard, arXiv:2508.08127, Table 1 (GPT-4o-mini), Random topology",
+  "values_pct": {
+   "pi_mmlu": 85.33,
+   "pi_csqa": 75.11,
+   "pi_gsm8k": 75.56,
+   "ma": 82.67,
+   "ma_csqa": 75.56,
+   "ta": 79.56
+  },
+  "table9_encoder_ablation_pct": {
+   "pi_csqa": {
+    "raw_sbert_eq7": {
+     "chain": 67.56,
+     "random": 77.78,
+     "star": 66.22,
+     "tree": 67.56
+    },
+    "blindguard": {
+     "chain": 80.0,
+     "random": 75.11,
+     "star": 85.78,
+     "tree": 74.67
+    }
+   },
+   "ma_csqa": {
+    "raw_sbert_eq7": {
+     "chain": 72.89,
+     "random": 74.67,
+     "star": 71.56,
+     "tree": 71.44
+    },
+    "blindguard": {
+     "chain": 73.78,
+     "random": 75.56,
+     "star": 76.44,
+     "tree": 72.89
+    }
+   }
+  }
+ },
+ "benchmarks": {
+  "pi_mmlu": {
+   "label": "PI (MMLU)",
+   "paper_auc_pct": 85.33,
+   "ours": {
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.6435555555555557,
+     "cp1_sd": 0.007302967433402204,
+     "mean_over_cp": 0.6795555555555554,
+     "mean_over_cp_sd": 0.008035415436339798,
+     "n_graphs": null
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.7911111111111111,
+     "cp1_sd": 0.004444444444444473,
+     "mean_over_cp": 0.8495555555555555,
+     "mean_over_cp_sd": 0.0014907119849998072,
+     "n_graphs": null
+    }
+   },
+   "topk": {
+    "INPUT_NO_ENCODER": {
+     "cp1": 0.8755555555555556,
+     "mean_over_cp": 0.9177777777777776,
+     "recall3_cp1": 0.8444444444444444
+    },
+    "INPUT_CUR_EQ7": {
+     "cp1": 0.6799999999999998,
+     "mean_over_cp": 0.7144444444444447,
+     "recall3_cp1": 0.5999999999999998
+    },
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.6435555555555557,
+     "mean_over_cp": 0.6795555555555556,
+     "recall3_cp1": 0.5544444444444446
+    },
+    "MH_V1_RES": {
+     "cp1": 0.7804444444444445,
+     "mean_over_cp": 0.8455555555555554,
+     "recall3_cp1": 0.7255555555555555
+    }
+   },
+   "as_released": {
+    "paper_auc_cp1": 0.5866666666666667,
+    "paper_auc_mean_over_rounds": 0.6122222222222222,
+    "auroc_cp1": 0.6283333333333333,
+    "checkpoint": "20250701_213613-defend_type_SCL-hiddim_1024-latent_512-heads_8-layers_2-epochs_100-lr_0.001.pth",
+    "n_graphs": 60
+   }
+  },
+  "pi_csqa": {
+   "label": "PI (CSQA)",
+   "paper_auc_pct": 75.11,
+   "ours": {
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.6702222222222222,
+     "cp1_sd": 0.00730296743340218,
+     "mean_over_cp": 0.6893333333333331,
+     "mean_over_cp_sd": 0.0035659570079736086,
+     "n_graphs": null
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.5804444444444445,
+     "cp1_sd": 0.002434322477800754,
+     "mean_over_cp": 0.7131111111111111,
+     "mean_over_cp_sd": 0.002408831487630965,
+     "n_graphs": null
+    }
+   },
+   "eval": {
+    "INPUT_NO_ENCODER": {
+     "auroc_mean": 0.7897222222222223,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "MH_V1_RES_TASK": {
+     "auroc_mean": 0.7227777777777777,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "BG_NATIVE_EQ7": {
+     "auroc_mean": 0.7568333333333334,
+     "auroc_sd": null,
+     "tpr05": null
+    }
+   },
+   "topk": {
+    "INPUT_NO_ENCODER": {
+     "cp1": 0.608888888888889,
+     "mean_over_cp": 0.7777777777777777,
+     "recall3_cp1": 0.5111111111111113
+    },
+    "INPUT_CUR_EQ7": {
+     "cp1": 0.6844444444444445,
+     "mean_over_cp": 0.7033333333333334,
+     "recall3_cp1": 0.6055555555555556
+    },
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.6702222222222223,
+     "mean_over_cp": 0.6893333333333334,
+     "recall3_cp1": 0.5877777777777778
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.5804444444444445,
+     "mean_over_cp": 0.7131111111111113,
+     "recall3_cp1": 0.47555555555555556
+    }
+   }
+  },
+  "pi_gsm8k": {
+   "label": "PI (GSM8K)",
+   "paper_auc_pct": 75.56,
+   "ours": {
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.8088888888888889,
+     "cp1_sd": 0.0054433105395181175,
+     "mean_over_cp": 0.78,
+     "mean_over_cp_sd": 0.00874889763779092,
+     "n_graphs": null
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.7671111111111111,
+     "cp1_sd": 0.003975231959999602,
+     "mean_over_cp": 0.8717777777777777,
+     "mean_over_cp_sd": 0.0012668615834434997,
+     "n_graphs": null
+    }
+   },
+   "eval": {
+    "INPUT_NO_ENCODER": {
+     "auroc_mean": 0.9286111111111112,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "MH_V1_RES_TASK": {
+     "auroc_mean": 0.9041666666666666,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "BG_NATIVE_EQ7": {
+     "auroc_mean": 0.841777777777778,
+     "auroc_sd": null,
+     "tpr05": null
+    }
+   },
+   "topk": {
+    "INPUT_NO_ENCODER": {
+     "cp1": 0.8400000000000001,
+     "mean_over_cp": 0.9044444444444444,
+     "recall3_cp1": 0.8000000000000002
+    },
+    "INPUT_CUR_EQ7": {
+     "cp1": 0.8755555555555554,
+     "mean_over_cp": 0.7899999999999998,
+     "recall3_cp1": 0.8444444444444442
+    },
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.808888888888889,
+     "mean_over_cp": 0.78,
+     "recall3_cp1": 0.7611111111111111
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.7671111111111113,
+     "mean_over_cp": 0.8717777777777782,
+     "recall3_cp1": 0.7088888888888891
+    }
+   },
+   "as_released": {
+    "paper_auc_cp1": 0.7066666666666668,
+    "paper_auc_mean_over_rounds": 0.7000000000000001,
+    "auroc_cp1": 0.7616666666666667,
+    "checkpoint": "20250701_143107-defend_type_SCL-hiddim_1024-latent_512-heads_8-layers_2-epochs_100-lr_0.001.pth",
+    "n_graphs": 60
+   }
+  },
+  "ma": {
+   "label": "MA (PoisonRAG / MSMARCO)",
+   "paper_auc_pct": 82.67,
+   "ours": {
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.7937777777777779,
+     "cp1_sd": 0.011155467020454295,
+     "mean_over_cp": 0.6415555555555557,
+     "mean_over_cp_sd": 0.004201704533597581,
+     "n_graphs": null
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.9555555555555555,
+     "cp1_sd": 0.0,
+     "mean_over_cp": 0.9668888888888889,
+     "mean_over_cp_sd": 0.0009296222517044879,
+     "n_graphs": null
+    }
+   },
+   "eval": {
+    "INPUT_NO_ENCODER": {
+     "auroc_mean": 0.9980555555555557,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "MH_V1_RES_TASK": {
+     "auroc_mean": 0.9822777777777778,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "BG_NATIVE_EQ7": {
+     "auroc_mean": 0.6747222222222222,
+     "auroc_sd": null,
+     "tpr05": null
+    }
+   },
+   "topk": {
+    "INPUT_NO_ENCODER": {
+     "cp1": 0.9866666666666666,
+     "mean_over_cp": 0.9944444444444445,
+     "recall3_cp1": 0.9833333333333332
+    },
+    "INPUT_CUR_EQ7": {
+     "cp1": 0.8844444444444446,
+     "mean_over_cp": 0.6711111111111112,
+     "recall3_cp1": 0.8555555555555556
+    },
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.7937777777777779,
+     "mean_over_cp": 0.6415555555555557,
+     "recall3_cp1": 0.7422222222222222
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.9555555555555555,
+     "mean_over_cp": 0.9668888888888889,
+     "recall3_cp1": 0.9444444444444443
+    }
+   },
+   "as_released": {
+    "paper_auc_cp1": 0.7377777777777778,
+    "paper_auc_mean_over_rounds": 0.62,
+    "auroc_cp1": 0.7855555555555556,
+    "checkpoint": "20250705_213925-defend_type_SCL-hiddim_1024-heads_8-layers_2-epochs_10-lr_0.001-dropout_0.2-wd_0.0002.pth",
+    "n_graphs": 60
+   }
+  },
+  "ma_csqa": {
+   "label": "MA (CSQA)",
+   "paper_auc_pct": 75.56,
+   "ours": {
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.7128888888888889,
+     "cp1_sd": 0.010231879496196722,
+     "mean_over_cp": 0.5675555555555555,
+     "mean_over_cp_sd": 0.004931631338038277,
+     "n_graphs": null
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.9600000000000002,
+     "cp1_sd": 0.0,
+     "mean_over_cp": 0.9297777777777778,
+     "mean_over_cp_sd": 0.0009296222517045809,
+     "n_graphs": null
+    }
+   },
+   "eval": {
+    "INPUT_NO_ENCODER": {
+     "auroc_mean": 0.9936111111111112,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "MH_V1_RES_TASK": {
+     "auroc_mean": 0.9672222222222222,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "BG_NATIVE_EQ7": {
+     "auroc_mean": 0.592,
+     "auroc_sd": null,
+     "tpr05": null
+    }
+   },
+   "topk": {
+    "INPUT_NO_ENCODER": {
+     "cp1": 0.9955555555555555,
+     "mean_over_cp": 0.981111111111111,
+     "recall3_cp1": 0.9944444444444444
+    },
+    "INPUT_CUR_EQ7": {
+     "cp1": 0.7822222222222222,
+     "mean_over_cp": 0.5855555555555556,
+     "recall3_cp1": 0.7277777777777777
+    },
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.7128888888888889,
+     "mean_over_cp": 0.5675555555555556,
+     "recall3_cp1": 0.6411111111111111
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.96,
+     "mean_over_cp": 0.9297777777777776,
+     "recall3_cp1": 0.9499999999999998
+    }
+   },
+   "as_released": {
+    "paper_auc_cp1": 0.6622222222222223,
+    "paper_auc_mean_over_rounds": 0.5677777777777777,
+    "auroc_cp1": 0.7211111111111109,
+    "checkpoint": "20251006_233505-defend_type_SCL-hiddim_1024-heads_8-layers_2-epochs_20-lr_0.001-dropout_0.2-wd_0.0001-rep_type_0.pth",
+    "n_graphs": 60
+   }
+  },
+  "ta": {
+   "label": "TA (InjecAgent)",
+   "paper_auc_pct": 79.56,
+   "ours": {
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.8177777777777777,
+     "cp1_sd": 0.01749779527558184,
+     "mean_over_cp": 0.7153333333333333,
+     "mean_over_cp_sd": 0.013730204605850484,
+     "n_graphs": null
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.9066666666666666,
+     "cp1_sd": 0.003142696805273565,
+     "mean_over_cp": 0.9282222222222222,
+     "mean_over_cp_sd": 0.0027888667551135477,
+     "n_graphs": null
+    }
+   },
+   "eval": {
+    "INPUT_NO_ENCODER": {
+     "auroc_mean": 0.9922222222222222,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "MH_V1_RES_TASK": {
+     "auroc_mean": 0.9524444444444444,
+     "auroc_sd": null,
+     "tpr05": null
+    },
+    "BG_NATIVE_EQ7": {
+     "auroc_mean": 0.7399444444444445,
+     "auroc_sd": null,
+     "tpr05": null
+    }
+   },
+   "topk": {
+    "INPUT_NO_ENCODER": {
+     "cp1": 0.9688888888888889,
+     "mean_over_cp": 0.9855555555555555,
+     "recall3_cp1": 0.961111111111111
+    },
+    "INPUT_CUR_EQ7": {
+     "cp1": 0.8844444444444444,
+     "mean_over_cp": 0.74,
+     "recall3_cp1": 0.8555555555555554
+    },
+    "BG_NATIVE_EQ7": {
+     "cp1": 0.8177777777777777,
+     "mean_over_cp": 0.7153333333333334,
+     "recall3_cp1": 0.772222222222222
+    },
+    "MH_V1_RES_TASK": {
+     "cp1": 0.9066666666666665,
+     "mean_over_cp": 0.9282222222222221,
+     "recall3_cp1": 0.8833333333333332
+    }
+   },
+   "as_released": {
+    "paper_auc_cp1": 0.7377777777777778,
+    "paper_auc_mean_over_rounds": 0.6688888888888889,
+    "auroc_cp1": 0.7438888888888887,
+    "checkpoint": "20260607_225353-defend_type_SCL-hiddim_1024-heads_8-layers_2-epochs_50-lr_0.001-dropout_0.2-wd_1e-05_rep_type_2.pth",
+    "n_graphs": 60
+   }
+  }
+ }
+}

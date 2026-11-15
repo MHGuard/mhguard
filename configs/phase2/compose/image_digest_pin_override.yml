@@ -1,0 +1,33 @@
+# Exact-digest pin for every ACTIVE container image (V10.2, Section J).
+#
+# The pinned upstream runtime compose file digest-pins only `postgres_db`
+# (patch 4, D-DB-RUNTIME-01). The other three services resolved from floating
+# tags -- prom/prometheus:master, prom/node-exporter, wrouesnel/postgres_exporter
+# -- which meant the observability plane was bound to nothing but whatever was
+# in the local image cache. That is load-bearing, not cosmetic:
+# D-DB-RUNTIME-01 makes pg_exporter ACTIVE_REQUIRED, and
+# D-EXPORTER-SCRAPE-WINDOW-01's METHOD A depends on the exporter image
+# supporting `--extend.query-path`. A prune or a re-pull could have replaced it
+# silently, and the run identity would not have moved.
+#
+# These digests are the ones MEASURED on this host, read-only, by
+# scripts/phase2/audit_container_images.py; see
+# results/phase2/readiness/v10_2/container_image_digest_audit.json.
+# Nothing was pulled and nothing was pruned to produce them.
+#
+# Applied as an additional `-f` argument, exactly like
+# pg_exporter_instrument_override.yml. The pinned runtime tree is NOT modified,
+# so this introduces no seventh compatibility patch.
+#
+# postgres_db is deliberately NOT repeated here: it is already pinned by exact
+# digest in the runtime compose file itself, and restating it in an override
+# would create two places to keep in agreement.
+services:
+  prometheus:
+    image: prom/prometheus@sha256:981e8cce3b654c9d5bd3784771cb01d4ab54ebf4092c81dc4ecb3756e162c06a
+
+  node_exporter:
+    image: prom/node-exporter@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0
+
+  pg_exporter:
+    image: wrouesnel/postgres_exporter@sha256:54bd3ba6bc39a9da2bf382667db4dc249c96e4cfc837dafe91d6cc7d362829e0

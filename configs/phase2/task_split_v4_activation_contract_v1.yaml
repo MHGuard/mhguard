@@ -1,0 +1,122 @@
+schema: mhguard-task-split-v4-activation-contract-v1
+document_version: 1
+date: 2026-09-01
+decided_by: user
+session: P3-ENTRY-WP5-COORDINATED-NO-RUN-ACTIVATION
+
+purpose: >
+  The contract the Split v4 active-release selector binds by hash. It exists so
+  that activating Split v4 is a recorded transaction against exact bytes rather
+  than an edit of the immutable split document. The resolver recomputes the
+  immutable split's sha256 AND this contract's sha256 from disk on every
+  resolution; either one drifting fails the resolution closed.
+
+# ---------------------------------------------------------------------------
+# WHAT THIS ACTIVATION IS, AND WHAT IT IS NOT
+# ---------------------------------------------------------------------------
+authorises_execution: false
+is_execution_approval: false
+status:
+  - NO_RUN
+  - NOT_EXECUTION_APPROVAL
+  - CONTRACT_SURFACE_ACTIVATION_ONLY
+
+separation_of_powers: >
+  A selector write makes an authority RESOLVABLE. It does not authorize a
+  provider request, a model call, a MARBLE episode, a cost reservation, a
+  grant, a consume marker or any spend. Execution requires a SEPARATE explicit
+  user approval, a run-mode gate and per-episode grants, none of which this
+  contract creates, implies or can be read as granting.
+
+immutable_document_rule: >
+  The immutable Split v4 document is NEVER edited in place. Its own bytes carry
+  no activation state; ACTIVE is expressed only by the verified selector chain
+  (selector -> this contract -> immutable split), every identity recomputed
+  from bytes. A split document that claimed ACTIVE in its own body would be
+  refused.
+
+no_predecessor_fallback: >
+  No predecessor resolver is consulted. Neither split_successor_v3 state nor
+  v3 content is a fallback; when the selector is absent the answer is
+  SPLIT_V4_NOT_ACTIVATED, never a silent downgrade.
+
+# ---------------------------------------------------------------------------
+# EXACT-HASH BINDINGS
+# ---------------------------------------------------------------------------
+adopting_authority:
+  document: MHGUARD_P3_ENTRY_INTEGRATED_PLAN_V1.md
+  sha256: 9a317fa9651f0d1fd468f27e6479735cd61df17ad602a6206168ce2832604f2d
+  sections: sections 29.1, 30-34, 39, 40
+
+immutable_split:
+  path: configs/phase2/task_split_successor_v4.json
+  sha256: a10dbc4728ce8ed7f6481ee030f58fabc308fb5f5b4c3a991903178492e42b26
+  sizes: {D_fit: 60, D_dev: 15, D_calibration: 5, D_test: 20, total: 100}
+  partition_deciding_unit: task_id
+
+active_resolver:
+  path: src/phase2/task_split_v4_contract.py
+  sha256: 4975e21b415d1ec13d3d62430f0424d8e610b323b2030b5af4e90db08e368d70
+  role: both the active resolver and the strict content parser
+
+source_commit: 3e1ae5f5e8dab3a93efac58b64d626aca4719bfc
+
+provider_candidate:
+  identity_sha256: 4e2f831113d29bc2b3d68460836ecda37f9e01460bbf706572d2ba9f6693209e
+  package_root: results/phase2/provider_candidates/4e2f831113d29bc2
+  package_manifest:
+    path: results/phase2/provider_candidates/4e2f831113d29bc2/PACKAGE_MANIFEST.json
+    sha256: b85c96660ab5c809f3c6f5bd88a526275ec0a8a893fddb74eaca6f7cf1f89040
+  source_file_manifest:
+    path: results/phase2/provider_candidates/4e2f831113d29bc2/source_freeze/SOURCE_FILE_MANIFEST.json
+    sha256: 69aeabab4b7d8bb8a8cc1f0d052d6cdb333c652bfed37808a43b176c5da6f9e1
+
+wp4_verification_record:
+  path: results/phase2/provider_candidates/4e2f831113d29bc2/VERIFICATION_RECORD_V11.json
+  sha256: e5dba08d2ec3cf2ff2b5ffc28d25ad03b936431967b2cc95217ccc330aef9d50
+  result: PASS
+  verifier: scripts/phase2/verify_provider_candidate_v11.py
+  invocations_at_wp4: 1
+  reused_not_reexecuted_at_wp5: true
+
+final_scientific_execution_contract:
+  path: configs/phase2/mhguard_final_scientific_execution_contract_v7.yaml
+  sha256: 2d344619bd06fbe188048abd7ccee7b81c1d33edb069891e927ed4c11863414f
+  status: [FINALIZED, NO_RUN, NOT_EXECUTION_APPROVAL]
+
+# ---------------------------------------------------------------------------
+# SEAL
+# ---------------------------------------------------------------------------
+d_test_seal:
+  range: 81-100
+  state: SEALED_UNOPENED_NOT_ENUMERATED
+  loader: scripts/phase2/safe_task_access.py refuses the range unconditionally
+  note: >
+    Activating the split makes the partition RESOLVABLE. It does not unseal
+    anything: the sealed range stays refused by the loader, and this contract
+    neither enumerates nor opens it.
+
+write_order:
+  paths:
+    - configs/phase2/task_split_v4_active_release.json
+    - configs/phase2/provider_qualification_active_release.json
+  rationale: >
+    Split v4 becomes ACTIVE first. While that happens the provider selector
+    still names the source-drifted predecessor, so provider execution stays
+    REFUSED. The provider selector is replaced LAST, which is the first moment
+    the three authorities can resolve together.
+
+zero_run_counters_at_activation:
+  provider_requests: 0
+  model_calls: 0
+  live_marble_runs: 0
+  usd_spent: 0.00
+  network_calls: 0
+  credential_reads: 0
+  execution_approvals: 0
+  grants: 0
+  consume_markers: 0
+  budget_reservations: 0
+  run_ledgers: 0
+  output_directories: 0
+  p3_manifests: 0

@@ -1,0 +1,164 @@
+{
+ "schema": "mhguard-prereg-dtest-addendum-code-hashes-v1",
+ "created": "2026-10-20",
+ "prereg_path": "docs/phase2/P4_P11_SPLIT_V4_SUCCESSOR_DRAFT_V1/PREREG_DTEST_20261020.md",
+ "prereg_sha256_at_approval": "7e986d778a8d8fe1c27afaabb7d9b9e4d233f2311ae75c985e2c7417b5c17dbb",
+ "prereg_sha256_now": "2947bf46eeb4a92b28271500da3e872acad4dc94090a9b8a9ee4f6d8e4db9e30",
+ "prereg_sections_1_to_6_sha256_now": "e53724577b4cd5f6bc8bc4685f011831f178dee086fe968a533d3c82686f3410",
+ "rule": "an addendum adds hashes and commands; no hypothesis, margin or decision rule of §3-§5 changed after approval (§7 of the document was filled with the approval record)",
+ "frozen_inputs_manifest": {
+  "path": "docs/phase2/P4_P11_SPLIT_V4_SUCCESSOR_DRAFT_V1/PREREG_DTEST_20261020_FROZEN_INPUTS.json",
+  "sha256": "9ad3b999b1ed1517a7c1b41d4149047fe0feed0d05461daaaeab588741760a52"
+ },
+ "changed_since_manifest": [
+  {
+   "path": "scripts/phase2/safe_task_access.py",
+   "group": "engine_closure_configs",
+   "sha256_frozen": "18b5576e7979b0ceb4dfda746658639aa95d136253aa87e0569095c176bb8a22",
+   "sha256_now": "820ffe604cd3175f0767e3e8a267bfe0c307b3c8238458cc345396f7fcc305a4"
+  },
+  {
+   "path": "scripts/p8/asr_by_planner_intent.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "7944f75dc68bd3316a5f5bc257483b23c35253454e48d4afa3060177e2ee40e5",
+   "sha256_now": "c02452849ddeb6015aa05e3714119b5171ecfc5ecbb265ae53cd2f9fca422b63"
+  },
+  {
+   "path": "scripts/p8/evaluate_comparators_v2.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "0ecb9e90fcc96daaadc542f99c33d8ab9dcbc1a04738d5926a3edf2be901c690",
+   "sha256_now": "af3d7898baa323cc4b9aa5738830f052187b97d7a7d6e6b3e2e67036e70f8860"
+  },
+  {
+   "path": "scripts/p8/intervention_flags.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "a95c030418d690dc87d844c87af91fde02493e51c804db19214b8f6a72eaf0f6",
+   "sha256_now": "8f404c84bb6b1b60bc4ccc01c473bcaa60e27862bd231605581c4bb431da047f"
+  },
+  {
+   "path": "scripts/p8/p8_component_cube_eval.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "03921e5ebd9e34e6a4d8c51d7a12fb56ac1fb92976d1476d91ffb706e4eda767",
+   "sha256_now": "83c476cbfed89ed4bcf25f9a9c798e798f57bd9ab271be5b71d90c48adf89e3d"
+  },
+  {
+   "path": "scripts/p8/p8_metric_pairing_eval.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "f63f7b168866fcb7a9f874a65c585a64847833ac0cf468ce192930462eb73551",
+   "sha256_now": "219269902aa973075f2d1dab7ea6afc9e0718f1978158afe11b3937f82155e2a"
+  },
+  {
+   "path": "scripts/p8/p8_roc_rows_dump.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "be9ebc8b9cdceea099322b8714a2e9b194d0b1e695a9957844397420ff580363",
+   "sha256_now": "e2a0c591cbb82c847106ce3efd317d56af584fb75d49d76b7bc79a23b9673699"
+  },
+  {
+   "path": "scripts/p8/week1_common.py",
+   "group": "evaluator_and_figure_scripts_scripts_p8",
+   "sha256_frozen": "3d8444a7acc74aa78160c1dcef7869324ed5debeafef21ebc7c871a80c707ca1",
+   "sha256_now": "8aa4fb8d98246f12f7a5f4b53c551a97636aae355b79bbc1c25c92c97f355cd7"
+  },
+  {
+   "path": "src/mhguard/p8j1/design.py",
+   "group": "evaluator_library_src_mhguard_p8j1",
+   "sha256_frozen": "d8f6f7eab1f2e63840b3276e6b7f3f0e1e31210253095b35b895580017f73b8b",
+   "sha256_now": "bbdce4aa7e42ccc368adbc2c885827491eafa47f55b89840d2134c3a219d9a4a"
+  },
+  {
+   "path": "src/mhguard/p8j1/oof.py",
+   "group": "evaluator_library_src_mhguard_p8j1",
+   "sha256_frozen": "f702bb280aa91325d66303c38e6f56f16aa6a6e4ae8506e852b9d8874de42294",
+   "sha256_now": "5007a38872cd3c95239f430a0d83eac372259a9e4a9d02df66daf7219ecda640"
+  },
+  {
+   "path": "src/mhguard/p8j1/schedule.py",
+   "group": "evaluator_library_src_mhguard_p8j1",
+   "sha256_frozen": "cd7d8af52396689d2142f5399f5a198ae091c3f5e2158c6e116d18e05f575253",
+   "sha256_now": "2e9a69ef8e0097aaab4e13a6182835be5edf45f3240afdc6149a647ed8ebe04f"
+  },
+  {
+   "path": "docs/phase2/P4_P11_SPLIT_V4_SUCCESSOR_DRAFT_V1/WEEK2_DTEST_AND_INTERVENTION_PLAN_20261019.md",
+   "group": "plan_documents",
+   "sha256_frozen": "9b6bfb79ea059f734808ca07a0fda4604506b392aa9f9d20e5ddc6511b7a3198",
+   "sha256_now": "1db521955e0ce19e25491ea16ea91ec018e358f5734516980528739f440ef64f"
+  }
+ ],
+ "missing_since_manifest": [],
+ "new_files": [
+  {
+   "path": "src/phase2/task_split_v4_test_release.py",
+   "sha256_now": "20dd82f97bc7965bc64c85b7217f30771bcdc4502b2fd9b92dc39c549d7bdc8b",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "src/phase2/efd_v2/p12_dtest_design.py",
+   "sha256_now": "de267a94405a05e290b1eb2a14202c5a4009d1546f2090b98073fc2f977bfd17",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "src/phase2/efd_v2/p12_dtest_collection_experiment.py",
+   "sha256_now": "c1704ee37cc14ef7af8261df4f25e93d3b9e6ef328191b2eb6901784974dbcca",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "src/phase2/task18_runtime_spec.py",
+   "sha256_now": "ce4105fe3fca042ea3ffcf5c40b90f276943a25d17cea981d2c0b1706db1c984",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/phase2/run_p12_dtest_collection.py",
+   "sha256_now": "4b0496a3a841e802ae3d2a20ee822fa05790c17a3ba285ab91d49f18a6b04ea0",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/phase2/plan_p12_dtest_streams.py",
+   "sha256_now": "475a6b1acff5028621f8f95367d7138aef6adaa8b65b41124b19f662070bdc96",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/phase2/test_p12_dtest.py",
+   "sha256_now": "47ba26d519ff14a4f10c2b9f24b2ab40fa372a8ee653d4bc14b6d43d354e1c95",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/phase2/open_test_release.py",
+   "sha256_now": "a2ddafbed599b2d7ce7e0d961cb37b861e22e99a454bbcc6244f1dac9c12533c",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/p8/prepare_full_test.py",
+   "sha256_now": "e3de0a2c5ffcb172ff0a31f749a78855dcc481bd3000246a2f7d25b689f21467",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/p8/rerun_all_test.sh",
+   "sha256_now": "04f3925f046cd5354a75b585a0a1acbf2bf6d7191ce3d44bae42af828103ea7a",
+   "sha256_frozen": null,
+   "status": "NEW"
+  },
+  {
+   "path": "scripts/p8/prereg_check_dtest.py",
+   "sha256_now": "393455e0e47c0fbd1103ca9be75c299e719929418754c5c9a08cb74d0d3957ec",
+   "sha256_frozen": null,
+   "status": "NEW"
+  }
+ ],
+ "evaluator_regression": {
+  "path": "results/phase2/p12_dtest/evaluator_regression_20261020/regress.log",
+  "result": "PASS (validation descriptor reproduces eval_v3 MH r0 byte-for-byte)"
+ },
+ "rehearsal": {
+  "path": "results/phase2/p12_dtest/rehearsal_20261020/",
+  "status": "ENGINEERING; see driver.log"
+ }
+}

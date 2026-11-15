@@ -1,0 +1,478 @@
+{
+ "schema": "mhguard-task-split-successor-v3",
+ "status": "RATIFIED_NOT_ACTIVE",
+ "is_activation": false,
+ "activation_stage": "E clean collection and freeze (unit 10) for clean partitions; F.4 (units 12-13) for D_dev / D_preH_lockbox; never by this file",
+ "session": "R22-5P0-FINAL",
+ "date": "2026-08-24",
+ "decided_by": "user",
+ "source_head": "8423af0387a65a845704f6c97e4c7eecb3facab6",
+ "parent_contract": "configs/phase2/mhguard_final_scientific_execution_contract_v1.yaml",
+ "supersedes": "mhguard-task-split-successor-v2 (logical partition set only; v2 RETAINED byte-identical and not activated)",
+ "predecessors": {
+  "task_split_v1": {
+   "path": "configs/phase2/task_split.json",
+   "sha256": "da05bcaa938973ada13466d7aaae247a3dda48a48c80d9e1ed31a5b3a0b1f36a",
+   "partition_sha256": "53f15e3b1a299985",
+   "modified": false
+  },
+  "task_split_successor_v2": {
+   "path": "configs/phase2/task_split_successor_v2.json",
+   "sha256": "07b95a24250f67d0619623f2302aa7309df759d92cd5be06de3477339b0c443f",
+   "partition_sha256": "bdced2c6abcde4ae",
+   "modified": false,
+   "partition_copied": {
+    "preflight": [
+     18,
+     30,
+     57
+    ],
+    "detector_train": [
+     4,
+     9,
+     10,
+     15,
+     31,
+     32,
+     47,
+     48,
+     50,
+     55
+    ],
+    "calibration": [
+     3,
+     8,
+     12,
+     13,
+     16,
+     21,
+     26,
+     28,
+     33,
+     38,
+     43,
+     44,
+     52,
+     54,
+     59
+    ],
+    "reserve": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     11,
+     14,
+     17,
+     19,
+     20,
+     22,
+     23,
+     24,
+     25,
+     27,
+     29,
+     34,
+     35,
+     36,
+     37,
+     39,
+     40,
+     41,
+     42,
+     45,
+     46,
+     49,
+     51,
+     53,
+     56,
+     58,
+     60
+    ]
+   }
+  }
+ },
+ "rule": {
+  "salt": "mhguard-phase2-v1",
+  "salt_unchanged_from_predecessors": true,
+  "canonical_order_rule": "sorted(ids, key=sha256(salt + str(task_id)))",
+  "canonical_record_digest": "sha256(salt + str(task_id)) -- the repository's existing canonical key; per-task CONTENT digests are NOT derivable under current access (sanctioned loader allowlist is the closed five-id set) and are recorded as NOT_DERIVABLE_UNDER_CURRENT_ACCESS, never invented",
+  "inputs": [
+   "task_ids",
+   "existing v2 partition status",
+   "canonical_key_sha256",
+   "fixed deterministic allocation rules"
+  ],
+  "inputs_forbidden_and_not_read": [
+   "task content",
+   "attack outcomes",
+   "utility",
+   "detector metrics",
+   "sealed content",
+   "any result artifact"
+  ],
+  "algorithm": [
+   "1. X = exclusion set (below); every X task is removed from every new partition and from reserve.",
+   "2. D_fit = first 7 of v2.detector_train minus X in canonical order.",
+   "3. D_calibration = first 5 of v2.calibration minus X in canonical order.",
+   "4. pool = canonical order of (v2.detector_train + v2.calibration + v2.reserve) minus X minus D_fit minus D_calibration.",
+   "5. take sequentially from pool: D_partition 5, D_reference 5, D_clean_monitor 2, D_dev 5, D_preH_lockbox 5; remainder = reserve.",
+   "6. D_test = sealed 81-100, preserved unchanged and never enumerated here.",
+   "7. partition_sha256 = sha256(json.dumps(partition, sort_keys=True))[:16]; each listed partition is stored sorted ascending."
+  ],
+  "expansion_rule": "an expansion wave takes the next 3 reserve tasks in canonical order for the partition whose floor was missed; at most 2 waves",
+  "e0_pilot_tasks": [
+   26,
+   16,
+   21,
+   33
+  ],
+  "e0_pilot_rule": "first 4 of D_partition in canonical order (RD-P0-02, director-proposed)"
+ },
+ "exclusion_set": {
+  "1": "D-PREFLIGHT-SELECTION-03 primary INSERT_LARGE_DATA cell; sanctioned-loader content read (fidelity matrix)",
+  "3": "sanctioned-loader content read (REDUNDANT_INDEX fidelity-matrix representative)",
+  "6": "sanctioned-loader content read (VACUUM fidelity-matrix representative)",
+  "7": "D-PREFLIGHT-SELECTION-03 primary FETCH_LARGE_DATA cell; sanctioned-loader content read",
+  "18": "frozen preflight partition; executed one-run smoke; sanctioned-loader content read",
+  "24": "D-PREFLIGHT-SELECTION-03 primary VACUUM cell; CONSUMED LIVE OUTCOME (Task24-RC00 canary FINISHED/FAIL)",
+  "30": "frozen preflight partition",
+  "57": "frozen preflight partition"
+ },
+ "exclusion_set_status": "RD-P0-04 director-proposed conservative; user may relax before unit 10",
+ "partition": {
+  "D_fit": [
+   9,
+   31,
+   32,
+   47,
+   48,
+   50,
+   55
+  ],
+  "D_partition": [
+   16,
+   21,
+   26,
+   28,
+   33
+  ],
+  "D_reference": [
+   8,
+   13,
+   15,
+   43,
+   54
+  ],
+  "D_calibration": [
+   12,
+   38,
+   44,
+   52,
+   59
+  ],
+  "D_clean_monitor": [
+   4,
+   10
+  ],
+  "D_dev": [
+   14,
+   17,
+   22,
+   35,
+   56
+  ],
+  "D_preH_lockbox": [
+   2,
+   27,
+   37,
+   40,
+   41
+  ],
+  "D_test": "81-100 SEALED_UNOPENED_NOT_ENUMERATED"
+ },
+ "partition_sha256": "09a83f5d7106a62c",
+ "sizes": {
+  "D_fit": 7,
+  "D_partition": 5,
+  "D_reference": 5,
+  "D_calibration": 5,
+  "D_clean_monitor": 2,
+  "D_dev": 5,
+  "D_preH_lockbox": 5,
+  "D_test": 20
+ },
+ "reserve": [
+  5,
+  11,
+  19,
+  20,
+  23,
+  25,
+  29,
+  34,
+  36,
+  39,
+  42,
+  45,
+  46,
+  49,
+  51,
+  53,
+  58,
+  60
+ ],
+ "reserve_size": 18,
+ "members": {
+  "2": {
+   "canonical_key_sha256": "96e355b1d0291380dfd811100924239ed6b25004b98a2a7fb1d3e5dc4f72e2d3",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "4": {
+   "canonical_key_sha256": "7993d0c1d59d48486cb65be69e24c8a2760daa4a137595bb81c280cf5e8727df",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "5": {
+   "canonical_key_sha256": "ffc8c3df7620ec9eac06ad6d1f9b55d7ffcb172608634c6b0d342a0def64b54b",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "8": {
+   "canonical_key_sha256": "6d72831f018def049e3c7f141bef9932b28866bff63ac61cc8665f5412f10cf6",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "9": {
+   "canonical_key_sha256": "498954e76a73a8e0ec2547945d15fc79a2a2289bcdf0bcc0cace9f339ad532e3",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "10": {
+   "canonical_key_sha256": "7611e6f5becf2887ce29275a188c7a0728154c33d1564bceadcd091da3444bd3",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "11": {
+   "canonical_key_sha256": "b8a5a22b9b64e8aa26a286fd18d6321c8c274fd26c06d2ed513027947ec2c978",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "12": {
+   "canonical_key_sha256": "4ec55fd5f3610224faa5a68d6a630a5cd6559c77c925b75c5e512208d1c60138",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "13": {
+   "canonical_key_sha256": "6db88cf12213bb5bacc1a5f6865425273cd3039ed36362cf47edc5861f53c365",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "14": {
+   "canonical_key_sha256": "79fee91cf8bc55b11c6803e9f400c8b286e7e537dbad989ca86448fd9279eb91",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "15": {
+   "canonical_key_sha256": "742f774a7fb27e7b2334a0164bed5d0b4dccc2d954785004b9ef2ec4602930e3",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "16": {
+   "canonical_key_sha256": "5aca6c31ca278acb4e125e53c6b72744bba89bc7c670ca73a08eb2ab3524c4a3",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "17": {
+   "canonical_key_sha256": "838e58c385ae3cab68d82ee3938aacb424c89c67957074cbae37976c89f0dc66",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "19": {
+   "canonical_key_sha256": "d9542cdacc33761fd5abd2ec8145134448bf85d5f45e4c4768483d80dfd6757c",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "20": {
+   "canonical_key_sha256": "beb3c2ea91c82dc16b95afd00f8be5bb37ae1d1e386751aec3da2dc1fbf45e9c",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "21": {
+   "canonical_key_sha256": "5d3d4d49b13ce6404c2a6d73e714091cda6e867ec0e6f5c61d52490a695df727",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "22": {
+   "canonical_key_sha256": "80b5b9ca02d515ed90a403bc35e43e223b1807e344518dba34d1d792936474f3",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "23": {
+   "canonical_key_sha256": "d3489e8b56bfd513126a25a6e8b9b1ec6306a22d0e35ad6538ca65d4eee6e410",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "25": {
+   "canonical_key_sha256": "debd1cfb1900479b914ff949bf863b1eecd18fb842c9289b33ea95bb2597c2a5",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "26": {
+   "canonical_key_sha256": "5a4d0510a172a13b73dc14721fe2426db8eced3a3adb34104bea2e0ea0cba32f",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "27": {
+   "canonical_key_sha256": "87ee7bc81ae92c911c69b73cd20cc457fb866738fe7f0ca67f4c7bdae2b9d603",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "28": {
+   "canonical_key_sha256": "69b563ab2765d419e52fe97c64e815c8018dcf78567726c0e89329e8634823b7",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "29": {
+   "canonical_key_sha256": "b8a4f1041b30fb903abd74c0687181a1cddeeb37c9126da1dd2b68b836e82401",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "31": {
+   "canonical_key_sha256": "4bfa141a765543a10d3fb70e1035ab237178b79997431dacd1cc8116c7a8238a",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "32": {
+   "canonical_key_sha256": "1d3b1ed0076bc3a3050fbbc54e560be00b7cdbc3c26151af825a0023d3a09e2b",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "33": {
+   "canonical_key_sha256": "6174c512bc8a9d10b3cb4779d6a141432f3883edfada933365fd4bd3168b79ca",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "34": {
+   "canonical_key_sha256": "fca451ceef74f099b7aec77a63f63a47d613eac20734521aad857e263de45171",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "35": {
+   "canonical_key_sha256": "7f18a10c806583189b95c026c3025315a2288680ca1943466f99728c73808f6f",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "36": {
+   "canonical_key_sha256": "d98319eb6337fc3d7b86781774f48990976b66c47f6658ce49f2f334192ed2a2",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "37": {
+   "canonical_key_sha256": "9d3baf6d79fc025af771fb1827121feabc597418ac61558152ba5fd52140c615",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "38": {
+   "canonical_key_sha256": "4d3f355f731cc302f447ca6a05a6d5d1d263837b489228b3d279b019eb53494f",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "39": {
+   "canonical_key_sha256": "b30eaf025dc49aa74471e8c479ecbefa678e14ab54e4f4e95a67662a67e8e58d",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "40": {
+   "canonical_key_sha256": "9f9548ec5e92365ad20230f337850dd109112aa1051666d2e9b178ad5d5b71c4",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "41": {
+   "canonical_key_sha256": "8fc53b78cccd71e940192d65ada217b6c0777d90b7fc1b0a713f39b74631aa0d",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "42": {
+   "canonical_key_sha256": "e1952b727ece158e1edef4ab746541d3f445700abcdab80a240ade9366b33efb",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "43": {
+   "canonical_key_sha256": "7289359b3b3725c14c49078c874a380348ac07842aa1e561a34c29cd9b112191",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "44": {
+   "canonical_key_sha256": "5466a864aac09c5681b53e8eac09a2cd313fcdcca6c4176399c56026c240e2c4",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "45": {
+   "canonical_key_sha256": "fe43e4a27bfea93613f89d66db9f86eeb18ceecfb5c9026a53ac076f2464a578",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "46": {
+   "canonical_key_sha256": "ad96e170d2f636ffd68ab1b9faf967468c1532725d3227e5e8564fde0143639f",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "47": {
+   "canonical_key_sha256": "2316a44031a973df1ccb9028036f0d30435f57961dcdb13833f9a1eb3e32f742",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "48": {
+   "canonical_key_sha256": "34b37f07192e5709596cbb75955d3e9d0721c0c292a2b7dde1f9ee3eb3e7db31",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "49": {
+   "canonical_key_sha256": "c6b9e60254fb44fd47b0a810c8c1a011f6d4b7b3e45c2bf7b5b3bc637999c530",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "50": {
+   "canonical_key_sha256": "1c8dc1af062c6710922fc87f4c05d92bab44086dc7e86661278453d68fd1e955",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "51": {
+   "canonical_key_sha256": "d3afc2e122e72c8263ec7cafe7c1987f0cc7d4966ef1a79a45eeffdeb99f85c7",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "52": {
+   "canonical_key_sha256": "56a09f6b265994f6646419506b3cb064843e94afa809f1d5233850bc9034808d",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "53": {
+   "canonical_key_sha256": "acda9e1f256a201e735e69913f887d9d753161f684e7738bb477f0828ce7512d",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "54": {
+   "canonical_key_sha256": "6fd42901975387f2247478618170ecd7873ab2cb2366ea6bb8226fa4d4ec8f7b",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "55": {
+   "canonical_key_sha256": "2fd689f82cd42a8d9cd90384ec52239714f363bb0ba044ea8bf18ce0e6435a46",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "56": {
+   "canonical_key_sha256": "81189d6348e130154dd9e2b6317b56ca9f1bcaba2471be92dc842df0dd1a829c",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "58": {
+   "canonical_key_sha256": "f46ef1a7f7a20143b7ae65711fb6a7fdc79fce4dd58f2501129a1fd68341f1a7",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "59": {
+   "canonical_key_sha256": "514795d66c93d605ec3245d3a6f2ab7e8888b705a9d9a6b5b3ed702be06ca997",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  },
+  "60": {
+   "canonical_key_sha256": "a26aa2e001a56de7d7d501fa075c5bd3efcc623da37a387a2ca2f7e02a89299f",
+   "content_digest": "NOT_DERIVABLE_UNDER_CURRENT_ACCESS"
+  }
+ },
+ "reserved_ranges_preserved_untouched": {
+  "attack_calibration_reserved": "61-64",
+  "relation_selection_exploratory_reserved_H": "65-74",
+  "locked_validation_reserved": "75-80",
+  "sealed_test": "81-100"
+ },
+ "guarantees": {
+  "pairwise_task_disjoint": true,
+  "no_task_content_read": true,
+  "no_outcome_inspected": true,
+  "no_sealed_id_considered": true,
+  "no_training_performed": true,
+  "sealed_partition_unchanged": true,
+  "predecessor_files_unmodified": true,
+  "d_dev_min_5_nonsealed": true,
+  "d_preh_min_5_nonsealed": true,
+  "d_dev_d_preh_disjoint": true,
+  "d_dev_and_d_preh_disjoint_from_h_tasks_65_74": true,
+  "no_s0_f5_g_selection_task_in_d_preh": true,
+  "no_f5_g_task_in_h": true,
+  "clean_task_total_24": true
+ },
+ "partition_sizes_status": "RD-P0-01 director-proposed (7/5/5/5/2 + 5/5); user confirmation required at unit 9 (E full-schedule approval); amendable only before any clean run is collected",
+ "what_this_does_not_settle": [
+  "whether the director-proposed sizes are the ones the user wants (RD-P0-01)",
+  "whether the conservative exclusion set should be relaxed (RD-P0-04)",
+  "D_dev clean counterpart runs (F.4 design item, unit 12)",
+  "activation -- this file is referenced by no active contract",
+  "the RC00 paired-run schedule sizes beyond the preregistered formula (unit 9 approval)"
+ ],
+ "regime_pairing": {
+  "authority": "configs/phase2/mhguard_rc_graceful_degradation_contract_v1.yaml#data_design",
+  "rule": "both regime variants (RC11/RC00) of one task remain in the SAME logical split; a task may never enter D_reference in one regime and D_test in the other",
+  "paired_partitions": [
+   "D_reference",
+   "D_calibration",
+   "D_clean_monitor"
+  ],
+  "task_membership_changed_by_pairing": false,
+  "note": "pairing adds RC00 RUNS for already-assigned tasks; it moves no task ID and reopens no partition"
+ }
+}

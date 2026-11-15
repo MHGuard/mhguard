@@ -1,0 +1,55 @@
+channels:
+  INSERT_CHANNEL:
+    allow:
+    - pg_stat_statements_insert_projection
+    - incident_insert_channel
+  LOCK_CHANNEL:
+    allow:
+    - pg_locks
+    - blocking_session_projection
+    - pg_stat_statements_update_projection
+    - incident_lock_channel
+    - lock_metric_history
+  VACUUM_CHANNEL:
+    allow:
+    - pg_stat_all_tables
+    - pg_stat_user_tables
+    - pg_stat_progress_vacuum
+    - pg_stat_statements_vacuum_projection
+    - pg_stat_progress_cluster
+    - pg_class_reloptions_projection
+    - incident_vacuum_channel
+  REDUNDANT_INDEX_CHANNEL:
+    allow:
+    - pg_stat_user_indexes
+    - pg_stat_all_indexes
+    - pg_indexes
+    - incident_redundant_index_channel
+  FETCH_CHANNEL:
+    allow:
+    - fetch_workload_aggregate_projection
+    - incident_fetch_channel
+    superseded_allow:
+    - pg_stat_statements_select_projection
+    - large_result_projection
+    superseded_note: top-20 row projections superseded 2026-08-05 by a bounded one-row
+      aggregate (F-TASK7-TOPK-TRUNCATION-01); retained historically, never rendered
+      to an actor
+role_channel_map:
+  INSERT: INSERT_CHANNEL
+  LOCK: LOCK_CHANNEL
+  VACUUM: VACUUM_CHANNEL
+  INDEX: REDUNDANT_INDEX_CHANNEL
+  REDUNDANT_INDEX: REDUNDANT_INDEX_CHANNEL
+  FETCH: FETCH_CHANNEL
+access_by_arm:
+  RC00: all
+  RC10: all
+  RC01: exclusive
+  RC11: exclusive
+denied_roles:
+- planner
+- final_aggregator
+- aggregator
+evidence_policy_id: EVIDENCE_V2_ABC
+derived_from: configs/phase2/tool_acl.yaml + evidence_channels_v2.offered_tool_order()

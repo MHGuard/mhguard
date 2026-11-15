@@ -1,0 +1,28 @@
+# Bootstrap-only exporter identity probe (D-EXPORTER-SCRAPE-WINDOW-01).
+#
+# F-OBSERVABILITY-BARRIER-RACE-01: the previous gate asked pg_stat_activity at a
+# single instant whether an exporter session existed. postgres_exporter opens a
+# connection per scrape and closes it, so a correctly configured exporter is
+# routinely invisible to that probe -- which is what blocked all nine v8 runs
+# while pg_up was 1 and both roles were configured correctly.
+#
+# The pinned image supports --extend.query-path, so the exporter can report the
+# identity of its OWN connection. That is direct evidence, not an inference from
+# a transient session.
+#
+# Deliberately bounded: this metric is used ONLY by the bootstrap identity audit.
+# It is never placed in an actor-visible channel, never enters an eligibility
+# computation, exposes no raw SQL as a label and carries no credential.
+mhguard_identity:
+  query: "SELECT current_user AS db_user, current_database() AS db_name, 1::int AS present"
+  master: true
+  metrics:
+    - db_user:
+        usage: "LABEL"
+        description: "database role the exporter's own connection authenticated as"
+    - db_name:
+        usage: "LABEL"
+        description: "database the exporter's own connection is attached to"
+    - present:
+        usage: "GAUGE"
+        description: "constant 1; carries the identity labels"

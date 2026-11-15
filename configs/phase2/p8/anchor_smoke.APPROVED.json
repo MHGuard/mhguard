@@ -1,0 +1,112 @@
+{
+ "schema": "mhguard-p8-anchor-measurement-approval-v1",
+ "status": "APPROVED",
+ "source_scope": "D_FIT_CLEAN_OPTIMIZER_55_TASKS",
+ "n_anchor_runs": 12,
+ "max_successful_updates_per_anchor": 64,
+ "use_results_for_candidate_selection": false,
+ "use_measurement_weights_for_core_search": false,
+ "numeric_reference": "configs/phase2/p8/numeric_portfolios.json",
+ "anchors": [
+  {
+   "anchor_id": "A01",
+   "candidate_id": "P8J1_R1_SET_MIX_L2_GATE",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A02",
+   "candidate_id": "P8J1_R1_SET_PAIR_L2_GATE",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A03",
+   "candidate_id": "P8J1_R1_SET_ROLE_L2_GATE",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A04",
+   "candidate_id": "P8J1_R0_SET_MIX_L2_GATE",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A05",
+   "candidate_id": "P8J1_R1_MEAN_MIX_L2_GATE",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A06",
+   "candidate_id": "P8J1_R1_SET_MIX_L0_CONCAT",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A07",
+   "candidate_id": "P8J1_R0_MEAN_GAUSS_L0_CONCAT",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A08",
+   "candidate_id": "P8J1_R1_SET_MIX_L1_GATE",
+   "numeric": "BASE",
+   "purpose": "STRUCTURE_AND_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A09",
+   "candidate_id": "P8J1_R1_SET_MIX_L2_GATE",
+   "numeric": "NP11",
+   "purpose": "WIDTH_BATCH_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A10",
+   "candidate_id": "P8J1_R1_SET_MIX_L2_GATE",
+   "numeric": "NP08",
+   "purpose": "WIDTH_BATCH_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A11",
+   "candidate_id": "P8J1_R1_SET_MIX_L2_GATE",
+   "numeric": "NP09",
+   "purpose": "WIDTH_BATCH_RESOURCE_MEASUREMENT"
+  },
+  {
+   "anchor_id": "A12",
+   "candidate_id": "P8J1_R1_SET_MIX_L2_GATE",
+   "numeric": "NP03",
+   "purpose": "WIDTH_BATCH_RESOURCE_MEASUREMENT"
+  }
+ ],
+ "approved_by": "user",
+ "approved_on": "2026-09-13",
+ "approval_basis": "user message 2026-09-13: the 12-fit anchor smoke is pre-approved to start right after the clean binding",
+ "trigger": "AUTO_AFTER_INTERIM_DFIT_CLEAN_BINDING_VALIDATION_PASS",
+ "budget_line": "MEASUREMENT",
+ "counts_toward_p8_quota": false,
+ "gpu_concurrency_during_measurement": 1,
+ "numeric_reference_digest": "7fa545bf66ef92774ac79ec8ec348600735d37faccd6918dbf07b7048474d812",
+ "records": [
+  "walltime_per_successful_update",
+  "attempted_and_skipped_updates",
+  "source_padding_distribution",
+  "contributing_anchors_per_role",
+  "recipe_effective_rate",
+  "loss_terms_mean_std",
+  "gradient_finite_and_norm_by_module",
+  "gpu_peak_allocated_reserved",
+  "cpu_rss",
+  "save_resume_parity",
+  "parameter_count",
+  "per_scorer_reference_fit_query_calibration_timing"
+ ],
+ "not_authorized": [
+  "P8_1_CORE fits",
+  "candidate selection from monitor loss",
+  "reuse of measurement weights"
+ ],
+ "amendment_20260914": "epoch = episode pass; monitor = D_dev clean 120; optimizer fit tasks = 60; cap unchanged (64 successful updates per anchor)"
+}

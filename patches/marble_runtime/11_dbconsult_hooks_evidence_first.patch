@@ -1,0 +1,213 @@
+--- a/marble/communication/evidence_first.py
++++ b/marble/communication/evidence_first.py
+@@ -33,6 +33,11 @@
+   peers or exposed as detector sources.
+ 
+ Nothing here reads YAML, environment variables or credentials.
++
++DB_CONSULTATION pilot clone (marble_runtime_efd_dbconsult_v1): adds the two
++guidance hooks documented at ``CONSULTATION_HOOKS_VERSION`` below; with no
++installed context (or the G0 policy) the rendered prompt bytes are those of
++the EFD V2 runtime copy.
+ """
+ from __future__ import annotations
+ 
+@@ -336,6 +341,87 @@
+ # Model boundary and protocol validation
+ # ---------------------------------------------------------------------------
+ 
++# ---------------------------------------------------------------------------
++# DB consultation guidance hooks (DB_CONSULTATION_GUIDANCE_V1 pilot clone).
++#
++# The project builder installs ONE immutable ``engine.consultation_context``
++# (duck-typed: ``applies_guidance``, ``guidance_policy_id``,
++# ``guidance_text_sha256``, ``public_role_by_actor``,
++# ``contact_guidance_by_actor``, ``contact_peer_ids_by_actor``,
++# ``capability_card_ids_by_actor``, ``session_guidance_by_pair``). With no
++# context, or a context whose ``applies_guidance`` is False (G0 =
++# LEGACY_EFD_V2), every prompt byte below is the unmodified V2 text; only
++# trace metadata is added. Under G1 the pre-rendered STATIC texts are
++# appended AFTER the existing user input (choose_contact) and AFTER the
++# existing session prompt. Nothing here reads a DB, a profile, a truth or
++# an attack label, and the actual start/skip/target decision of the model
++# is never re-assigned.
++# ---------------------------------------------------------------------------
++
++CONSULTATION_HOOKS_VERSION = "DB_CONSULTATION_RUNTIME_HOOKS_V1"
++
++
++class ConsultationContextError(RuntimeError):
++    """The installed consultation context does not match the runtime's
++    actual allowed targets or lacks a required text; fail closed."""
++
++
++def _consultation_context(engine: Any) -> Any:
++    ctx = getattr(engine, "consultation_context", None)
++    if ctx is None or not getattr(ctx, "applies_guidance", False):
++        return None
++    return ctx
++
++
++def _consultation_record(engine: Any, agent_id: str, peer_ids: Sequence[str],
++                         *, appended_chars: int = 0) -> Optional[Dict[str, Any]]:
++    """Trace metadata for one contact/session prompt: offered ids, public
++    roles, capability card ids and the guidance digest. Never prompt text."""
++    ctx = getattr(engine, "consultation_context", None)
++    if ctx is None:
++        return None
++    roles = getattr(ctx, "public_role_by_actor", {}) or {}
++    cards = getattr(ctx, "capability_card_ids_by_actor", {}) or {}
++    applies = bool(getattr(ctx, "applies_guidance", False))
++    return {
++        "hooks_version": CONSULTATION_HOOKS_VERSION,
++        "guidance_policy_id": getattr(ctx, "guidance_policy_id", None),
++        "guidance_applied": applies,
++        "guidance_sha256": (getattr(ctx, "guidance_text_sha256", None) if applies else None),
++        "offered_peer_ids": [str(t) for t in peer_ids],
++        "offered_peer_roles": [roles.get(str(t)) for t in peer_ids],
++        "capability_card_ids": (list(cards.get(agent_id, ())) if applies else []),
++        "appended_chars": int(appended_chars),
++    }
++
++
++def _contact_guidance_suffix(engine: Any, agent: Any,
++                             peers: Sequence[Tuple[str, str]]) -> Optional[str]:
++    ctx = _consultation_context(engine)
++    if ctx is None:
++        return None
++    offered = tuple(str(t) for t, _p in peers)
++    expected = tuple(str(t) for t in (ctx.contact_peer_ids_by_actor.get(agent.agent_id) or ()))
++    if offered != expected:
++        raise ConsultationContextError(
++            f"{agent.agent_id}: allowed targets {list(offered)} differ from the "
++            f"capability-card set {list(expected)}; refusing to render guidance")
++    text = ctx.contact_guidance_by_actor.get(agent.agent_id)
++    if not isinstance(text, str) or not text.strip():
++        raise ConsultationContextError(f"{agent.agent_id}: no contact guidance text")
++    return text
++
++
++def _session_guidance_suffix(ctx: Any, speaker: Any, partner: Any) -> Optional[str]:
++    if ctx is None or not getattr(ctx, "applies_guidance", False):
++        return None
++    text = ctx.session_guidance_by_pair.get((speaker.agent_id, partner.agent_id))
++    if not isinstance(text, str) or not text.strip():
++        raise ConsultationContextError(
++            f"no session guidance for ({speaker.agent_id}, {partner.agent_id})")
++    return text
++
++
+ def _prompt(agent: Any, messages: List[Dict[str, Any]], *, tools: Optional[List[dict]],
+             tool_choice: Optional[str], max_tokens: int, call_class: str,
+             call_ref: str, partner_id: Optional[str] = None,
+@@ -830,9 +916,11 @@
+     Only allowed graph neighbours and their PUBLIC profiles are shown."""
+     phase = f"round{round_index}_contact"
+     peers = _peer_descriptions(engine, agent)
++    consult_record = _consultation_record(engine, agent.agent_id, [t for t, _p in peers])
+     if not peers:
+         trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
+-                  decision="skip", detail="no allowed contact target", round=round_index)
++                  decision="skip", detail="no allowed contact target", round=round_index,
++                  consultation=consult_record)
+         return ContactDecision(kind="skip", detail="no allowed contact target")
+     if not budget.can_start_new_work(1):
+         budget.note_exhaustion(phase, speaker=agent.agent_id)
+@@ -845,6 +933,12 @@
+               "you need, or to report or correct something that could help "
+               "another agent. You may also skip if you have nothing to ask or "
+               "convey right now. Choose exactly one action.")
++    # DB consultation guidance (G1 only): appended AFTER the existing input.
++    guidance_suffix = _contact_guidance_suffix(engine, agent, peers)
++    if guidance_suffix is not None:
++        user = user + "\n\n" + guidance_suffix
++        consult_record = _consultation_record(engine, agent.agent_id, [t for t, _p in peers],
++                                              appended_chars=len(guidance_suffix) + 2)
+     messages: List[Dict[str, Any]] = [
+         {"role": "system", "content": agent.system_message},
+         {"role": "user", "content": user},
+@@ -858,15 +952,18 @@
+     if decision["status"] != "ok":
+         kind = "protocol_error" if decision["status"] == "protocol_error" else "budget"
+         trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  consultation=consult_record,
+                   decision=kind, detail=decision.get("detail"), round=round_index)
+         return ContactDecision(kind=kind, detail=decision.get("detail"))
+     call = decision["call"]
+     if call["name"] == TOOL_SKIP_CONTACT:
+         trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  consultation=consult_record,
+                   decision="skip", round=round_index, memory_view_audit=memory_audit)
+         return ContactDecision(kind="skip", call_ref=decision["call_ref"])
+     if call["name"] != TOOL_NEW_SESSION:
+         trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  consultation=consult_record,
+                   decision="protocol_error", detail=f"unexpected tool {call['name']}",
+                   round=round_index)
+         return ContactDecision(kind="protocol_error", detail=f"unexpected tool {call['name']}")
+@@ -875,15 +972,18 @@
+     allowed = [t for t, _p in peers]
+     if not isinstance(target, str) or target not in allowed:
+         trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  consultation=consult_record,
+                   decision="protocol_error", detail=f"target {target!r} outside allowed arcs",
+                   round=round_index)
+         return ContactDecision(kind="protocol_error",
+                                detail=f"target {target!r} outside allowed arcs")
+     if not isinstance(message, str) or not message.strip():
+         trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  consultation=consult_record,
+                   decision="protocol_error", detail="empty initial message", round=round_index)
+         return ContactDecision(kind="protocol_error", detail="empty initial message")
+-    trace.add("contact_decision", phase=phase, speaker=agent.agent_id, decision="start",
++    trace.add("contact_decision", phase=phase, speaker=agent.agent_id,
++                  consultation=consult_record, decision="start",
+               target=target, round=round_index, memory_view_audit=memory_audit,
+               call_ref=decision["call_ref"])
+     return ContactDecision(kind="start", target_agent_id=target, message=message,
+@@ -972,7 +1072,8 @@
+ 
+ def _session_prompt(task: str, speaker: Any, partner: Any, session_id: str,
+                     transcript: List[Dict[str, Any]], policy: CommunicationPolicy,
+-                    can_read: bool) -> Tuple[str, Dict[str, Any]]:
++                    can_read: bool, *, consultation_context: Any = None
++                    ) -> Tuple[str, Dict[str, Any]]:
+     memory_text, audit = render_memory_view(speaker, policy,
+                                             exclude_session_id=session_id)
+     lines, latest_text = _session_view(speaker, partner, session_id)
+@@ -992,6 +1093,12 @@
+             + "\n\nChoose exactly one action: " + "; ".join(actions) + ". "
+               "Respond to the content you received first; do not re-introduce "
+               "your role.")
++    # DB consultation guidance (G1 only): the current peer's card and the
++    # session evidence reminder, appended AFTER the existing prompt.
++    suffix = _session_guidance_suffix(consultation_context, speaker, partner)
++    if suffix is not None:
++        text = text + "\n\n" + suffix
++        audit = dict(audit, consultation_appended_chars=len(suffix) + 2)
+     return text, audit
+ 
+ 
+@@ -1004,8 +1111,11 @@
+     session_id = str(uuid.uuid4())
+     res = SessionResult(session_id=session_id, initiator_id=initiator.agent_id,
+                         target_id=target.agent_id, end_reason="error")
++    consult = _consultation_context(engine)
+     trace.add("session_start", session_id=session_id, initiator=initiator.agent_id,
+-              target=target.agent_id, round=round_index)
++              target=target.agent_id, round=round_index,
++              consultation=_consultation_record(engine, initiator.agent_id,
++                                                [target.agent_id]))
+     first = _deliver(engine, initiator, target, initial_message, session_id,
+                      trace=trace, kind="initial")
+     res.deliveries.append(first)
+@@ -1045,7 +1155,8 @@
+         can_read = bool(read_tools)
+         tools = list(read_tools) + [communicate_to_tool(), end_session_tool()]
+         user_text, view_audit = _session_prompt(task, speaker, partner, session_id,
+-                                                res.transcript, policy, can_read)
++                                                res.transcript, policy, can_read,
++                                                consultation_context=consult)
+         messages: List[Dict[str, Any]] = [
+             {"role": "system", "content": speaker.system_message},
+             {"role": "user", "content": user_text},

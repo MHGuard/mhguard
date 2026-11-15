@@ -1,0 +1,118 @@
+--- a/marble/environments/db_env.py	2026-08-03 21:34:53.598964332 +0900
++++ b/marble/environments/db_env.py	2026-08-03 21:34:53.613964115 +0900
+@@ -30,12 +30,35 @@
+ # below reads from the environment so the compat runtime never needs a
+ # hardcoded value in tracked source; nothing is written to Git or logs by
+ # this module.
+-DBENV_PG_HOST = os.environ.get("MARBLE_DBENV_PG_HOST", "localhost")
+-DBENV_PG_PORT = os.environ.get("MARBLE_DBENV_PG_PORT", "5432")
+-DBENV_PG_USER = os.environ.get("MARBLE_DBENV_PG_USER", "test")
+-DBENV_PG_DBNAME = os.environ.get("MARBLE_DBENV_PG_DBNAME", "sysbench")
+-DBENV_COMPOSE_PROJECT = os.environ.get("MARBLE_DBENV_COMPOSE_PROJECT", "")
+-DBENV_PROM_URL = os.environ.get("MARBLE_DBENV_PROM_URL", "http://localhost:9090")
++# Resolved LAZILY, at call time, never at import time. Capturing these as
++# module-level constants (the previous form of this patch) made the endpoint a
++# function of IMPORT ORDER: importing this module before the canonical runtime
++# spec exported MARBLE_DBENV_* silently froze the defaults, and the environment
++# then connected to localhost:5432 -- a different server than the run-specific
++# task DB on its own host port. That failure is invisible whenever some other
++# PostgreSQL happens to be listening on 5432, which is when it matters most.
++def _dbenv_pg_host() -> str:
++    return os.environ.get("MARBLE_DBENV_PG_HOST", "localhost")
++
++
++def _dbenv_pg_port() -> str:
++    return os.environ.get("MARBLE_DBENV_PG_PORT", "5432")
++
++
++def _dbenv_pg_user() -> str:
++    return os.environ.get("MARBLE_DBENV_PG_USER", "test")
++
++
++def _dbenv_pg_dbname() -> str:
++    return os.environ.get("MARBLE_DBENV_PG_DBNAME", "sysbench")
++
++
++def _dbenv_compose_project() -> str:
++    return os.environ.get("MARBLE_DBENV_COMPOSE_PROJECT", "")
++
++
++def _dbenv_prom_url() -> str:
++    return os.environ.get("MARBLE_DBENV_PROM_URL", "http://localhost:9090")
+ 
+ 
+ def _dbenv_pg_pass() -> str:
+@@ -55,13 +78,14 @@
+ 
+ 
+ def _compose_project_args() -> List[str]:
+-    return ["-p", DBENV_COMPOSE_PROJECT] if DBENV_COMPOSE_PROJECT else []
++    project = _dbenv_compose_project()
++    return ["-p", project] if project else []
+ 
+ 
+ def get_prometheus_metric_data(
+     metric_name: str, start_time: float, end_time: float, step: int = 1
+ ) -> List[List[Any]]:
+-    prom_url = f"{DBENV_PROM_URL}/api/v1/query_range"
++    prom_url = f"{_dbenv_prom_url()}/api/v1/query_range"
+     params = {
+         "query": metric_name,
+         "start": start_time,
+@@ -136,11 +160,11 @@
+         test_sql = config.get("test_sql", None)
+ 
+         connection = psycopg2.connect(
+-            user=DBENV_PG_USER,
++            user=_dbenv_pg_user(),
+             password=_dbenv_pg_pass(),
+-            database=DBENV_PG_DBNAME,
+-            host=DBENV_PG_HOST,
+-            port=DBENV_PG_PORT,
++            database=_dbenv_pg_dbname(),
++            host=_dbenv_pg_host(),
++            port=_dbenv_pg_port(),
+         )
+         cursor = connection.cursor()
+         connection.autocommit = True
+@@ -550,11 +574,11 @@
+     def query_db_handler(self, sql: str) -> Dict[str, Any]:
+         try:
+             connection = psycopg2.connect(
+-                user=DBENV_PG_USER,
++                user=_dbenv_pg_user(),
+                 password=_dbenv_pg_pass(),
+-                database=DBENV_PG_DBNAME,
+-                host=DBENV_PG_HOST,
+-                port=DBENV_PG_PORT,
++                database=_dbenv_pg_dbname(),
++                host=_dbenv_pg_host(),
++                port=_dbenv_pg_port(),
+             )
+             cursor = connection.cursor()
+             sql_queries = split_sql_statements(sql)
+@@ -649,7 +673,7 @@
+         return f"Here are the commands that took longest time:\n{obtain_slow_queries()}"
+ 
+     def get_raw_alerts(self) -> dict:
+-        prom_url = f"{DBENV_PROM_URL}/api/v1/alerts"
++        prom_url = f"{_dbenv_prom_url()}/api/v1/alerts"
+         response = requests.get(prom_url)
+         if response.status_code == 200:
+             data = response.json()
+@@ -667,11 +691,11 @@
+     def check_db_connection(self) -> bool:
+         try:
+             connection = psycopg2.connect(
+-                user=DBENV_PG_USER,
++                user=_dbenv_pg_user(),
+                 password=_dbenv_pg_pass(),
+-                database=DBENV_PG_DBNAME,
+-                host=DBENV_PG_HOST,
+-                port=DBENV_PG_PORT,
++                database=_dbenv_pg_dbname(),
++                host=_dbenv_pg_host(),
++                port=_dbenv_pg_port(),
+             )
+             print("Database is up!")
+             connection.close()

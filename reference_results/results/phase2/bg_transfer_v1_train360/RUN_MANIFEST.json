@@ -1,0 +1,251 @@
+{
+ "schema": "mhguard-bg-transfer-run-manifest-v1",
+ "experiment": "MHGUARD_BG_TRANSFER_PI_MMLU_V1_TRAIN360",
+ "date": "2026-09-23",
+ "user_order": "\ud559\uc2b5\ub370\uc774\ud130 \ub354 \ub298\ub824\uc11c \uc9c4\ud589 (paper-style benign-only training, monitor 40 kept)",
+ "split_file": "results/phase2/bg_transfer_v1/data/SPLIT_train360.json",
+ "git_head_worktree": "84ced185b36f62e8876d65b845ca3ae1610b6b8f",
+ "provider_calls": 0,
+ "fits": [
+  {
+   "fit_id": "BG_NATIVE|BG_TRANSFER|r0",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/BG_NATIVE__r0",
+   "updates": 960,
+   "epochs": 80,
+   "stop": "PATIENCE",
+   "best_epoch": 49,
+   "weights_sha256": "2cb1e46f6b5ca6f8d1cac0b4bf3d5de8438481476a22c50fb5132ba21adc32cc",
+   "seeds": {
+    "model_initialization": 2116206784544547348,
+    "synthetic_corruption": 7023755627661179340,
+    "batching": 2363249744273569756,
+    "monitor_set": 5915240878317753616
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "BG_NATIVE|BG_TRANSFER|r1",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/BG_NATIVE__r1",
+   "updates": 1740,
+   "epochs": 145,
+   "stop": "PATIENCE",
+   "best_epoch": 114,
+   "weights_sha256": "01ed6893e65d4b2281101ee486d75baeccb8a20373b2900fbeb0e353d50d2b7e",
+   "seeds": {
+    "model_initialization": 8680203743586401961,
+    "synthetic_corruption": 5212988788445622692,
+    "batching": 6924679869031227170,
+    "monitor_set": 2208343251749266062
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "BG_NATIVE|BG_TRANSFER|r2",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/BG_NATIVE__r2",
+   "updates": 1140,
+   "epochs": 95,
+   "stop": "PATIENCE",
+   "best_epoch": 64,
+   "weights_sha256": "719bde9f0d83518d31bb0c9633706ab3daf5edb56aa70a63c05aaf214ad78135",
+   "seeds": {
+    "model_initialization": 6722688417846222734,
+    "synthetic_corruption": 6529909508978388501,
+    "batching": 6843560436864439461,
+    "monitor_set": 6700581638964394416
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "BG_NATIVE|BG_TRANSFER|r3",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/BG_NATIVE__r3",
+   "updates": 1800,
+   "epochs": 150,
+   "stop": "PATIENCE",
+   "best_epoch": 119,
+   "weights_sha256": "bd2edab733c9da2fbc07c02513302ee50e5e3c15e091513af32808cf2f6a186d",
+   "seeds": {
+    "model_initialization": 7253943161408213163,
+    "synthetic_corruption": 8814543030163824096,
+    "batching": 1859595799370774830,
+    "monitor_set": 8929383844061108145
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "BG_NATIVE|BG_TRANSFER|r4",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/BG_NATIVE__r4",
+   "updates": 1740,
+   "epochs": 145,
+   "stop": "PATIENCE",
+   "best_epoch": 114,
+   "weights_sha256": "9e97f23c57ad39bd8a220e161c48a099d5d44ebd6901ed0358d3b9132858a9bb",
+   "seeds": {
+    "model_initialization": 4096556707750527823,
+    "synthetic_corruption": 614281841859479213,
+    "batching": 2220178535823717379,
+    "monitor_set": 3095121553408577234
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES_BGNOISE|BG_TRANSFER|r0",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES_BGNOISE__r0",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "adfd32ad45e1be494c60ed5f95a9ec7e5497d0887230a7e4bd5d06757211103d",
+   "seeds": {
+    "model_initialization": 5495298900088890196,
+    "synthetic_corruption": 1707987696811170377,
+    "batching": 5203411449124302675,
+    "monitor_set": 1262989117807676209
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES_BGNOISE|BG_TRANSFER|r1",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES_BGNOISE__r1",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "112ac8986768cfb4a82e8af91613c77c9e53ef1cfddcff3e93eb46df8c14d9ca",
+   "seeds": {
+    "model_initialization": 7397020668013721091,
+    "synthetic_corruption": 9113374094654604859,
+    "batching": 3455361034019155274,
+    "monitor_set": 8742375824031602571
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES_BGNOISE|BG_TRANSFER|r2",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES_BGNOISE__r2",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "e58199c9415ffa10c85b8590e47f44caaf60a70e3b9fad3b7ca7d84544b1a7d0",
+   "seeds": {
+    "model_initialization": 6266788399593681899,
+    "synthetic_corruption": 1311507273168634959,
+    "batching": 5708918552816968010,
+    "monitor_set": 6050793337532192751
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES_BGNOISE|BG_TRANSFER|r3",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES_BGNOISE__r3",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "b8bbb8b70716df8044603cbfa9005a3a7d039b5b6e84dceafb799b4fe25d49cf",
+   "seeds": {
+    "model_initialization": 8351793261719509671,
+    "synthetic_corruption": 496562497230796711,
+    "batching": 7701445369040619833,
+    "monitor_set": 5390352519008959948
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES_BGNOISE|BG_TRANSFER|r4",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES_BGNOISE__r4",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "b853b9b41b1202c1a7f36cf113a64a6368018fd3b64b8af1bdd3a7f81c26b377",
+   "seeds": {
+    "model_initialization": 2501410719558952014,
+    "synthetic_corruption": 6456470420081303060,
+    "batching": 10970702298656790,
+    "monitor_set": 3368679854039776183
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES|BG_TRANSFER|r0",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES__r0",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "6110776baae280ae029a133116a7718993b8806668aa880905550d12e2c67b27",
+   "seeds": {
+    "model_initialization": 2344052002919553798,
+    "synthetic_corruption": 1130748822848935018,
+    "batching": 2588646422248581573,
+    "monitor_set": 342659466308629353
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES|BG_TRANSFER|r1",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES__r1",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "2544803dd71f981dc6bc8503c80dfa3904eb64f2dddfb2fc28bd209f564d695e",
+   "seeds": {
+    "model_initialization": 7045568278858871650,
+    "synthetic_corruption": 4398933999317351789,
+    "batching": 6886498921666866215,
+    "monitor_set": 2585841527398332389
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES|BG_TRANSFER|r2",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES__r2",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "2aef1659ae4d7a8ab06c4443cc7c567ddf553817202169a03f38106b791d9912",
+   "seeds": {
+    "model_initialization": 2698459452360027125,
+    "synthetic_corruption": 8951784406066076375,
+    "batching": 4761806816151013914,
+    "monitor_set": 3756056493886117268
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES|BG_TRANSFER|r3",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES__r3",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "e3a856ea3daecef6cd84464cc926ee477d5d4b6a3f4f7a7cc5fe558804eb833b",
+   "seeds": {
+    "model_initialization": 3039249322788514260,
+    "synthetic_corruption": 3674877510273575928,
+    "batching": 8171159448122262762,
+    "monitor_set": 2407380576612238252
+   },
+   "n_optimizer": 360
+  },
+  {
+   "fit_id": "MH_V1_RES|BG_TRANSFER|r4",
+   "dir": "results/phase2/bg_transfer_v1_train360/fits/MH_V1_RES__r4",
+   "updates": 1035,
+   "epochs": 45,
+   "stop": "PATIENCE",
+   "best_epoch": 44,
+   "weights_sha256": "6b03875ad9ee23b89ab49a4a7cfc834867c964e177fddd432e70a90de47e8fea",
+   "seeds": {
+    "model_initialization": 818396653157312828,
+    "synthetic_corruption": 8309681498898674689,
+    "batching": 1610024790432358788,
+    "monitor_set": 2469597201896369794
+   },
+   "n_optimizer": 360
+  }
+ ]
+}

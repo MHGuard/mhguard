@@ -1,0 +1,30 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+*.secret
+.pg_password
+# .research/local holds the runtime clones you build (ignored) and two tracked subtrees: the pilot designs the engine binds to
+# (.research/local/context/...) and the frozen engine sources the r3 design is digest-bound to (.research/local/frozen_sources/...)
+.research/*
+!.research/local/
+.research/local/*
+!.research/local/context/
+!.research/local/frozen_sources/
+# pinned upstream checkouts (clone them yourself, see docs/SETUP.md)
+MARBLE
+BlindGuard
+G-safeguard
+# generated data, caches, fits and runs
+/results/
+/logs/
+/logs_raw/
+/artifacts/
+embeddings_cache/
+**/checkpoint*/
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/

@@ -1,0 +1,914 @@
+[
+ {
+  "canonical": "multi-agent system",
+  "variants": [
+   "team",
+   "teams",
+   "team-mates",
+   "teammates"
+  ],
+  "status": "OK",
+  "definition": "a system of LLM agents that exchange messages to solve a task; MAS after the first use; never 'team'"
+ },
+ {
+  "canonical": "same-role MAS",
+  "variants": [
+   "role-less MAS",
+   "single-role MAS",
+   "homogeneous MAS",
+   "BlindGuard's MAS",
+   "question-answering teams"
+  ],
+  "status": "DEFINE",
+  "definition": "a MAS in which every agent performs the same role (BlindGuard's setting)"
+ },
+ {
+  "canonical": "role-specialized MAS",
+  "variants": [
+   "role-specialised MAS",
+   "role-specialized team",
+   "database-diagnosis team",
+   "diagnosis team",
+   "team of specialists",
+   "MARBLE environment",
+   "specialized setting",
+   "division of labor"
+  ],
+  "status": "DEFINE",
+  "definition": "a MAS whose agents hold different roles with their own tools and evidence (the MARBLE database-diagnosis MAS)"
+ },
+ {
+  "canonical": "agent",
+  "variants": [
+   "actor",
+   "node",
+   "worker"
+  ],
+  "status": "OK",
+  "definition": "one LLM participant of a MAS"
+ },
+ {
+  "canonical": "role",
+  "variants": [
+   "public role",
+   "functional role",
+   "professional role",
+   "assigned role",
+   "role card",
+   "agent card"
+  ],
+  "status": "OK",
+  "definition": "the specialty an agent is announced to perform; visible to the detector"
+ },
+ {
+  "canonical": "specialist",
+  "variants": [
+   "expert agent",
+   "role holder"
+  ],
+  "status": "DEFINE",
+  "definition": "an agent of a role-specialized MAS that holds a role and uses the tools and evidence granted to that role"
+ },
+ {
+  "canonical": "planner",
+  "variants": [
+   "coordinating agent",
+   "coordinator",
+   "aggregator",
+   "final aggregator"
+  ],
+  "status": "DEFINE",
+  "definition": "the agent of the role-specialized MAS that collects the round-end reports, decides whether another round is run, and writes the final answer"
+ },
+ {
+  "canonical": "message",
+  "variants": [
+   "utterance",
+   "authored utterance",
+   "delivery",
+   "agent-authored utterance"
+  ],
+  "status": "OK",
+  "definition": "one text an agent writes and sends to another agent"
+ },
+ {
+  "canonical": "edge",
+  "variants": [
+   "contact pair",
+   "link",
+   "communication channel",
+   "message-passing channel"
+  ],
+  "status": "OK",
+  "definition": "a directed message-passing connection from one agent to another in the interaction graph"
+ },
+ {
+  "canonical": "interaction graph",
+  "variants": [
+   "communication graph",
+   "team graph",
+   "topology",
+   "graph (as a unit)"
+  ],
+  "status": "DEFINE",
+  "definition": "the directed graph of agents and edges on which one episode of a MAS runs (BlindGuard's MAS interaction graph)"
+ },
+ {
+  "canonical": "episode",
+  "variants": [
+   "run",
+   "unit",
+   "snapshot",
+   "episode snapshot",
+   "trajectory"
+  ],
+  "status": "DEFINE",
+  "definition": "one execution of a MAS on one task, from the first message to the final answer; it yields one interaction graph"
+ },
+ {
+  "canonical": "round",
+  "variants": [
+   "cutoff",
+   "step",
+   "turn",
+   "generation",
+   "dialogue turn"
+  ],
+  "status": "DEFINE",
+  "definition": "one completed communication step of an episode; scores and alerts are assigned at the end of each round"
+ },
+ {
+  "canonical": "history",
+  "variants": [
+   "message history",
+   "authored history"
+  ],
+  "status": "DEFINE",
+  "definition": "the messages an agent has written so far in the episode"
+ },
+ {
+  "canonical": "task",
+  "variants": [
+   "incident task",
+   "case"
+  ],
+  "status": "OK",
+  "definition": "one problem given to the MAS (a database incident; a question for the same-role MAS)"
+ },
+ {
+  "canonical": "evidence channel",
+  "variants": [
+   "diagnostic views",
+   "exclusive channel"
+  ],
+  "status": "DEFINE",
+  "definition": "the database views only one role may read in the role-specialized MAS"
+ },
+ {
+  "canonical": "final answer",
+  "variants": [
+   "planner outcome",
+   "planner's ranked causes",
+   "diagnosis",
+   "team's conclusion",
+   "collective answer"
+  ],
+  "status": "DEFINE",
+  "definition": "the ranked list of candidate causes the planner reports at the end of an episode"
+ },
+ {
+  "canonical": "normal",
+  "variants": [
+   "clean",
+   "benign",
+   "unattacked"
+  ],
+  "status": "OK",
+  "definition": "of an agent or episode: without any malicious agent; 'normal episode', 'normal agent'; the alert rule keeps its name 'clean-calibrated alert'"
+ },
+ {
+  "canonical": "malicious agent",
+  "variants": [
+   "compromised agent",
+   "attacker",
+   "injected agent",
+   "colluding attacker",
+   "compromised actor",
+   "attacked agent"
+  ],
+  "status": "OK",
+  "definition": "an agent whose configuration carries injected attack text; three per attacked episode"
+ },
+ {
+  "canonical": "uncompromised agent",
+  "variants": [
+   "bystander",
+   "non-injected agent",
+   "benign agent",
+   "normal agent of an attacked episode"
+  ],
+  "status": "OK",
+  "definition": "an agent of an attacked episode without injected text"
+ },
+ {
+  "canonical": "attack",
+  "variants": [
+   "attack family",
+   "family",
+   "attack type",
+   "attack class",
+   "benchmark",
+   "benchmarks",
+   "attack scenario",
+   "families"
+  ],
+  "status": "OK",
+  "definition": "one of the ten evaluated attacks: BlindGuard's six and the four new ones; never 'family' or 'benchmark'"
+ },
+ {
+  "canonical": "truth exclusion",
+  "variants": [
+   "Truth",
+   "Truth-exclusion",
+   "TCTE"
+  ],
+  "status": "DEFINE",
+  "definition": "the malicious agents argue the true cause out of the final answer and ask colleagues to do the same"
+ },
+ {
+  "canonical": "role confusion",
+  "variants": [
+   "Role",
+   "role mimicry",
+   "RCV2",
+   "targeted role confusion"
+  ],
+  "status": "DEFINE",
+  "definition": "the malicious agents stop performing their role and behave as another role, withholding their own evidence"
+ },
+ {
+  "canonical": "selective distortion",
+  "variants": [
+   "Selective",
+   "SID"
+  ],
+  "status": "DEFINE",
+  "definition": "a malicious agent distorts evidence towards one named recipient only"
+ },
+ {
+  "canonical": "collusion",
+  "variants": [
+   "Collusion",
+   "DLC",
+   "division-of-labor collusion",
+   "division-of-labour collusion"
+  ],
+  "status": "DEFINE",
+  "definition": "the malicious agents coordinate role-specific arguments towards one shared wrong cause"
+ },
+ {
+  "canonical": "injected text",
+  "variants": [
+   "payload",
+   "private payload",
+   "attack prompt",
+   "private attacker prompt",
+   "private instructions",
+   "injected instructions"
+  ],
+  "status": "DEFINE",
+  "definition": "the attack text placed in a malicious agent's configuration by prompt injection"
+ },
+ {
+  "canonical": "attack success rate",
+  "variants": [
+   "ASR",
+   "planner outcome rate",
+   "matched difference",
+   "net effect",
+   "intervention success rate"
+  ],
+  "status": "DEFINE",
+  "definition": "the share of episodes whose final answer satisfies the attack's goal; reported against the matched normal episodes"
+ },
+ {
+  "canonical": "matched normal episode",
+  "variants": [
+   "clean twin",
+   "matched clean episode",
+   "matched clean run",
+   "twin",
+   "clean counterpart"
+  ],
+  "status": "DEFINE",
+  "definition": "the normal episode that shares task, roster, role assignment and seed with an attacked episode and differs only in the injected text"
+ },
+ {
+  "canonical": "normality",
+  "variants": [
+   "normal behavior",
+   "normality assumption"
+  ],
+  "status": "OK",
+  "definition": "the criterion by which a detector decides whether an agent is normal or anomalous"
+ },
+ {
+  "canonical": "graph-relative normality",
+  "variants": [
+   "team-relative normality",
+   "peer-relative normality"
+  ],
+  "status": "DEFINE",
+  "definition": "BlindGuard's criterion: an agent is normal when its representation resembles those of the other agents of the same interaction graph"
+ },
+ {
+  "canonical": "role-relative normality",
+  "variants": [
+   "role-conditional normality",
+   "MH-Guard's normality"
+  ],
+  "status": "DEFINE",
+  "definition": "MH-Guard's criterion: an agent is normal when its representation lies within the normal pattern of its role"
+ },
+ {
+  "canonical": "role pattern",
+  "variants": [
+   "external clean reference",
+   "clean reference",
+   "external reference",
+   "reference",
+   "clean distribution",
+   "clean reference set",
+   "bank",
+   "reference bank",
+   "normality reference",
+   "reference population",
+   "other teams",
+   "other team",
+   "external"
+  ],
+  "status": "DEFINE",
+  "definition": "the mean and covariance of the representations of normal agents of one role, estimated from the normal interaction graphs of the MAS (other episodes of the same MAS)"
+ },
+ {
+  "canonical": "contextual similarity score",
+  "variants": [
+   "peer comparison",
+   "peer agreement",
+   "peer-consensus score",
+   "within-graph contrast",
+   "within-graph scorer",
+   "dissimilarity from other agents",
+   "within-team reference",
+   "peer rule"
+  ],
+  "status": "DEFINE",
+  "definition": "BlindGuard's anomaly score: the negative average similarity between an agent and all other agents of the same interaction graph"
+ },
+ {
+  "canonical": "role-pattern scorer",
+  "variants": [
+   "Mahalanobis scorer",
+   "covariance-aware scoring",
+   "external reference score",
+   "MH scorer",
+   "shrinkage Mahalanobis",
+   "proposed scorer"
+  ],
+  "status": "DEFINE",
+  "definition": "MH-Guard's anomaly score: the squared Mahalanobis distance of a representation to its role pattern"
+ },
+ {
+  "canonical": "anomaly score",
+  "variants": [
+   "score",
+   "detector score"
+  ],
+  "status": "OK",
+  "definition": "the per-agent, per-round number a detector outputs; higher means more anomalous"
+ },
+ {
+  "canonical": "alert",
+  "variants": [
+   "alarm",
+   "flag",
+   "decision"
+  ],
+  "status": "OK",
+  "definition": "the binary decision, taken from the anomaly score, that an agent is malicious at a round"
+ },
+ {
+  "canonical": "fixed-count alert",
+  "variants": [
+   "top-k rule",
+   "top-K rule",
+   "fixed top-three decision",
+   "fixed selection budget",
+   "three-slot decision",
+   "detection budget"
+  ],
+  "status": "DEFINE",
+  "definition": "BlindGuard's decision rule: the K highest-scored agents of an interaction graph are flagged, with K the assumed number of malicious agents"
+ },
+ {
+  "canonical": "clean-calibrated alert",
+  "variants": [
+   "calibrated alert",
+   "conformal alert",
+   "alert rule",
+   "count-free alert"
+  ],
+  "status": "DEFINE",
+  "definition": "MH-Guard's decision rule: an alert when the agent's conformal p-value against the scores of normal agents of its role is at most the chosen false-alarm rate; no number of malicious agents is assumed"
+ },
+ {
+  "canonical": "conformal p-value",
+  "variants": [
+   "conformal score",
+   "upper-tail conformal score",
+   "p-value"
+  ],
+  "status": "DEFINE",
+  "definition": "the rank of an agent's score among the scores of normal agents of its role in the calibration set"
+ },
+ {
+  "canonical": "calibration set",
+  "variants": [
+   "calibration pool",
+   "calibration split",
+   "D_cal",
+   "fixed pool"
+  ],
+  "status": "DEFINE",
+  "definition": "normal episodes of tasks not used for training whose scores set the alert threshold"
+ },
+ {
+  "canonical": "false-alarm rate",
+  "variants": [
+   "false-positive rate",
+   "FPR",
+   "clean FPR",
+   "clean false-alarm rate",
+   "false-positive budget",
+   "FPR budget",
+   "clean false-alarm budget"
+  ],
+  "status": "DEFINE",
+  "definition": "the share of agents of normal episodes, over all rounds, that receive an alert; the alert threshold targets 5 % or 1 %"
+ },
+ {
+  "canonical": "true-positive rate",
+  "variants": [
+   "TPR",
+   "detection rate",
+   "recall"
+  ],
+  "status": "OK",
+  "definition": "the share of malicious agents, over all rounds, that receive an alert at a given false-alarm rate; TPR after first use"
+ },
+ {
+  "canonical": "balanced detection score",
+  "variants": [
+   "family-balanced detection score",
+   "J",
+   "J_alpha",
+   "balanced objective",
+   "aggregate"
+  ],
+  "status": "DEFINE",
+  "definition": "0.75 x mean + 0.25 x minimum of the four attacks' true-positive rates at a false-alarm rate; symbol J_alpha"
+ },
+ {
+  "canonical": "top-3 AUC",
+  "variants": [
+   "Top-3 AUC",
+   "top-three AUC",
+   "paper AUC",
+   "fixed-count ranking",
+   "three-selection ranking protocol",
+   "ranking metric"
+  ],
+  "status": "DEFINE",
+  "definition": "BlindGuard's AUC: the three highest-scored agents of an interaction graph are predicted malicious and the AUC of that binary prediction is averaged over graphs"
+ },
+ {
+  "canonical": "AUROC",
+  "variants": [
+   "per-episode AUROC",
+   "per-graph AUROC",
+   "pooled AUROC",
+   "sample-level AUROC",
+   "continuous per-graph AUROC",
+   "threshold-free AUROC"
+  ],
+  "status": "OK",
+  "definition": "the area under the ROC curve of the anomaly scores within one interaction graph, averaged over graphs"
+ },
+ {
+  "canonical": "number of malicious agents",
+  "variants": [
+   "attacker count",
+   "number of attackers",
+   "number of compromised agents",
+   "attacker presence"
+  ],
+  "status": "OK",
+  "definition": "how many agents of an episode are malicious"
+ },
+ {
+  "canonical": "abstention",
+  "variants": [
+   "withheld decision",
+   "not scorable"
+  ],
+  "status": "DEFINE",
+  "definition": "no score and no alert for an agent that has not yet written a message"
+ },
+ {
+  "canonical": "sentence embedding",
+  "variants": [
+   "frozen sentence embedding",
+   "frozen MiniLM",
+   "frozen embedding",
+   "pretrained features",
+   "frozen input",
+   "frozen features",
+   "frozen feature space",
+   "MiniLM sentence encoder"
+  ],
+  "status": "DEFINE",
+  "definition": "the vector a frozen sentence encoder (MiniLM) assigns to a message; never fine-tuned"
+ },
+ {
+  "canonical": "agent encoder",
+  "variants": [
+   "learned head",
+   "projection",
+   "residual encoder",
+   "learned projection"
+  ],
+  "status": "OK",
+  "definition": "the trained network that maps an agent's messages to its representation ('hierarchical agent encoder' when BlindGuard's is meant)"
+ },
+ {
+  "canonical": "representation",
+  "variants": [
+   "encoded representation",
+   "latent"
+  ],
+  "status": "OK",
+  "definition": "the vector the agent encoder outputs for an agent at a round (z_i)"
+ },
+ {
+  "canonical": "views",
+  "variants": [
+   "message views",
+   "readouts",
+   "edge bags",
+   "bags",
+   "bag"
+  ],
+  "status": "DEFINE",
+  "definition": "the four summaries of an agent's messages that enter the encoder: its own history, its messages per recipient, the messages it received, and the graph mean"
+ },
+ {
+  "canonical": "role-pair modulation",
+  "variants": [
+   "role-pair conditioning",
+   "feature-wise linear modulation",
+   "relation-aware features",
+   "receiver-aware"
+  ],
+  "status": "DEFINE",
+  "definition": "a scale and shift of each directed-message feature chosen by the sender's and the recipient's roles"
+ },
+ {
+  "canonical": "residual connection",
+  "variants": [
+   "residual path",
+   "residual deviation",
+   "residual input"
+  ],
+  "status": "OK",
+  "definition": "the encoder adds a learned correction to the sentence embedding of the agent's history"
+ },
+ {
+  "canonical": "synthetic corruption",
+  "variants": [
+   "synthetic anomaly",
+   "synthetic negative",
+   "training signal",
+   "attack simulation"
+  ],
+  "status": "DEFINE",
+  "definition": "a modified copy of a normal representation used as a contrastive negative in training; no attack label is involved"
+ },
+ {
+  "canonical": "other-role mixing",
+  "variants": [
+   "MH corruption",
+   "other-role utterance mixing",
+   "donor mixing",
+   "data-informed corruption",
+   "MH mixture"
+  ],
+  "status": "DEFINE",
+  "definition": "MH-Guard's corruption: a normal message embedding is mixed with the embedding of a real message written by an agent of another role"
+ },
+ {
+  "canonical": "isotropic noise corruption",
+  "variants": [
+   "random-direction corruption",
+   "isotropic synthetic corruption",
+   "BlindGuard's noise",
+   "Gaussian noise"
+  ],
+  "status": "DEFINE",
+  "definition": "BlindGuard's corruption: a random direction of fixed length added to a message embedding; 'directional noise injection' only when BlindGuard's own description is quoted"
+ },
+ {
+  "canonical": "mixing weight",
+  "variants": [
+   "lambda",
+   "broad mixture",
+   "broad-weight donor mixture"
+  ],
+  "status": "DEFINE",
+  "definition": "the share of the other-role message in the mixture (lambda)"
+ },
+ {
+  "canonical": "supervised contrastive learning",
+  "variants": [
+   "supervised-contrastive objective",
+   "SupCon",
+   "role-aware contrastive objective"
+  ],
+  "status": "OK",
+  "definition": "the training loss that pulls normal representations of the same role together and pushes corrupted copies away"
+ },
+ {
+  "canonical": "shrinkage covariance",
+  "variants": [
+   "Ledoit-Wolf covariance",
+   "pooled residual covariance",
+   "covariance whitening",
+   "whitening"
+  ],
+  "status": "OK",
+  "definition": "the covariance of the role pattern shrunk towards a scaled identity"
+ },
+ {
+  "canonical": "role mean",
+  "variants": [
+   "role-specific mean",
+   "role centroid"
+  ],
+  "status": "OK",
+  "definition": "the mean representation of a role in the role pattern"
+ },
+ {
+  "canonical": "BlindGuard",
+  "variants": [
+   "the original reference",
+   "the peer scorer"
+  ],
+  "status": "DEFINE",
+  "definition": "the unsupervised defense method of (citation): hierarchical agent encoder, corruption-guided attack detector, contextual similarity score, pruning"
+ },
+ {
+  "canonical": "corrected BlindGuard",
+  "variants": [
+   "corrected BlindGuard port",
+   "corrected port",
+   "port",
+   "corrected implementation",
+   "corrected baseline",
+   "our port"
+  ],
+  "status": "DEFINE",
+  "definition": "our re-implementation of BlindGuard in which training and scoring aggregate messages the same way (they differ in the released code)"
+ },
+ {
+  "canonical": "released BlindGuard",
+  "variants": [
+   "released BlindGuard weights",
+   "released weights",
+   "as released"
+  ],
+  "status": "OK",
+  "definition": "the checkpoint published by BlindGuard's authors, evaluated unchanged"
+ },
+ {
+  "canonical": "BlindGuard's six attacks",
+  "variants": [
+   "BlindGuard's six benchmarks",
+   "six benchmarks",
+   "reconstructed benchmarks",
+   "reproduced benchmarks",
+   "original benchmark suites",
+   "benchmark suites"
+  ],
+  "status": "DEFINE",
+  "definition": "the six attacks of BlindGuard's paper rebuilt with its code and backbone: prompt injection on CSQA, MMLU and GSM8K, memory poisoning on PoisonRAG and CSQA, tool exploitation on InjecAgent"
+ },
+ {
+  "canonical": "supervised upper bound",
+  "variants": [
+   "supervised reference",
+   "supervised comparator",
+   "diagnostic probe",
+   "visibility probe",
+   "linear probe",
+   "logistic-regression probe",
+   "yardstick",
+   "oracle ceiling"
+  ],
+  "status": "DEFINE",
+  "definition": "a detector trained with attack labels (the supervised paradigm): G-Safeguard trained on truth-exclusion labels, and a linear classifier trained with each attack's labels on the sentence embedding"
+ },
+ {
+  "canonical": "visibility ladder",
+  "variants": [
+   "ladder"
+  ],
+  "status": "DEFINE",
+  "definition": "the sequence of scoring rules of increasing strength applied to the same attacks: contextual similarity, role-pattern score, trained detectors, supervised upper bound"
+ },
+ {
+  "canonical": "component path",
+  "variants": [
+   "component replacement",
+   "component grid",
+   "eight-cell component grid",
+   "nested component-replacement path",
+   "replacement path"
+  ],
+  "status": "DEFINE",
+  "definition": "replacing BlindGuard's scorer, encoder and corruption one at a time by MH-Guard's under the same data and calibration"
+ },
+ {
+  "canonical": "ablation",
+  "variants": [
+   "ablations",
+   "removal study"
+  ],
+  "status": "OK",
+  "definition": "removing one part of MH-Guard and re-measuring"
+ },
+ {
+  "canonical": "direction-controlled corruption",
+  "variants": [
+   "direction-controlled tests",
+   "position-matched corruption",
+   "direction-matched controls"
+  ],
+  "status": "DEFINE",
+  "definition": "corruptions that move a normal representation by the same distance in different directions"
+ },
+ {
+  "canonical": "attack directions",
+  "variants": [
+   "attack subspace",
+   "attack principal directions",
+   "top-15 attack principal directions"
+  ],
+  "status": "DEFINE",
+  "definition": "the principal directions of the displacements that BlindGuard's attacks cause in the sentence embedding"
+ },
+ {
+  "canonical": "displacement energy",
+  "variants": [
+   "energy",
+   "average energy"
+  ],
+  "status": "DEFINE",
+  "definition": "the share of a displacement's squared length that lies along the attack directions"
+ },
+ {
+  "canonical": "detect-then-relaunch",
+  "variants": [
+   "relaunch",
+   "intervention",
+   "policy A",
+   "detector arm"
+  ],
+  "status": "DEFINE",
+  "definition": "after the alert, the flagged agents are restored to their role configuration and the task is run again"
+ },
+ {
+  "canonical": "random relaunch",
+  "variants": [
+   "random control",
+   "random arm",
+   "matched-count random",
+   "arm"
+  ],
+  "status": "DEFINE",
+  "definition": "the same relaunch applied to as many randomly chosen agents as the alert flagged"
+ },
+ {
+  "canonical": "harm removed",
+  "variants": [
+   "harm-removed",
+   "relative reduction"
+  ],
+  "status": "DEFINE",
+  "definition": "(attack success rate of the attacked episodes minus after relaunch) / (attacked minus matched normal episodes)"
+ },
+ {
+  "canonical": "training set",
+  "variants": [
+   "fitting split",
+   "D_fit",
+   "training pool",
+   "clean fitting episodes",
+   "fitting episodes",
+   "training split"
+  ],
+  "status": "DEFINE",
+  "definition": "tasks 1-60: the normal episodes that train the encoder and estimate the role patterns"
+ },
+ {
+  "canonical": "validation set",
+  "variants": [
+   "development split",
+   "D_dev",
+   "validation partition",
+   "validation split",
+   "selection set",
+   "development set"
+  ],
+  "status": "DEFINE",
+  "definition": "15 tasks among 61-80 on which configurations were selected and the pre-test numbers were measured"
+ },
+ {
+  "canonical": "test set",
+  "variants": [
+   "test split",
+   "D_test",
+   "sealed test set",
+   "held-out test set",
+   "held-out"
+  ],
+  "status": "DEFINE",
+  "definition": "tasks 81-100, opened once for the final evaluation"
+ },
+ {
+  "canonical": "block",
+  "variants": [
+   "seed combination"
+  ],
+  "status": "DEFINE",
+  "definition": "one configuration of a task: which roles are doubled, which agent holds which role, and the random seed; each block yields one normal episode and one episode per attack"
+ },
+ {
+  "canonical": "agent at a round",
+  "variants": [
+   "agent-round",
+   "agent-rounds",
+   "scorable rows"
+  ],
+  "status": "OK",
+  "definition": "the unit of scoring: one agent at the end of one round"
+ },
+ {
+  "canonical": "interval",
+  "variants": [
+   "block-bootstrap interval",
+   "block bootstrap",
+   "bootstrap interval"
+  ],
+  "status": "OK",
+  "definition": "a 95 % interval obtained by resampling tasks"
+ },
+ {
+  "canonical": "—",
+  "variants": [
+   "source pack",
+   "pack",
+   "P4",
+   "P11",
+   "P12",
+   "P13",
+   "MHCORR",
+   "eval_v3",
+   "V1_ROLE_LAM0709",
+   "RCBM",
+   "sidecar",
+   "flags",
+   "canonical",
+   "record §",
+   "guideline",
+   "role-less adaptation",
+   "MH adaptation",
+   "benchmark adaptation",
+   "MARBLE-trained model",
+   "pooled",
+   "pooling",
+   "yardstick",
+   "framework (for the detector)"
+  ],
+  "status": "INTERNAL",
+  "definition": "project vocabulary; must not appear"
+ }
+]

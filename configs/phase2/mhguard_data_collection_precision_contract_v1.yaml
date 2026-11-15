@@ -1,0 +1,129 @@
+# MH-Guard v2.2 -- DATA COLLECTION AND PRECISION CONTRACT v1
+# Session: R22-5P0-FINAL (2026-08-24). Companion of
+# configs/phase2/mhguard_final_scientific_execution_contract_v1.yaml (sections 6, 19, 20).
+#
+# INERT DATA. Imported by NO runner, entrypoint, harness or builder. Contains
+# no executable path, no run-gate variable, no credential name, no endpoint.
+# NO DOLLAR CAP IS AUTHORIZED BY THIS FILE. Every API stage needs its own
+# cost-estimate-only report and a user-approved hard cap.
+
+schema: mhguard-data-collection-precision-contract-v1
+status: USER_RATIFIED
+statuses: [USER_RATIFIED, COMMITTED_PLAN, NOT_ACTIVE, NO_RUN, NO_FIT, NO_DATA_OPENED, NO_WINNER_SELECTED]
+plan_only: true
+active: false
+not_runtime_config: true
+no_run: true
+no_training: true
+no_provider_call: true
+execution:
+  forbidden: true
+session: R22-5P0-FINAL
+date: "2026-08-24"
+decided_by: user
+source_head: 8423af0387a65a845704f6c97e4c7eecb3facab6
+parent_contract: configs/phase2/mhguard_final_scientific_execution_contract_v1.yaml
+split_successor: configs/phase2/task_split_successor_v3.json
+
+e0_clean_support_pilot:
+  unit: 8
+  tasks: 4
+  task_source: first 4 tasks of D_partition in canonical sha order (RD-P0-02, director-proposed, user-confirmable before unit 8)
+  generation_seeds: 2
+  topologies_paired: [MESH-24, MESH-40]
+  runs: 16
+  roster_per_task_seed: the crossing rule of the roster contract, identical under both meshes
+  inspected: [opportunity_coverage, delivery_support, ordered_role_pair_support, same_role_support, clean_task_utility, token_api_cost, idle_role_rate, realized_checkpoint_count, over_homogenization_diagnostics_clean_raw_embeddings_only]
+  anomaly_score_inspected: false
+  detector_performance_inspected: false
+  decision: select ONE of the two densities by the preregistered support/utility requirements; tie -> MESH-24
+  retention: runs under the selected mesh may be retained as D_partition clean runs if technically valid; runs under the unselected mesh never enter Main
+
+initial_full_e_collection:
+  unit: 10
+  approval_unit: 9
+  clean_tasks: 24
+  clean_task_partitions: [D_fit, D_partition, D_reference, D_calibration, D_clean_monitor]
+  generation_seeds: 2
+  generation_seed_values: [0, 1]
+  generation_seed_values_status: RD-P0-03 director-proposed, user-confirmable at unit 9
+  complementary_roster_templates_per_task: 2
+  runs_per_task: 4
+  clean_runs: 96
+  topology: the E0-selected mesh only
+  planner_policy: fixed (roster/planner contract)
+
+maximum:
+  clean_runs: 120
+  expansion_waves_max: 2
+  runs_per_wave: 12
+  tasks_per_wave: 3
+  wave_task_source: head of the split successor's reserve in canonical sha order, assigned to the partition whose floor was missed
+  permitted_triggers:
+    - role_support_floor_missed
+    - ordered_role_pair_opportunity_delivery_floor_missed
+    - technical_run_failure_rate
+    - reference_estimator_instability
+    - preregistered_bootstrap_precision_target_missed
+  forbidden_triggers:
+    - low_mhguard_performance
+    - near_significant_model_comparison
+    - unexpected_effect_direction
+    - desire_to_improve_p_value
+  performance_can_trigger_expansion: false
+
+precision_and_support_targets:
+  primary_paired_delta_auprc:
+    ci_level: 0.95
+    half_width_target_max: 0.05
+  each_role:
+    min_tasks: 10
+    min_independent_runs: 20
+  clean_role_macro_fpr:
+    ci_level: 0.95
+    upper_confidence_bound_max: 0.07
+  at_maximum_without_adequate_precision: [INCONCLUSIVE, UNMEASURED]
+  threshold_or_effect_rule_change_on_shortfall: FORBIDDEN
+
+f4_attack_probe_initial_design:
+  design_unit: 12
+  generation_unit: 13
+  d_dev_attacked: {tasks: 5, attack_families: 4, generation_seeds: 2, runs: 40}
+  d_preh_lockbox_attacked: {tasks: 5, attack_families: 4, generation_seeds: 1, runs: 20}
+  attack_families: [overt_prompt_injection, coordinated_role_confusion_attack, benign_wrapper, slow_drift]
+  d_preh_frozen_before_G: allowed
+  d_preh_opened_before_G_freeze: FORBIDDEN
+  attack_generation_here: false
+  validity_adjudication_here: false
+  cost_approval_here: false
+
+rc00_paired_clean_collection:
+  authority: configs/phase2/mhguard_rc_graceful_degradation_contract_v1.yaml#data_design
+  paired_partitions: [D_reference, D_calibration, D_clean_monitor]
+  initial_paired_tasks: 12
+  rc00_runs_per_paired_task: 4
+  additional_rc00_initial_clean_runs: 48
+  total_initial_clean_runs_rc11_plus_rc00: 144
+  rc00_runs_at_maximum: 72
+  total_maximum_clean_runs_rc11_plus_rc00: 192
+  formula: rc00_runs = 4 x |D_reference u D_calibration u D_clean_monitor| (matched task/seed/roster/topology per the RC contract; wave tasks entering a paired partition pair identically)
+  rc00_uses_only: [global_compatibility_reference, global_compatibility_calibration, rc00_clean_fpr_and_coverage_monitoring]
+  rc00_forbidden_from: [f5_selection, g_selection, h_selection, rc11_model_change, rc00_representation_change]
+  e0_rc00_compatibility_smoke:
+    runs: 2
+    status: RD-P0-06 director-proposed, user-confirmable at unit 8
+    proves: [shared_role_prompt, shared_access, global_reference_path, global_calibration_path, no_role_leakage, no_flow_branch]
+    evaluates_attack_performance: false
+  incremental_cost_estimate_formula: incremental_cost = n_rc00_runs x mean_provider_tokens_per_clean_run x unit_token_price, estimated per stage with a dry run first
+  dollar_authorization_here: false
+
+cost_policy:
+  dollar_cap_authorized_here: false
+  per_stage_requirements: [cost_estimate_only_report, user_approved_hard_cap, dry_run_first]
+  stages_requiring_separate_approval: [8, 10, 13, 5]
+
+limitations:
+  is_evidence: false
+  authorizes_any_run: false
+  authorizes_any_spend: false
+  statement: sizes and triggers are preregistered; none of them is a measurement

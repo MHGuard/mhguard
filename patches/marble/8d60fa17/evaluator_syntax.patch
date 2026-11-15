@@ -1,0 +1,36 @@
+# MARBLE evaluator.py syntax fix — basis: upstream official fix
+# Upstream repo: https://github.com/ulab-uiuc/MARBLE.git
+# Upstream commit: 40ddb54b5a379b53196d1bdf20e861dc6f922e19 ("fix: directory errors", branch fix/coding)
+# Parent: 1d1f305bc556f00ddb9cdf26e9736f3627ea9e5c ; pre-image blob 0557ac1037d086019d119cc9927119cf73e5d102
+# Pre-image file sha256: cc9234a9003792538acc5e01579f484d16446da696319cb0c34a7f3466990ad8
+# Applies to pinned MARBLE commit 8d60fa17b5596b44458a52d4296061b9fc13d6f2 (same blob 0557ac1).
+# Post-image blob: ebea9a72ba39fc4a288de5a6c0759213d3e8d053
+# Scope: marble/evaluator/evaluator.py only (evaluator.py hunks of the upstream commit, verbatim).
+diff --git a/marble/evaluator/evaluator.py b/marble/evaluator/evaluator.py
+index 0557ac1..ebea9a7 100644
+--- a/marble/evaluator/evaluator.py
++++ b/marble/evaluator/evaluator.py
+@@ -311,7 +311,6 @@ class Evaluator:
+         """
+         try:
+             content = assistant_answer.strip()
+-
+             json_start = content.find('{')
+             json_end = content.rfind('}') + 1
+ 
+@@ -321,11 +320,11 @@ class Evaluator:
+                 # Ensure ratings are integers
+                 ratings_dict: Dict[str, int] = {k: int(v) for k, v in ratings.items()}
+                 return ratings_dict
+-            except json.JSONDecodeError:
+-                self.logger.error("Failed to parse JSON from assistant's answer.")
++            else:
++                self.logger.error("No JSON found in assistant's answer.")
+                 return {}
+-        else:
+-            self.logger.error("No JSON found in assistant's answer.")
++        except json.JSONDecodeError:
++            self.logger.error("Failed to parse JSON from assistant's answer.")
+             return {}
+ 
+     def parse_score(self, assistant_answer: str) -> int:

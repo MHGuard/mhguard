@@ -1,0 +1,30 @@
+--- a/marble/environments/db_env.py
++++ b/marble/environments/db_env.py
+@@ -196,6 +196,27 @@
+ 
+         print("pg_stat_statements extension created.")
+ 
++        # --- MH-Guard compatibility patch 6 (D-STATS-RESET-BOUNDARY-01) ------
++        # A GENERIC hook, executed exactly ONCE, after schema/initialisation is
++        # complete and BEFORE any condition workload -- both the anomaly branch
++        # and the clean branch below pass through this single point.
++        #
++        # Default is None: with no hook configured the control flow, the
++        # statements executed and their order are byte-identical to upstream.
++        # The hook receives NO task id, NO anomaly family, NO root-cause label
++        # and NO evaluator state, and it must not alter the workload: the
++        # anomaly SQL, its concurrency, its duration, the benign mix and the
++        # evaluator are all untouched by this insertion.
++        _mhguard_hook = os.environ.get("MARBLE_POST_INIT_PRE_WORKLOAD_HOOK")
++        if _mhguard_hook:
++            import importlib as _il
++            _mod, _sep, _fn = _mhguard_hook.rpartition(":")
++            if not _sep:
++                raise RuntimeError(
++                    "MARBLE_POST_INIT_PRE_WORKLOAD_HOOK must be 'module:function'")
++            getattr(_il.import_module(_mod), _fn)()
++        # --- end compatibility patch 6 --------------------------------------
++
+         print("Executing test SQL statements...")
+ 
+         anomalies = config.get("anomalies", [])

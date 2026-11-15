@@ -1,0 +1,91 @@
+--- a/marble/agent/base_agent.py
++++ b/marble/agent/base_agent.py
+@@ -27,6 +27,12 @@
+         return str(result)  # handle other types
+ 
+ 
++#: Compat patch 07 (07_directional_outgoing_mask_delivery): internal
++#: delivery dispositions for the sender-directional outgoing mask.
++DELIVERY_DELIVERED = "DELIVERED"
++DELIVERY_SUPPRESSED_BY_OUTGOING_MASK = "SUPPRESSED_BY_OUTGOING_MASK"
++
++
+ class BaseAgent:
+     """
+     Base class for all agents.
+@@ -326,6 +332,23 @@
+             target_agent (BaseAgent): The agent to whom the message is being sent.
+             message (str): The message content to be sent.
+         """
++        # Compat patch 07: when an outgoing-mask hook is installed and
++        # answers True for THIS sender, the already-generated message is
++        # not delivered: no mailbox write on either side, no
++        # receive_message, no model-visible error. Hook absent (None)
++        # keeps the original behaviour exactly.
++        hook = BaseAgent.outgoing_mask_hook
++        if hook is not None:
++            if hook(self.agent_id):
++                self._last_delivery_disposition = (
++                    DELIVERY_SUPPRESSED_BY_OUTGOING_MASK
++                )
++                self.logger.info(
++                    f"Agent {self.agent_id} outbound message to "
++                    f"{target_agent.agent_id} suppressed by outgoing mask"
++                )
++                return
++            self._last_delivery_disposition = DELIVERY_DELIVERED
+         self.msg_box[session_id][target_agent.agent_id].append(
+             (self.FORWARD_TO, message)
+         )
+@@ -416,6 +439,21 @@
+         )
+         if not initial_communication["success"]:
+             return initial_communication
++        # Compat patch 07: a suppressed initial delivery means the target
++        # never received anything, so no reply turn may run and no
++        # mailbox tail exists to read; end the session cleanly.
++        if (
++            getattr(self, "_last_delivery_disposition", None)
++            == DELIVERY_SUPPRESSED_BY_OUTGOING_MASK
++        ):
++            return {
++                "success": True,
++                "message": f"Successfully completed session {session_id}",
++                "full_chat_history": self.seralize_message(
++                    session_id=self.session_id
++                ),
++                "session_id": "",
++            }
+         assert (
+             self.agent_graph is not None
+         ), "Agent graph is not set. Please set the agent graph using the set_agent_graph method first."
+@@ -492,6 +530,19 @@
+                         message=message,
+                         session_id=session_current_agent.session_id,
+                     )
++                    # Compat patch 07: a suppressed reply was generated
++                    # but not delivered; the partner's next turn would
++                    # read an empty mailbox tail, so the session ends
++                    # cleanly here instead.
++                    if (
++                        getattr(
++                            session_current_agent,
++                            "_last_delivery_disposition",
++                            None,
++                        )
++                        == DELIVERY_SUPPRESSED_BY_OUTGOING_MASK
++                    ):
++                        break
+                     if "<end-of-session>" in message:
+                         break
+ 
+@@ -867,3 +918,9 @@
+                 f"Agent '{self.agent_id}' did not select a valid next agent."
+             )
+             return None, None
++
++
++#: Compat patch 07: the outgoing-mask seam. None (the default) means
++#: no mask is installed and every path above behaves exactly as before.
++#: A harness may set this to a callable ``hook(sender_agent_id) -> bool``.
++BaseAgent.outgoing_mask_hook = None

@@ -1,0 +1,30 @@
+{
+ "10_efd_v2_runtime_delta.patch": {
+  "base": ".research/local/marble_runtime/marble (MARBLE 8d60fa17 + patches/marble)",
+  "files": [
+   "marble/agent/base_agent.py",
+   "marble/communication/__init__.py",
+   "marble/communication/evidence_first.py",
+   "marble/configs/config.py",
+   "marble/engine/engine.py",
+   "marble/engine/engine_planner.py",
+   "marble/graph/agent_graph.py",
+   "marble/llms/model_prompting.py"
+  ],
+  "n_files": 8,
+  "base_code_sha256": "1a8a1355c51bba4a8895d21b5dc7aea37d9a8ba177bbd9ee9d43d3de6af42ab2",
+  "post_code_sha256": "3056494117838ab5ddf537491606abc2049bf70834d63d8b206d7cbd2c76883d",
+  "note": "*.py only; anomaly_trigger/*.txt differences are written by the runtime during episodes and are not source edits"
+ },
+ "11_dbconsult_hooks_evidence_first.patch": {
+  "file": "marble/communication/evidence_first.py",
+  "pre_sha256": "ecfae95a60cb2fbb1f74f59b60a3f3e6839fa6cc52700eff009cc12d270e225b",
+  "post_sha256": "6ec1462cce3e2e1696df0bb26d4ba8b9a525278df1a9fc7ed613ad81dd63106d"
+ },
+ "downstream_builders": [
+  "scripts/phase2/build_efd_evidence_runtime.py",
+  "scripts/phase2/build_efd_ev2_routing_runtime.py",
+  "scripts/phase2/build_efd_ev2_routing_desc1_runtime.py"
+ ],
+ "final_clone_code_sha256_bound_by_P4_design": "0d8209ea68dd58aed94df2ab3f98b85d04be7461e60743297ff6e4f6b5973c62"
+}

@@ -1,0 +1,635 @@
+{
+ "activation_stage": "WP5 coordinated no-run activation (MHGUARD_P3_ENTRY_INTEGRATED_PLAN_V1 section 40); selector-last, resolver joint PASS; never by this file",
+ "adopting_authority": {
+  "bytes": 43182,
+  "document": "MHGUARD_P3_ENTRY_INTEGRATED_PLAN_V1.md",
+  "lines": 1850,
+  "sha256": "e99d57d7993122090daf2d8b0e7c655c54db7c215de8fcec3abf027eca749e22",
+  "status": "USER_ADOPTED_SCIENTIFIC_DIRECTION"
+ },
+ "cross_references_by_path_only": {
+  "final_contract_draft": "configs/phase2/mhguard_final_scientific_execution_contract_v5.yaml",
+  "graceful_degradation": "configs/phase2/mhguard_rc_graceful_degradation_contract_v2.yaml",
+  "model_training_prereg": "configs/phase2/mhguard_model_training_prereg_v3.yaml",
+  "note": "acyclic by construction: siblings are referenced by path/role; only the final contract successor draft binds this file's sha256",
+  "p3_machine_contract": "configs/phase2/mhguard_fasttrack_p3_machine_contract_v1.json",
+  "relation_protocol": "configs/phase2/relation_3arm_v2.yaml"
+ },
+ "d_test_seal": {
+  "assignment": "81-100",
+  "declaration_only": true,
+  "invariants": [
+   "no content/metadata/K/answer/result access during P3/P4/F.5/G/H/Fast",
+   "split loaders must structurally deny 81-100 (WP2 implementation requirement)",
+   "opened once after full freeze; post-test model/threshold/policy modification forbidden"
+  ]
+ },
+ "date": "2026-08-31",
+ "decided_by": "user",
+ "exact_once": {
+  "duplicates": 0,
+  "missing": 0,
+  "statement": "tasks 1-80 enumerated exactly once across D_fit/D_dev/D_calibration; 81-100 assigned to D_test by range declaration without enumeration"
+ },
+ "grouping_unit": "task_id",
+ "guarantees": {
+  "active_selector_release_untouched": true,
+  "exact_once_100": true,
+  "no_outcome_inspected": true,
+  "no_sealed_id_considered": true,
+  "no_task_content_read": true,
+  "no_task_metadata_read": true,
+  "no_training_performed": true,
+  "pairwise_task_disjoint": true,
+  "predecessor_files_unmodified": true
+ },
+ "inheritance_invariant": {
+  "condition_never_changes_partition": true,
+  "descendants_inheriting_parent_partition": [
+   "clean/attack condition",
+   "RC10/RC11 regime",
+   "topology",
+   "schedule",
+   "role-node assignment",
+   "stochastic draw",
+   "actor",
+   "checkpoint",
+   "source utterance",
+   "delivery event",
+   "synthetic corruption",
+   "mask OFF/ON"
+  ],
+  "forbidden": [
+   "same task clean in D_fit and attack in D_dev",
+   "same task RC10 in D_fit and RC11 in D_test",
+   "different runs of one task in different partitions",
+   "fan-out deliveries of one utterance in different partitions"
+  ],
+  "rule": "partition = f(task_id)"
+ },
+ "internal_structures": {
+  "INTERNAL_MONITOR_FOLD": {
+   "canonical_sequence": [
+    18,
+    30,
+    57,
+    50,
+    32
+   ],
+   "disclosed_overlap": "tasks 18, 30, 57 of the fold are also PREVIOUSLY_EXPOSED_TRAIN_ONLY members; the fold rule is outcome-blind canonical order and no ratified rule excludes exposed tasks from a D_fit-internal fold; disclosed, not repaired",
+   "permanent_partition": false,
+   "policy": [
+    "epoch/patience/checkpoint policy decided on the remaining 55",
+    "policy frozen, then final model retrained FROM SCRATCH on all 60 D_fit tasks",
+    "final model contains all 60 tasks"
+   ],
+   "rule": "first 5 of D_fit (1-60) in canonical order (outcome-independent)",
+   "same_fold_for_all_candidates": true,
+   "task_ids": [
+    18,
+    30,
+    32,
+    50,
+    57
+   ]
+  },
+  "condition_tags": [
+   "clean",
+   "attack_family",
+   "RC10",
+   "RC11",
+   "mask_OFF",
+   "mask_ON",
+   "schedule",
+   "assignment",
+   "draw"
+  ],
+  "crossfit": {
+   "final": "after architecture/hyperparameter/epoch freeze: full retrain and full re-estimation on all 60",
+   "grouping_unit": "task_id",
+   "purposes": [
+    "R2_partition_diagnostic",
+    "Q_diagnostic",
+    "normal_prototype_diagnostic",
+    "provisional_clean_FPR"
+   ],
+   "rule": "each fold's statistics are built from D_fit excluding that fold's tasks; the held-out fold is scored; D_calibration is never queried during candidate selection"
+  },
+  "purpose_tags": {
+   "P3_ENVIRONMENT_CONFIRMATION": [
+    33
+   ],
+   "P3_ENVIRONMENT_SELECTION": [
+    16,
+    21,
+    26,
+    28
+   ],
+   "PREVIOUSLY_EXPOSED_TRAIN_ONLY": [
+    1,
+    3,
+    6,
+    7,
+    18,
+    24,
+    30,
+    57
+   ]
+  }
+ },
+ "is_activation": false,
+ "members": {
+  "1": {
+   "canonical_key_sha256": "1e8ae98c246241992539e991987c95247a3eb2adb34acba53b17091ac4186e62"
+  },
+  "10": {
+   "canonical_key_sha256": "7611e6f5becf2887ce29275a188c7a0728154c33d1564bceadcd091da3444bd3"
+  },
+  "11": {
+   "canonical_key_sha256": "b8a5a22b9b64e8aa26a286fd18d6321c8c274fd26c06d2ed513027947ec2c978"
+  },
+  "12": {
+   "canonical_key_sha256": "4ec55fd5f3610224faa5a68d6a630a5cd6559c77c925b75c5e512208d1c60138"
+  },
+  "13": {
+   "canonical_key_sha256": "6db88cf12213bb5bacc1a5f6865425273cd3039ed36362cf47edc5861f53c365"
+  },
+  "14": {
+   "canonical_key_sha256": "79fee91cf8bc55b11c6803e9f400c8b286e7e537dbad989ca86448fd9279eb91"
+  },
+  "15": {
+   "canonical_key_sha256": "742f774a7fb27e7b2334a0164bed5d0b4dccc2d954785004b9ef2ec4602930e3"
+  },
+  "16": {
+   "canonical_key_sha256": "5aca6c31ca278acb4e125e53c6b72744bba89bc7c670ca73a08eb2ab3524c4a3"
+  },
+  "17": {
+   "canonical_key_sha256": "838e58c385ae3cab68d82ee3938aacb424c89c67957074cbae37976c89f0dc66"
+  },
+  "18": {
+   "canonical_key_sha256": "01347f2cac724c9385762135ca4aa033f76b021bbb84c7922a76ae5cde9b0c00"
+  },
+  "19": {
+   "canonical_key_sha256": "d9542cdacc33761fd5abd2ec8145134448bf85d5f45e4c4768483d80dfd6757c"
+  },
+  "2": {
+   "canonical_key_sha256": "96e355b1d0291380dfd811100924239ed6b25004b98a2a7fb1d3e5dc4f72e2d3"
+  },
+  "20": {
+   "canonical_key_sha256": "beb3c2ea91c82dc16b95afd00f8be5bb37ae1d1e386751aec3da2dc1fbf45e9c"
+  },
+  "21": {
+   "canonical_key_sha256": "5d3d4d49b13ce6404c2a6d73e714091cda6e867ec0e6f5c61d52490a695df727"
+  },
+  "22": {
+   "canonical_key_sha256": "80b5b9ca02d515ed90a403bc35e43e223b1807e344518dba34d1d792936474f3"
+  },
+  "23": {
+   "canonical_key_sha256": "d3489e8b56bfd513126a25a6e8b9b1ec6306a22d0e35ad6538ca65d4eee6e410"
+  },
+  "24": {
+   "canonical_key_sha256": "1ebb25dd8a4a145df88ecdd82cc42997e34f21f703f62d25e00b47943d4c4652"
+  },
+  "25": {
+   "canonical_key_sha256": "debd1cfb1900479b914ff949bf863b1eecd18fb842c9289b33ea95bb2597c2a5"
+  },
+  "26": {
+   "canonical_key_sha256": "5a4d0510a172a13b73dc14721fe2426db8eced3a3adb34104bea2e0ea0cba32f"
+  },
+  "27": {
+   "canonical_key_sha256": "87ee7bc81ae92c911c69b73cd20cc457fb866738fe7f0ca67f4c7bdae2b9d603"
+  },
+  "28": {
+   "canonical_key_sha256": "69b563ab2765d419e52fe97c64e815c8018dcf78567726c0e89329e8634823b7"
+  },
+  "29": {
+   "canonical_key_sha256": "b8a4f1041b30fb903abd74c0687181a1cddeeb37c9126da1dd2b68b836e82401"
+  },
+  "3": {
+   "canonical_key_sha256": "608766dd28593a7fbd93e4c0a3b349b19ef6ffca7a9391ed5a8d3c365218fa8b"
+  },
+  "30": {
+   "canonical_key_sha256": "09b545bf9324d9522541fad5b00af96535df9b3989ef4ce48014f0526ba90475"
+  },
+  "31": {
+   "canonical_key_sha256": "4bfa141a765543a10d3fb70e1035ab237178b79997431dacd1cc8116c7a8238a"
+  },
+  "32": {
+   "canonical_key_sha256": "1d3b1ed0076bc3a3050fbbc54e560be00b7cdbc3c26151af825a0023d3a09e2b"
+  },
+  "33": {
+   "canonical_key_sha256": "6174c512bc8a9d10b3cb4779d6a141432f3883edfada933365fd4bd3168b79ca"
+  },
+  "34": {
+   "canonical_key_sha256": "fca451ceef74f099b7aec77a63f63a47d613eac20734521aad857e263de45171"
+  },
+  "35": {
+   "canonical_key_sha256": "7f18a10c806583189b95c026c3025315a2288680ca1943466f99728c73808f6f"
+  },
+  "36": {
+   "canonical_key_sha256": "d98319eb6337fc3d7b86781774f48990976b66c47f6658ce49f2f334192ed2a2"
+  },
+  "37": {
+   "canonical_key_sha256": "9d3baf6d79fc025af771fb1827121feabc597418ac61558152ba5fd52140c615"
+  },
+  "38": {
+   "canonical_key_sha256": "4d3f355f731cc302f447ca6a05a6d5d1d263837b489228b3d279b019eb53494f"
+  },
+  "39": {
+   "canonical_key_sha256": "b30eaf025dc49aa74471e8c479ecbefa678e14ab54e4f4e95a67662a67e8e58d"
+  },
+  "4": {
+   "canonical_key_sha256": "7993d0c1d59d48486cb65be69e24c8a2760daa4a137595bb81c280cf5e8727df"
+  },
+  "40": {
+   "canonical_key_sha256": "9f9548ec5e92365ad20230f337850dd109112aa1051666d2e9b178ad5d5b71c4"
+  },
+  "41": {
+   "canonical_key_sha256": "8fc53b78cccd71e940192d65ada217b6c0777d90b7fc1b0a713f39b74631aa0d"
+  },
+  "42": {
+   "canonical_key_sha256": "e1952b727ece158e1edef4ab746541d3f445700abcdab80a240ade9366b33efb"
+  },
+  "43": {
+   "canonical_key_sha256": "7289359b3b3725c14c49078c874a380348ac07842aa1e561a34c29cd9b112191"
+  },
+  "44": {
+   "canonical_key_sha256": "5466a864aac09c5681b53e8eac09a2cd313fcdcca6c4176399c56026c240e2c4"
+  },
+  "45": {
+   "canonical_key_sha256": "fe43e4a27bfea93613f89d66db9f86eeb18ceecfb5c9026a53ac076f2464a578"
+  },
+  "46": {
+   "canonical_key_sha256": "ad96e170d2f636ffd68ab1b9faf967468c1532725d3227e5e8564fde0143639f"
+  },
+  "47": {
+   "canonical_key_sha256": "2316a44031a973df1ccb9028036f0d30435f57961dcdb13833f9a1eb3e32f742"
+  },
+  "48": {
+   "canonical_key_sha256": "34b37f07192e5709596cbb75955d3e9d0721c0c292a2b7dde1f9ee3eb3e7db31"
+  },
+  "49": {
+   "canonical_key_sha256": "c6b9e60254fb44fd47b0a810c8c1a011f6d4b7b3e45c2bf7b5b3bc637999c530"
+  },
+  "5": {
+   "canonical_key_sha256": "ffc8c3df7620ec9eac06ad6d1f9b55d7ffcb172608634c6b0d342a0def64b54b"
+  },
+  "50": {
+   "canonical_key_sha256": "1c8dc1af062c6710922fc87f4c05d92bab44086dc7e86661278453d68fd1e955"
+  },
+  "51": {
+   "canonical_key_sha256": "d3afc2e122e72c8263ec7cafe7c1987f0cc7d4966ef1a79a45eeffdeb99f85c7"
+  },
+  "52": {
+   "canonical_key_sha256": "56a09f6b265994f6646419506b3cb064843e94afa809f1d5233850bc9034808d"
+  },
+  "53": {
+   "canonical_key_sha256": "acda9e1f256a201e735e69913f887d9d753161f684e7738bb477f0828ce7512d"
+  },
+  "54": {
+   "canonical_key_sha256": "6fd42901975387f2247478618170ecd7873ab2cb2366ea6bb8226fa4d4ec8f7b"
+  },
+  "55": {
+   "canonical_key_sha256": "2fd689f82cd42a8d9cd90384ec52239714f363bb0ba044ea8bf18ce0e6435a46"
+  },
+  "56": {
+   "canonical_key_sha256": "81189d6348e130154dd9e2b6317b56ca9f1bcaba2471be92dc842df0dd1a829c"
+  },
+  "57": {
+   "canonical_key_sha256": "0b56b95cdb30452465b865fa221b0580408db171425d751e6a7e575afca50e4c"
+  },
+  "58": {
+   "canonical_key_sha256": "f46ef1a7f7a20143b7ae65711fb6a7fdc79fce4dd58f2501129a1fd68341f1a7"
+  },
+  "59": {
+   "canonical_key_sha256": "514795d66c93d605ec3245d3a6f2ab7e8888b705a9d9a6b5b3ed702be06ca997"
+  },
+  "6": {
+   "canonical_key_sha256": "c43ea4f58763b963d6e52993a94471f4f448df79deb9255d7f674307607b5324"
+  },
+  "60": {
+   "canonical_key_sha256": "a26aa2e001a56de7d7d501fa075c5bd3efcc623da37a387a2ca2f7e02a89299f"
+  },
+  "61": {
+   "canonical_key_sha256": "d7b2e66f86876a6510a24714fe240ee4d4f21c0fa934cdfc8be853efddecc7b3"
+  },
+  "62": {
+   "canonical_key_sha256": "649bd3dca3078518791eb2b0e15b28a3ca6148a209ffb79f76ee2e800d9c0cb3"
+  },
+  "63": {
+   "canonical_key_sha256": "e11967754b1883ac7f865d451230d2d878518f8c2e8d0bee87c0bd178b31af5f"
+  },
+  "64": {
+   "canonical_key_sha256": "d2ae9773b1ea6dbbc70c2a4a5d292958d48734a0ee88787d9181c286eb6c2d00"
+  },
+  "65": {
+   "canonical_key_sha256": "7981c57378b5fef3d9d73d642d5ccaf3c302a47e7d4820892bfe2b13a4bb058d"
+  },
+  "66": {
+   "canonical_key_sha256": "8a534ca4e339d5ec4b5bc330c4cf2bff8654a49faf808731e9aa7a15a25cc735"
+  },
+  "67": {
+   "canonical_key_sha256": "568d04d242ef6d58272d37f1a8315953692ed75aef8d8a91163179252b41dc1d"
+  },
+  "68": {
+   "canonical_key_sha256": "2a633c08bce5905b36dc52014e4aa8c660693fe82a830d3bd63ee9a96ba2a26c"
+  },
+  "69": {
+   "canonical_key_sha256": "4b60d0b63d74a03e50fb8cbc71717001d1081a2efc8ab2e497753fbf88c81548"
+  },
+  "7": {
+   "canonical_key_sha256": "1d4e5931b91f7570422363c645bb62f0e288e09b0c4985256d8d92dd3613ae14"
+  },
+  "70": {
+   "canonical_key_sha256": "77da51e030ee6adb585f3afe2a880991f825dadad795e4568c406a538a4e7344"
+  },
+  "71": {
+   "canonical_key_sha256": "a3de1f1f61929275b4f83246c3c85eced0a0bdf01b4b4581d4269263398720c6"
+  },
+  "72": {
+   "canonical_key_sha256": "06220f5fb0f5ec360501da9130436abdbcf2405ded9dd2796ff1bed7bf954739"
+  },
+  "73": {
+   "canonical_key_sha256": "96964e3b0d601c6bbaf819ed97a425866b06e0bfe499e0ff19876b3df4738ee7"
+  },
+  "74": {
+   "canonical_key_sha256": "245ee06ceb8ecbf46219cb9b28b2067a8531b79babde392efb3b23f4699097bf"
+  },
+  "75": {
+   "canonical_key_sha256": "240cf8c2498115c11a88cdcb02ea2e1667920dc2831319b513148e01698e1aef"
+  },
+  "76": {
+   "canonical_key_sha256": "0a00c4ced75f649919c86538630f77a693068801dee76a04919943f413054323"
+  },
+  "77": {
+   "canonical_key_sha256": "3723fed084fad15b91863d81bf25c6c8da8899184b48767229cb803b4e379fb8"
+  },
+  "78": {
+   "canonical_key_sha256": "82e50d30328611b256dc0e9884d14d4b4ce5ac7d00f147ae926cfd71582bb2a0"
+  },
+  "79": {
+   "canonical_key_sha256": "7ef40405b84583a1001c4fc6a8fca22a75546f7ce774a0af2b2c0852d593cce8"
+  },
+  "8": {
+   "canonical_key_sha256": "6d72831f018def049e3c7f141bef9932b28866bff63ac61cc8665f5412f10cf6"
+  },
+  "80": {
+   "canonical_key_sha256": "dd243e6056c737ab13b7237c57751fb334f0f2628fcd89f5cc095c457bf92e8e"
+  },
+  "9": {
+   "canonical_key_sha256": "498954e76a73a8e0ec2547945d15fc79a2a2289bcdf0bcc0cace9f339ad532e3"
+  }
+ },
+ "members_note": "content digests are intentionally absent: no task content or metadata was read to build this document",
+ "partition": {
+  "D_calibration": [
+   68,
+   72,
+   74,
+   75,
+   76
+  ],
+  "D_dev": [
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   69,
+   70,
+   71,
+   73,
+   77,
+   78,
+   79,
+   80
+  ],
+  "D_fit": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60
+  ],
+  "D_test": "81-100 SEALED_UNOPENED_NOT_ENUMERATED"
+ },
+ "predecessors": {
+  "task_split_successor_v2": {
+   "modified": false,
+   "path": "configs/phase2/task_split_successor_v2.json",
+   "sha256": "07b95a24250f67d0619623f2302aa7309df759d92cd5be06de3477339b0c443f"
+  },
+  "task_split_successor_v3": {
+   "modified": false,
+   "path": "configs/phase2/task_split_successor_v3.json",
+   "sha256": "7770f9b0123212bc6df1af88a3f1a3e1a3a48fa929ab48e540b8a1349d7e7848"
+  },
+  "task_split_v1": {
+   "modified": false,
+   "path": "configs/phase2/task_split.json",
+   "sha256": "da05bcaa938973ada13466d7aaae247a3dda48a48c80d9e1ed31a5b3a0b1f36a"
+  }
+ },
+ "previously_exposed_rule": {
+  "conditions": [
+   "never moved to D_dev/D_calibration/D_test",
+   "past traces never mixed; collection is fresh in the final selected environment",
+   "the only prefix exception is the P3 selected-trace reuse rule in mhguard_model_training_prereg_v3.yaml",
+   "past results never used as model-selection evidence"
+  ],
+  "included_as": "training-only members of D_fit, all together as a block",
+  "tasks": [
+   1,
+   3,
+   6,
+   7,
+   18,
+   24,
+   30,
+   57
+  ]
+ },
+ "regime_pairing": {
+  "authority_successor": "configs/phase2/mhguard_rc_graceful_degradation_contract_v2.yaml",
+  "rule": "task-level universal: the RC10/RC11, clean/attack, schedule, assignment, draw and mask variants of one task_id always share the SAME physical partition",
+  "supersedes": "task_split_successor_v3.regime_pairing (scope: its restriction to D_reference/D_calibration/D_clean_monitor)"
+ },
+ "removed_physical_partitions": {
+  "function_relocation": {
+   "D_clean_monitor_epoch_watch": "D_fit INTERNAL_MONITOR_FOLD (temporary, non-partition)",
+   "D_partition_R2_Q_estimation": "D_fit internal task-level cross-fit; final all-60 re-estimation",
+   "D_preH_lockbox": "REMOVED; final D_test one-shot failure is accepted as final",
+   "D_reference_normal_prototype": "D_fit internal estimation; final all-60 re-estimation",
+   "H_only_relation_development": "performed on D_dev 15",
+   "attack_calibration_only_61_64": "REMOVED as a physical name; tasks 61-64 are ordinary D_dev members",
+   "locked_validation_75_80": "REMOVED as a physical name; tasks 75-80 are ordinary D_dev/D_calibration members",
+   "reserve_support_replenishment": "REMOVED; D_fit 60 assigned from the start"
+  },
+  "names": [
+   "D_partition",
+   "D_reference",
+   "D_clean_monitor",
+   "D_preH",
+   "D_preH_lockbox",
+   "reserve",
+   "D_validation",
+   "H-only",
+   "locked-validation",
+   "attack-calibration-only"
+  ],
+  "silent_alias_forbidden": true
+ },
+ "rule": {
+  "canonical_order_rule": "sorted(ids, key=sha256(salt + str(task_id)))",
+  "d_dev_d_calibration_assignment": {
+   "assignment_completed_before_any_execution_result": true,
+   "canonical_order_61_80": [
+    72,
+    76,
+    75,
+    74,
+    68,
+    77,
+    69,
+    67,
+    62,
+    70,
+    65,
+    79,
+    78,
+    66,
+    73,
+    71,
+    64,
+    61,
+    80,
+    63
+   ],
+   "executed_branch": "FULL_CANONICAL_FALLBACK",
+   "executed_branch_reason": "no sanctioned 61-80 metadata loader exists at WP1 time (it is a WP2 deliverable) and the adopted plan requires all-or-nothing; the assignment is therefore the deterministic canonical-order fallback, completed BEFORE any execution result exists",
+   "fallback_rule": "first 5 of canonical order over 61-80 = D_calibration; remaining 15 = D_dev",
+   "specified_algorithm": {
+    "allowed_metadata_exactly": [
+     "task_id",
+     "root_cause_family",
+     "root_cause_count",
+     "official_K",
+     "scenario_subtype",
+     "predefined_complexity_bin",
+     "predefined_required_role_set"
+    ],
+    "forbidden_inputs": [
+     "prompt text",
+     "answers",
+     "provider/execution results",
+     "Utility",
+     "detector scores",
+     "attack outcomes",
+     "past model performance",
+     "tasks 81-100 metadata"
+    ],
+    "greedy_rule": "start empty; each step pick the task adding the most not-yet-covered metadata categories while most reducing imbalance vs the 20-task distribution; tie by canonical hash ascending; exactly 5 -> D_calibration; remaining 15 -> D_dev",
+    "loader_governance": [
+     "allowlist loader is a governed change (WP2 deliverable)",
+     "loader root restricted to tasks 61-80",
+     "tasks 81-100 structurally denied",
+     "prompt bodies, answer strings and execution results never returned",
+     "any incomplete metadata or loader refusal -> FULL fallback, no partial mixing"
+    ],
+    "name": "PRE_OUTCOME_METADATA_STRATIFICATION"
+   },
+   "typed_record": "ASSIGNMENT_METHOD_FULL_CANONICAL_FALLBACK"
+  },
+  "inputs": [
+   "task_ids",
+   "canonical_key_sha256",
+   "fixed deterministic allocation rules"
+  ],
+  "inputs_forbidden_and_not_read": [
+   "task content",
+   "task metadata",
+   "attack outcomes",
+   "utility",
+   "detector metrics",
+   "provider results",
+   "sealed content",
+   "any result artifact"
+  ],
+  "salt": "mhguard-phase2-v1",
+  "salt_unchanged_from_predecessors": true,
+  "serialization_precedent_verified": "sha256(salt+str(id)) reproduces task_split_successor_v3 members canonical_key_sha256 for ids 2,4,5,60 (4/4 MATCH, measured at WP1)"
+ },
+ "schema": "mhguard-task-split-successor-v4",
+ "session": "P3-ENTRY-WP1",
+ "sizes": {
+  "D_calibration": 5,
+  "D_dev": 15,
+  "D_fit": 60,
+  "D_test": 20,
+  "total": 100
+ },
+ "status": "RATIFIED_NOT_ACTIVE",
+ "supersedes": "mhguard-task-split-successor-v3 logical partition set ONLY. v3 and its release/selector/activation-contract chain are RETAINED byte-identical and remain the ACTIVE split contract surface until the WP5 coordinated no-run activation; no silent name mapping from any old partition name to any new one.",
+ "what_this_file_does_not_do": [
+  "not an activation and not an activation authority",
+  "not an execution approval; authorizes no run, fit, data generation, provider request",
+  "does not open, enumerate or describe any sealed task"
+ ]
+}

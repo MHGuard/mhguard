@@ -1,0 +1,32 @@
+# Exporter instrument-identity override (D-EXPORTER-BOOTSTRAP-01, 2026-08-05).
+#
+# F-EXPORTER-ROLE-BINDING-01: the exporter role existed but the container still
+# connected as the workload role, because the base compose binds
+#   pg_exporter.DATA_SOURCE_USER = ${MARBLE_DBENV_PG_USER:-test}
+# and that SAME variable is postgres_db's POSTGRES_USER. Changing the variable
+# would therefore change the workload role itself, which is forbidden.
+#
+# This override rebinds ONLY the exporter's connection user, leaving
+# postgres_db, the workload role and every other service untouched. The pinned
+# upstream runtime is not modified -- this file is applied as a second -f
+# argument, which is the sanctioned compose-override route.
+#
+# The password continues to arrive through the existing docker secret FILE
+# (DATA_SOURCE_PASS_FILE); no credential is placed in the environment, on a
+# command line, or in rendered compose output.
+services:
+  pg_exporter:
+    environment:
+      # The dedicated, read-only, statement-suppressed instrument role. It must
+      # already exist when this service is (re)created -- the two-stage
+      # bootstrap creates and verifies the role first, then force-recreates
+      # this service so the new identity is actually baked in.
+      DATA_SOURCE_USER: "${MARBLE_DBENV_EXPORTER_USER:-mhguard_exporter}"
+    # D-EXPORTER-SCRAPE-WINDOW-01: a bootstrap-only identity probe so the
+    # exporter reports the role and database of its OWN connection. This does
+    # not change the connection model, the pool, the scrape interval or any
+    # workload -- it only makes the existing identity observable.
+    volumes:
+      - "${MARBLE_DBENV_EXPORTER_QUERIES_FILE}:/mhguard_identity_queries.yaml:ro"
+    command:
+      - "--extend.query-path=/mhguard_identity_queries.yaml"

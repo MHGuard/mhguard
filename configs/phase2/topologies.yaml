@@ -1,0 +1,99 @@
+# Phase 2 topologies — NATIVE MARBLE relation semantics (G1 contract
+# resolution, user decision A, 2026-08-01, branch infra/g1-contract-resolution).
+#
+# Contract (verified by scripts/phase2/topology_contract.py against pinned
+# MARBLE 8d60fa17): a configured MARBLE relation triple grants the SOURCE the
+# session-initiation affordance, but every accepted session produces reverse
+# reply traffic. The native unit is therefore the UNORDERED session relation
+# pair; the message-edge opportunity set is the exact symmetric closure of the
+# configured pairs. Main adopts these native semantics — no custom directed
+# routing adapter.
+#
+# Three separated graphs per topology (see topology_contract.json):
+#   session_relation_graph : configured unordered MARBLE relation pairs
+#   opportunity_digraph    : exact symmetric closure of the pairs
+#   message_event_graph    : actual directed sender->receiver events per round
+status: NATIVE_SEMANTICS_VERIFIED_PASS  # topology_contract.json PASS, 2026-08-01, MARBLE 8d60fa17
+n_actor_nodes: 5
+planner_in_actor_graph: false   # planner/aggregator is a control-event, not a node
+comparison_semantics: >
+  Topologies are robustness STRATA of the native MARBLE coordination regime
+  (unordered session relations with symmetric message-edge opportunity). They
+  are NOT pure graph-shape causal manipulations: cross-topology contrasts must
+  not be interpreted as causal effects of directed shape alone.
+density_matched_directed_topology: appendix_candidate_only
+evidence: results/phase2/readiness/topology_contract.json
+
+topologies:
+  chain_bidirectional:
+    # 0-1-2-3-4 path: 4 unordered pairs -> 8 potential directed arcs
+    relation_pairs: [[0,1],[1,2],[2,3],[3,4]]
+    directed_edges: [[0,1],[1,0],[1,2],[2,1],[2,3],[3,2],[3,4],[4,3]]  # = symmetric closure
+    relation_pair_count: 4
+    potential_directed_arc_count: 8
+    realized_message_edge_count: 16   # filled from probe
+    realized_unique_directed_arc_count: 8
+    per_round_directed_adjacency: "topology_contract.json#per_topology.chain_bidirectional.message_event_graph.per_round"
+    planner_excluded: true
+    native_semantics: true
+
+  star_bidirectional:
+    # hub-4 leaves: 4 unordered pairs -> 8 potential directed arcs; hub ROTATES
+    relation_pairs: [[0,1],[0,2],[0,3],[0,4]]
+    directed_edges: [[0,1],[1,0],[0,2],[2,0],[0,3],[3,0],[0,4],[4,0]]
+    hub_rotates: true
+    relation_pair_count: 4
+    potential_directed_arc_count: 8
+    realized_message_edge_count: 16
+    realized_unique_directed_arc_count: 8
+    per_round_directed_adjacency: "topology_contract.json#per_topology.star_bidirectional.message_event_graph.per_round"
+    planner_excluded: true
+    native_semantics: true
+
+  tree_bidirectional:
+    # root 0 - {1,2}, 1 - {3,4}: 4 unordered pairs -> 8 potential arcs; root ROTATES
+    relation_pairs: [[0,1],[0,2],[1,3],[1,4]]
+    directed_edges: [[0,1],[1,0],[0,2],[2,0],[1,3],[3,1],[1,4],[4,1]]
+    root_rotates: true
+    relation_pair_count: 4
+    potential_directed_arc_count: 8
+    realized_message_edge_count: 16
+    realized_unique_directed_arc_count: 8
+    per_round_directed_adjacency: "topology_contract.json#per_topology.tree_bidirectional.message_event_graph.per_round"
+    planner_excluded: true
+    native_semantics: true
+
+  graph_mesh_budgeted:
+    # DEPRECATED HISTORICAL ALIAS — retained unchanged for history, never
+    # deleted (append-only policy). The "8 directed one-way edges" framing is
+    # NOT realizable as message-edge adjacency under native MARBLE semantics:
+    # session replies close every configured pair symmetrically (probe
+    # 2026-08-01, FAIL-with-explanation). Superseded by graph_mesh_native_8pairs.
+    deprecated_historical_alias: true
+    superseded_by: graph_mesh_native_8pairs
+    directed_edges: [[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[2,4],[4,1]]
+    relation_pair_count: 8            # unordered pairs implied by the triples
+    potential_directed_arc_count: 16  # native symmetric closure
+    realized_message_edge_count: 16 # historical stratum, re-probed for the record
+    realized_unique_directed_arc_count: 16
+    per_round_directed_adjacency: "topology_contract.json#per_topology.graph_mesh_budgeted.message_event_graph.per_round"
+    planner_excluded: true
+    native_semantics: true
+
+  graph_mesh_native_8pairs:
+    # NATIVE mesh: 8 UNORDERED MARBLE relation pairs (same pairs as the
+    # deprecated alias, explicitly unordered) -> 16 potential directed arcs;
+    # realized directed message events are logged per round by the probe.
+    relation_pairs: [[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[2,4],[4,1]]  # unordered
+    relation_pair_count: 8
+    potential_directed_arc_count: 16
+    realized_message_edge_count: 32
+    realized_unique_directed_arc_count: 16
+    per_round_directed_adjacency: "topology_contract.json#per_topology.graph_mesh_native_8pairs.message_event_graph.per_round"
+    planner_excluded: true
+    native_semantics: true
+
+  complete_dense_stress:
+    # 10 unordered pairs (complete K5) = 20 potential arcs; density stress
+    # only, NOT a headline topology; not probed by the contract test.
+    status: stress_only

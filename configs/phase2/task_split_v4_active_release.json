@@ -1,0 +1,6 @@
+{
+ "activation_contract_sha256": "d23e979fe732c5f516abb3da0d5aee37f92c48f834847c7dc318f47b4492d3ba",
+ "immutable_split_path": "configs/phase2/task_split_successor_v4.json",
+ "immutable_split_sha256": "a10dbc4728ce8ed7f6481ee030f58fabc308fb5f5b4c3a991903178492e42b26",
+ "schema": "mhguard-task-split-v4-active-release-selector-v1"
+}

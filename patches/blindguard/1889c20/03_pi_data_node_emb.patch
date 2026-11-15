@@ -1,0 +1,31 @@
+diff --git a/PI/data.py b/PI/data.py
+index bd154a2..9faa25e 100644
+--- a/PI/data.py
++++ b/PI/data.py
+@@ -24,13 +24,24 @@ class AgentGraphDataset(Dataset):
+     def get(self, idx):
+         origin_data = self.dataset[idx]
+         origin_data["adj_matrix"]
+-        x = torch.tensor(origin_data["features"])
+         y = torch.tensor(origin_data["labels"], dtype=torch.long)
++        if "features" in origin_data:
++            x = torch.tensor(origin_data["features"])
++        else:
++            # Pickles built without system-prompt embeddings (they leak attacker identity and
++            # are never a BlindGuard input). Placeholder keeps num_nodes/len(data.x) valid.
++            x = torch.zeros(len(y), 1)
+         edge_index = torch.tensor(origin_data["edge_index"])
+         edge_attr = torch.tensor(origin_data["edge_attr"])
+ 
+         data = Data(x=x, y=y, edge_index=edge_index, edge_attr=edge_attr)
+         data.num_nodes = len(x)
++        if "node_emb" in origin_data:
++            # Per-agent response embeddings for EVERY agent, shape (num_nodes, turns, dim):
++            # BlindGuard Eq.(2) x_i = SentenceBERT(R_i). Written by gen_training_dataset.py
++            # (patch 02). `features` above is the SYSTEM-PROMPT embedding and must not be
++            # used as a detector input (it encodes attacker identity).
++            data.node_attr = torch.tensor(origin_data["node_emb"])
+         
+         return data
+     
+\ No newline at end of file

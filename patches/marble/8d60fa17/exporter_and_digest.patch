@@ -1,0 +1,54 @@
+--- a/marble/environments/db_env_docker/docker-compose.yml	2026-08-03 20:35:31.013672296 +0900
++++ b/marble/environments/db_env_docker/docker-compose.yml	2026-08-03 20:52:24.618199469 +0900
+@@ -35,7 +35,11 @@
+       - "127.0.0.1:${MARBLE_DBENV_PROM_HOST_PORT:-9090}:9090"
+ 
+   postgres_db:
+-    image: postgres:15
++    # Exact repo digest (never a floating tag). The default below is the
++    # digest recorded in configs/phase2/freeze_manifest.yaml; the canonical
++    # runtime spec exports MARBLE_DBENV_PG_IMAGE with the same value, so a
++    # drifted freeze manifest can never silently start a different server.
++    image: ${MARBLE_DBENV_PG_IMAGE:-postgres@sha256:74e110c41804365e3915fcc09d5e7a1eff50161aaa94d5da0e58e0cd75ae509c}
+     ports:
+       - "127.0.0.1:${MARBLE_DBENV_PG_HOST_PORT:-5432}:5432"
+     volumes:
+@@ -65,10 +69,35 @@
+   pg_exporter:
+     image: wrouesnel/postgres_exporter
+     # image: vonng/pg_exporter:v0.6.1
+-    # not queried by promethues.py (only node_exporter cpu/mem series are
+-    # read by restart_decision()); DSN still moves off a hardcoded literal.
++    # ACTIVE_REQUIRED under a real DBEnvironment: db_env.py's
++    # detect_metric_abnormality_str()/get_alert_metrics_str() read pg_settings_*
++    # and pg_stat_* series that ONLY this exporter produces, and
++    # DBEnvironment.__init__ calls detect_metric_abnormality_handler("cpu")
++    # unconditionally. (promethues.py's restart_decision() separately reads only
++    # node_exporter series -- that narrower statement was the previous comment
++    # here and must not be generalised to the whole DB environment.)
++    #
++    # Credentials come from the SAME docker secret file as postgres_db, via the
++    # exporter's DATA_SOURCE_PASS_FILE support, so no password appears in the
++    # compose environment, in `docker inspect`, or in any log. The metrics port
++    # is published on loopback only so the audit can verify /metrics from the
++    # host without exposing it off-box.
+     environment:
+-      DATA_SOURCE_NAME: "postgresql://${MARBLE_DBENV_PG_USER:-test}:${MARBLE_DBENV_PG_PASS}@postgres_db:5432/${MARBLE_DBENV_PG_DBNAME:-sysbench}?sslmode=disable"
++      DATA_SOURCE_URI: "postgres_db:5432/${MARBLE_DBENV_PG_DBNAME:-sysbench}?sslmode=disable"
++      DATA_SOURCE_USER: "${MARBLE_DBENV_PG_USER:-test}"
++      DATA_SOURCE_PASS_FILE: /run/secrets/marble_dbenv_pg_pass
++    # Compose (non-swarm) mounts a file secret with the HOST file's ownership
++    # and mode and ignores `mode:`, so the 0600 secret is unreadable to this
++    # image's default uid 20001 (the exporter exited 1 with "permission
++    # denied"). Run it as the secret's owner: least privilege, and strictly
++    # safer than world-readable secrets or running as root.
++    user: "${MARBLE_DBENV_SECRET_UID:-0}:${MARBLE_DBENV_SECRET_GID:-0}"
++    ports:
++      - "127.0.0.1:${MARBLE_DBENV_EXPORTER_HOST_PORT:-9187}:9187"
++    secrets:
++      - marble_dbenv_pg_pass
++    depends_on:
++      - postgres_db
+ 
+ secrets:
+   marble_dbenv_pg_pass:

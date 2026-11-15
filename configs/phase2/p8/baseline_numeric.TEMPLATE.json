@@ -1,0 +1,321 @@
+{
+ "schema": "mhguard-p8-baseline-numeric-v1",
+ "status": "UNRATIFIED",
+ "ratified_by": null,
+ "ratified_on": null,
+ "how_to_fill": "Four numeric configurations per family (each fills every axis listed for that family); MH portfolios live in numeric_portfolios.json, never here. Row policy for every comparator: scored at EVERY checkpoint like MH-Guard (user 2026-09-13).",
+ "row_policy": "EVERY_CHECKPOINT",
+ "epochs_max": null,
+ "families": {
+  "NATIVE_BLINDGUARD": {
+   "axes": [
+    "lr",
+    "wd",
+    "batch",
+    "temperature",
+    "k_corrupt",
+    "strength",
+    "hidden",
+    "out",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "NATIVE_BLINDGUARD:C01",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "hidden": null,
+     "out": null,
+     "patience": null
+    },
+    {
+     "config_id": "NATIVE_BLINDGUARD:C02",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "hidden": null,
+     "out": null,
+     "patience": null
+    },
+    {
+     "config_id": "NATIVE_BLINDGUARD:C03",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "hidden": null,
+     "out": null,
+     "patience": null
+    },
+    {
+     "config_id": "NATIVE_BLINDGUARD:C04",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "hidden": null,
+     "out": null,
+     "patience": null
+    }
+   ]
+  },
+  "NATIVE_G_SAFEGUARD": {
+   "axes": [
+    "lr",
+    "wd",
+    "batch",
+    "dropout",
+    "hidden",
+    "heads",
+    "layers",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C01",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "dropout": null,
+     "hidden": null,
+     "heads": null,
+     "layers": null,
+     "patience": null
+    },
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C02",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "dropout": null,
+     "hidden": null,
+     "heads": null,
+     "layers": null,
+     "patience": null
+    },
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C03",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "dropout": null,
+     "hidden": null,
+     "heads": null,
+     "layers": null,
+     "patience": null
+    },
+    {
+     "config_id": "NATIVE_G_SAFEGUARD:C04",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "dropout": null,
+     "hidden": null,
+     "heads": null,
+     "layers": null,
+     "patience": null
+    }
+   ]
+  },
+  "EGO_ONLY_MLP": {
+   "axes": [
+    "h",
+    "z",
+    "dropout",
+    "batch",
+    "lr",
+    "wd",
+    "temperature",
+    "alpha",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "EGO_ONLY_MLP:C01",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    },
+    {
+     "config_id": "EGO_ONLY_MLP:C02",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    },
+    {
+     "config_id": "EGO_ONLY_MLP:C03",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    },
+    {
+     "config_id": "EGO_ONLY_MLP:C04",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    }
+   ]
+  },
+  "TYPED_ARC_MLP": {
+   "axes": [
+    "h",
+    "z",
+    "dropout",
+    "batch",
+    "lr",
+    "wd",
+    "temperature",
+    "alpha",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "TYPED_ARC_MLP:C01",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    },
+    {
+     "config_id": "TYPED_ARC_MLP:C02",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    },
+    {
+     "config_id": "TYPED_ARC_MLP:C03",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    },
+    {
+     "config_id": "TYPED_ARC_MLP:C04",
+     "h": null,
+     "z": null,
+     "dropout": null,
+     "batch": null,
+     "lr": null,
+     "wd": null,
+     "temperature": null,
+     "alpha": null,
+     "patience": null
+    }
+   ]
+  },
+  "ROLE_AWARE_BLIND_EXTENSION": {
+   "axes": [
+    "lr",
+    "wd",
+    "batch",
+    "temperature",
+    "k_corrupt",
+    "strength",
+    "out",
+    "role_dim",
+    "patience"
+   ],
+   "configs": [
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C01",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "out": null,
+     "role_dim": null,
+     "patience": null
+    },
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C02",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "out": null,
+     "role_dim": null,
+     "patience": null
+    },
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C03",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "out": null,
+     "role_dim": null,
+     "patience": null
+    },
+    {
+     "config_id": "ROLE_AWARE_BLIND_EXTENSION:C04",
+     "lr": null,
+     "wd": null,
+     "batch": null,
+     "temperature": null,
+     "k_corrupt": null,
+     "strength": null,
+     "out": null,
+     "role_dim": null,
+     "patience": null
+    }
+   ]
+  }
+ }
+}

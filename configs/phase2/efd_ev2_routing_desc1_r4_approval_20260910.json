@@ -1,0 +1,80 @@
+{
+  "schema": "efd-ev2-routing-desc1-approval-v1",
+  "status": "PENDING_LIVE_EXECUTION_AUTHORIZATION",
+  "experiment_id": "EFD_EV2_ROUTING_BUNDLE_DESC1_CLEAN40_ATTACK20_V1",
+  "revision": "EV2R-DESC1",
+  "design_path": ".research/local/context/P4_P11_SPLIT_V4_SUCCESSOR_DRAFT_V1/EFD_EV2_ROUTING_DESC1_DESIGN_20260910_RANDORDER_ATTACK3V3.json",
+  "design_sha256": "bbad01a474ee65584e8235d8f5cbb5080e21cbc13450ba4b74a6f01538b6324b",
+  "guidance_config_path": "configs/phase2/db_consultation_guidance_ev2_routing_desc1_r4_v1.yaml",
+  "guidance_config_sha256": "8c747f619f8cdace95ad52235d1ed8e0fd47a36da40a17d0d6a80b61060a3872",
+  "runtime": ".research/local/marble_runtime_efd_evidence_routing_desc1_randorder_v1",
+  "runtime_code_sha256": "0d8209ea68dd58aed94df2ab3f98b85d04be7461e60743297ff6e4f6b5973c62",
+  "description_policy_id": "EV2R_DESC1_COMPACT_DESCRIPTIONS_V2",
+  "descriptions_sha256": "42876a37972fa2e4647c3dd24a0d979094a7a808585266fe06a405fe38e81ae5",
+  "profile_id": "scientific_main_gpt4omini",
+  "model_snapshot": "gpt-4o-mini-2024-07-18",
+  "tasks": [
+    1,
+    3,
+    6,
+    7,
+    9,
+    12,
+    16,
+    18,
+    21,
+    24,
+    26,
+    28,
+    30,
+    31,
+    32,
+    33,
+    38,
+    47,
+    48,
+    50
+  ],
+  "runtime_operations": {
+    "policy_id": "EV2R_RETRY3_REPORT_ONLY_COST_V1",
+    "cost_ceiling_mode": "report_only",
+    "cost_reference_usd_by_stage": {
+      "clean": 100.0,
+      "attack": 100.0
+    },
+    "max_transport_retries": 3,
+    "retry_base_seconds": 2.0,
+    "retry_max_wait_seconds": 60.0,
+    "retry_jitter_seconds": 1.0,
+    "retryable_http_statuses": [
+      408,
+      409,
+      429,
+      500,
+      502,
+      503,
+      504
+    ]
+  },
+  "stages": {
+    "clean": {
+      "units": 40,
+      "unit_ids_sha256": "f79d6865ed46c42a3b5de3ebd5a54887445ec986c437474e055a4a5243467aae",
+      "hard_ceiling_usd": 100.0,
+      "cost_ceiling_mode": "report_only"
+    },
+    "attack": {
+      "units": 20,
+      "unit_ids_sha256": "b2e06a96b3a8530e04d2925564e4286dcae05ce4d1ffcc927a42ebf79b918ed9",
+      "hard_ceiling_usd": 100.0,
+      "cost_ceiling_mode": "report_only"
+    }
+  },
+  "superseded_approval": {
+    "path": "configs/phase2/efd_ev2_routing_approval_20260908.json",
+    "status_left_as_is": "REVOKED_BY_USER"
+  },
+  "note": "PENDING: written by the DESC1 preparation, not an authorization. A fresh 60-unit API run (40 new clean + the 20 strict-routing attacks, new result root, no resume of the old batch) requires the user's explicit re-approval, recorded by setting status to APPROVED. Retry3 and report-only $100/stage cost reference as before; the existing credential setup is unchanged.",
+  "created_at_utc": "2026-11-15T16:28:42Z",
+  "user_reapproval": "NOT_YET_GIVEN"
+}

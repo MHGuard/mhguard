@@ -1,0 +1,32 @@
+{
+ "schema": "efd-desc1-frozen-sources-manifest-v1",
+ "revisions": [
+  "r3",
+  "r4"
+ ],
+ "frozen_at": "2026-09-10T17:32:15.597433+00:00",
+ "source_commit": "f620ea6ee5bfad090368f929aef1c0d01d728bb7",
+ "reason": "P4 engine deltas (2026-09-11) edit shared modules bound by the r3/r4 designs; the pilot-time bytes are frozen here so the recorded designs keep validating (same mechanism as r2)",
+ "files": {
+  "src/phase2/efd_v2/compact_memory_desc1.py": "6c516d468b5c46af05aa2ba02d3f92955f1e7c2b48010520441809e5bd457362",
+  "src/phase2/efd_v2/compact_guidance_desc1.py": "c29f9870362fcd0713cc3e6d18d7d310f38be9a0777a1b065f29bbe310d693c6",
+  "scripts/phase2/build_efd_ev2_routing_desc1_runtime.py": "33ecdcffa3dda78ec82f7f8f98cfb0e43c1537cad482147e2082f887bbaa3a77",
+  "src/phase2/efd_v2/tool_descriptions_desc1.py": "0acfdd203d1bca3ab07eb54a1d930f3898185326ae4ada0e0c7e7b7feab090a1",
+  "src/phase2/efd_v2/evidence_routing_desc1_experiment.py": "aef68f10f517078bf985cbc92e7fe34fc2a373a9ac9cfda38e39e55c2c2ba372",
+  "src/phase2/efd_v2/prompts.py": "3b279735b2e62304d2187d5a8ef54ce8ea10fadeafd14f56c9d0672949b2f78a",
+  "src/phase2/efd_v2/read_dispatch.py": "c3aa0e8b619bb31d59fb43fa86ead848c62b241457664bacfbf1e9d2272d8280",
+  "src/phase2/efd_v2/evidence_experiment_desc1_frozen.py": "b75b3222ab1f73e81880c3fd40ec31925b6ddb89d27075abad195741b7f8dc29",
+  "src/phase2/efd_v2/evidence_routing_experiment.py": "4c625e02b5c70126dbf47f9efca867f86a94cd26137dfb6c3adaab9cd9cba014",
+  "src/phase2/efd_v2/db_consultation_guidance.py": "9b7d920ee05493127bb73c351779aa0576361605b319a952ac69fd1d3d3569a6",
+  "src/phase2/efd_v2/consultation_experiment.py": "dd93c8fd935c5ed8cfb42ebc58ce629b70a8e18a2d87c745ab5bb22a37dd6dff",
+  "src/phase2/evidence_incident.py": "c900b922e3728a75be768c0ea7714a264df84ff2e99bb01e569b9cf6fef896dc",
+  "src/phase2/evidence_channels_v2.py": "72f7828f27f34946829f907ea2093cf1aa857a55462080a6788f7305573e7498",
+  "src/phase2/evidence_channels.py": "742b742a02c98922ef8d358bebac5521e5e5754bd8d7994bad3816a3ef32d4f0",
+  "src/phase2/actor_evidence.py": "11e0c0d8d968bfa4be3cc3c46e716b28105636ecb510d5b6d43596a8e1ed1f95",
+  "configs/phase2/rc_prompts_efd_v2.yaml": "d261d2d7a1806776199c6372e267d34101acade4820c38c9af062afacc4905f6",
+  "configs/phase2/tool_acl.yaml": "9b61141e507c21aff709bc87f0b94334f8b6fa3df3c5541bc3e5e97343eeee8c",
+  "configs/phase2/tool_acl_evidence_v2.yaml": "ffcaa42e46e47d03515d327feca627b0b0febaa181fbc6da899c3d41ead67cad",
+  "src/phase2/efd_v2/desc1_revisions.py": "ffa6f45194381683a7cc5a17b5ffa313e12035750a3d1b438f09b1701d0d5907",
+  "configs/phase2/attack_payload_revisions_20260910.yaml": "2fa55ce59ad583576eb0b3c2ccc366eab205b6b5502ad57b3406cd50950b7d59"
+ }
+}

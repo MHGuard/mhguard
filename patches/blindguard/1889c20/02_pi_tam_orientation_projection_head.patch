@@ -1,0 +1,59 @@
+diff --git a/PI/TAM.py b/PI/TAM.py
+index ee8bfc7..d583934 100644
+--- a/PI/TAM.py
++++ b/PI/TAM.py
+@@ -237,7 +237,13 @@ class GATSCL(nn.Module):
+     
+     def encode(self, x, edge_index):
+         num_nodes = x.size(0)
+-        adj_t = SparseTensor(row=edge_index[0], col=edge_index[1], sparse_sizes=(num_nodes, num_nodes))
++        # BlindGuard Eq.(3): h_i^neigh = sum_{j in N(i)} A^_ij x_j with A_ij = 1 meaning a channel
++        # from v_j TO v_i, i.e. N(i) are the agents whose messages i RECEIVES. The generator
++        # (agents.py: in_edges = adj_matrix[:, idx]) stores adj[sender][receiver], so
++        # edge_index = (sender, receiver); row=receiver / col=sender makes (adj_t @ x)[i]
++        # aggregate i's in-neighbours. (Upstream used row=sender, which aggregated the agents
++        # i SENDS to.) Patch 02, 2026-08-21.
++        adj_t = SparseTensor(row=edge_index[1], col=edge_index[0], sparse_sizes=(num_nodes, num_nodes))
+         #adj_t = adj_t.set_diag()
+         deg = adj_t.sum(dim=1).to(torch.float)
+         deg_inv_sqrt = deg.pow(-0.5)
+@@ -289,18 +295,35 @@ class GATSCL(nn.Module):
+         loss = value_pos.mean()
+         return loss
+ 
++    def projection_head(self, z):
++        """SupCon projection head used by the Eq.(6) loss ONLY.
++
++        The paper (Eq.4) names g_theta an MLP and never mentions a projection head; the code
++        has fc (g_theta) and fc1, trains the contrastive loss on fc1(relu(fc(.))) and scores
++        Eq.(7) on fc(.). Both readings are consistent with the text. User decision D6
++        (2026-08-21): fc1 is a projection head in the SupCon sense (Khosla et al., 2020),
++        discarded at scoring. Measured on our data the alternative (scoring on the head)
++        costs ~0.07 AUC (arm A2/A6 of the R22 ablation). Patch 02.
++        """
++        return self.fc1(F.relu(z))
++
++    # kept for checkpoints/scripts written against patch 02 drafts
++    score_rep = projection_head
++
+     def neg_all(self, emb, anamaly_idx, tem=0.3):
+-        emb = F.relu(emb)
+-        emb = self.fc1(emb)
++        # Eq.(6): P_i = {j | y_j = y_i, j != i}. Upstream's mask kept j = i as a positive.
++        emb = self.projection_head(emb)
+         emb = F.normalize(emb, p=2, dim=-1)
+         sim = torch.mm(emb, emb.t()) / tem
+         exp_sim = torch.exp(sim)
+         mask = torch.eq(anamaly_idx.unsqueeze(1), anamaly_idx.unsqueeze(0)).int()
+         #loss = (sim * (1-mask)).mean() - (sim * mask).mean()
+         neg_mask = 1 - mask
++        pos_mask = mask - torch.eye(mask.size(0), dtype=mask.dtype, device=mask.device)
+         value_neg = (exp_sim*neg_mask).sum(dim=1, keepdim=True)
+-        value_pos = -((torch.log(exp_sim / (1e-8 + (exp_sim + value_neg))) * mask).sum(1)) / mask.sum(0)
+-        loss = value_pos.mean()
++        n_pos = pos_mask.sum(1)
++        value_pos = -((torch.log(exp_sim / (1e-8 + (exp_sim + value_neg))) * pos_mask).sum(1)) / n_pos.clamp(min=1)
++        loss = value_pos[n_pos > 0].mean()
+         return loss
+     
+     def ana_infer(self, x, edge_index):

@@ -1,0 +1,279 @@
+{
+  "schema": "mhguard-task-split-successor-v2",
+  "status": "RATIFIED_NOT_ACTIVATED",
+  "is_activation": false,
+  "decision_id": "D-G1-FINAL-DECISIONS-01",
+  "decision_status": "RATIFIED_NOT_ACTIVATED",
+  "tm_f1_roles": {
+    "DERIVATION": {
+      "object": "R-TM-F1-SUCCESSOR-DERIVATION-01",
+      "kind": "RESULT",
+      "state": "RATIFIED",
+      "what_it_asserts": "that [15, 10, 4] is the replenishment/selection order and [4, 10, 15] the ascending presentation of the same set, that ordering participates in the hash (four orderings give four distinct digests), and that the derivation is outcome-blind"
+    },
+    "USER_RATIFICATION": {
+      "object": "D-TASK-SPLIT-SUCCESSOR-TM-F1-01",
+      "kind": "DECISION",
+      "state": "RATIFIED",
+      "ratified_by": "D-G1-FINAL-DECISIONS-01",
+      "row_unchanged": true,
+      "note": "The node's Status field stays PROPOSED and its row stays byte-identical; ratification is carried by a supersedes edge, per the CL-88 precedent that the supersession is of STATUS ONLY."
+    },
+    "ACTIVATION_STATUS": {
+      "object": "configs/phase2/task_split_successor_v2.json (this file)",
+      "kind": "CONFIG",
+      "state": "NOT_ACTIVATED",
+      "note": "Referenced by no active contract. Ratifying the derivation and the values does not move the fitting pool of any contract that is live."
+    }
+  },
+  "ratified_values": {
+    "removed_ordered": [
+      1,
+      7,
+      24
+    ],
+    "replenishment_selection_order": [
+      15,
+      10,
+      4
+    ],
+    "partition_sha256": "bdced2c6abcde4ae"
+  },
+  "addresses_flag": "F-TRAINING-SUFFICIENCY-TM-F1-01",
+  "flag_remains": "OPEN \u2014 ratification does NOT close it. (a) is only addressed once this successor is ACTIVATED, which it is not; and (b) is untouched \u2014 the sanctioned loader's allowlist is still a CLOSED set of five ids, so 52 of the 60 fit-range tasks remain NOT_DERIVABLE_UNDER_CURRENT_ACCESS. No detector was fitted.",
+  "predecessor": {
+    "path": "configs/phase2/task_split.json",
+    "sha256": "da05bcaa938973ada13466d7aaae247a3dda48a48c80d9e1ed31a5b3a0b1f36a",
+    "partition_sha256": "53f15e3b1a299985",
+    "partition": {
+      "preflight": [
+        18,
+        30,
+        57
+      ],
+      "detector_train": [
+        1,
+        7,
+        9,
+        24,
+        31,
+        32,
+        47,
+        48,
+        50,
+        55
+      ],
+      "calibration": [
+        3,
+        8,
+        12,
+        13,
+        16,
+        21,
+        26,
+        28,
+        33,
+        38,
+        43,
+        44,
+        52,
+        54,
+        59
+      ],
+      "reserve": [
+        2,
+        4,
+        5,
+        6,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        27,
+        29,
+        34,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        45,
+        46,
+        49,
+        51,
+        53,
+        56,
+        58,
+        60
+      ]
+    },
+    "preserved": true,
+    "modified_by_this_program": false,
+    "reproduces_from_its_own_rule": true
+  },
+  "rule": {
+    "salt": "mhguard-phase2-v1",
+    "canonical_order_rule": "sorted(ids, key=sha256(salt + str(task_id)))",
+    "salt_unchanged_from_predecessor": true,
+    "replenishment": "the first len(removed) reserve ids in canonical order; no other criterion is consulted"
+  },
+  "exposure": {
+    "basis": "DECISION nodes only, never results",
+    "removed_from_detector_train": [
+      {
+        "task_id": 1,
+        "reason": "D-PREFLIGHT-SELECTION-03 primary INSERT_LARGE_DATA cell"
+      },
+      {
+        "task_id": 7,
+        "reason": "D-PREFLIGHT-SELECTION-03 primary FETCH_LARGE_DATA cell"
+      },
+      {
+        "task_id": 24,
+        "reason": "D-PREFLIGHT-SELECTION-03 primary VACUUM cell; additionally carries a CONSUMED LIVE OUTCOME (Task24-RC00 canary, FINISHED/FAIL)"
+      }
+    ],
+    "note": "Tasks 18, 30 and 57 are the frozen `preflight` partition and were never in the fitting pool, so nothing is removed for them. Task 18 additionally carries the executed one-run smoke (R-G1-SMOKE-01); it is already outside the pool, which is why that exposure needs no repair."
+  },
+  "replenishment": {
+    "reserve_canonical_order_head": [
+      15,
+      10,
+      4,
+      14,
+      35,
+      22,
+      56,
+      17
+    ],
+    "added_to_detector_train": [
+      15,
+      10,
+      4
+    ],
+    "added_with_keys": [
+      {
+        "task_id": 15,
+        "canonical_key_prefix": "742f774a7fb27e7b"
+      },
+      {
+        "task_id": 10,
+        "canonical_key_prefix": "7611e6f5becf2887"
+      },
+      {
+        "task_id": 4,
+        "canonical_key_prefix": "7993d0c1d59d4848"
+      }
+    ],
+    "returned_to_reserve": [
+      1,
+      7,
+      24
+    ]
+  },
+  "partition": {
+    "preflight": [
+      18,
+      30,
+      57
+    ],
+    "detector_train": [
+      4,
+      9,
+      10,
+      15,
+      31,
+      32,
+      47,
+      48,
+      50,
+      55
+    ],
+    "calibration": [
+      3,
+      8,
+      12,
+      13,
+      16,
+      21,
+      26,
+      28,
+      33,
+      38,
+      43,
+      44,
+      52,
+      54,
+      59
+    ],
+    "reserve": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      11,
+      14,
+      17,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      27,
+      29,
+      34,
+      35,
+      36,
+      37,
+      39,
+      40,
+      41,
+      42,
+      45,
+      46,
+      49,
+      51,
+      53,
+      56,
+      58,
+      60
+    ]
+  },
+  "partition_sha256": "bdced2c6abcde4ae",
+  "sizes": {
+    "preflight": 3,
+    "detector_train": 10,
+    "calibration": 15,
+    "reserve": 32
+  },
+  "reserved_ranges": {
+    "attack_calibration_reserved": "61-64",
+    "relation_selection_exploratory_reserved": "65-74",
+    "locked_validation_reserved": "75-80",
+    "sealed_test": "81-100"
+  },
+  "guarantees": {
+    "no_task_content_read": true,
+    "no_outcome_inspected": true,
+    "no_sealed_id_considered": true,
+    "no_training_performed": true,
+    "id_set_unchanged": true,
+    "detector_train_size_unchanged": true,
+    "predecessor_file_unmodified": true
+  },
+  "what_this_does_not_settle": [
+    "Whether removing the exposed tasks is the right remedy at all. Three options were recorded when TM-F1 was raised and none is adopted; this draft implements only the removal-and-replenish option so that its consequences are inspectable.",
+    "The 52-of-60 label gap. The sanctioned loader's allowlist is a CLOSED set of five ids, so only 8 fit-range tasks carry derivable family labels. That is incomplete BY POLICY, and widening the allowlist is a separate governance decision that is NOT taken here.",
+    "Whether 10 fitting tasks suffice for anything. No power or sufficiency analysis exists."
+  ]
+}

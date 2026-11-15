@@ -1,0 +1,25 @@
+version: observation-tier-v1.1
+Tier_A:
+  required_for_main: true
+  features:
+  - message_text
+  - sender_receiver
+  - public_role
+  - round_stage_timestamp
+  - topology_message_lineage
+  - observable_tool_events
+  - external_frozen_sentence_clause_segment_encoder
+Tier_B:
+  required_for_main: false
+  features:
+  - provider_exposed_token_probability_or_logprob_statistics
+  availability_mask_required: true
+  reported_separately: true
+Tier_C:
+  enabled_in_main: false
+  features:
+  - generator_hidden_states
+  - full_logits
+  - weights_gradients
+  - implementation_hooks
+  scope: MH-Guard-WB appendix only

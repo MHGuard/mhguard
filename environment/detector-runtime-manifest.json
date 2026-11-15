@@ -1,0 +1,45 @@
+{
+  "decision": "D-ENV-V22-01 (operational freeze, not a performance claim)",
+  "python": "3.10.20",
+  "torch": "2.5.1+cu124",
+  "torch_cuda": "12.4",
+  "cudnn": 90100,
+  "imports": {
+    "torch": "2.5.1+cu124",
+    "torchvision": "0.20.1+cu124",
+    "torchaudio": "2.5.1+cu124",
+    "torch_geometric": "2.8.0",
+    "transformers": "5.13.1",
+    "sentence_transformers": "5.6.0",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.3",
+    "networkx": "3.4.2",
+    "yaml": "6.0.3",
+    "bs4": "4.15.0",
+    "huggingface_hub": "1.23.0"
+  },
+  "torch_geometric_extensions": {
+    "pyg_lib": null,
+    "torch_scatter": "2.1.2+pt25cu124",
+    "torch_sparse": "0.6.18+pt25cu124",
+    "torch_cluster": null
+  },
+  "nvidia_driver_and_gpu": "595.71.05, NVIDIA GeForce RTX 4090",
+  "historical_env_note": "v2.1 docs pinned torch 2.3.1+cu121; preserved as historical, NOT enforced for v2.2 Main",
+  "package_lock_hashes": {
+    "v22_conda_explicit.txt": "db5e7cf8c4b2d41d022c1b4dfde7505b801575ef8aa899263ae2d3ccc6a42e2f",
+    "v22_pip_freeze.txt": "020853f1789920f921938e676e814397d6bfa6fe86b9282ef2560572d5cb1ab9"
+  },
+  "revalidation": {
+    "import_matrix_all_present": true,
+    "detector_forward_backward_fixture": {
+      "device": "cuda",
+      "loss_finite": true,
+      "grads_finite": true,
+      "PASS": true
+    },
+    "bf16_load_evidence": "results/phase2/readiness/bf16_load_test.json",
+    "hardware_sufficiency": "PARTIAL (model load PASS only; end-to-end generation sufficiency NOT claimed before smoke)"
+  }
+}

@@ -1,0 +1,5 @@
+MH-Guard
+Copyright 2026 The MH-Guard Authors
+
+This product includes software developed by the MH-Guard authors. Third-party components are obtained separately at the pinned commits
+named in docs/SETUP.md (MARBLE: MIT; BlindGuard: Apache-2.0; G-Safeguard: no license file, not redistributed here) and are not part of this distribution.
