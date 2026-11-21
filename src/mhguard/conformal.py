@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.4, Eq. (8) -- clean-calibrated alert (conformal p-value per role, alert at alpha).
 """Role-conditioned split-conformal thresholding for unknown-K deployment
 (MH-Guard-v2.1 §7.10).
 

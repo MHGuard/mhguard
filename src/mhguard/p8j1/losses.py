@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.3, Eq. (6) -- supervised contrastive loss with the role as the class.
 """P8J1 objectives (formula §6): strict role/pseudo-class SupCon, paired-rank repulsion, geometry.
 
 L_SC   = strict SupCon (same public role AND same pseudo class, self excluded, no fallback; anchors

@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.3, Eq. (7) -- role-pattern scorer (role mean, shared shrinkage covariance, Mahalanobis distance / d).
 """The nine registered normal-reference scorers (P8 formula §7). Fitted on the D_fit reference bank only
 (eval-mode z, role provenance stored, never fed to the network); role support >= 20; a role without
 support is typed unsupported. All raw scores: higher = more anomalous.

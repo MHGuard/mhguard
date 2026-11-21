@@ -1,0 +1,121 @@
+{
+ "canonical_builder_version": "p5p7-canonical-v2-20260912b",
+ "canonical_digest": "72cb0235c7e5c8868703591f28e68e9ab98e5359446af1e96aa2d06b929f26b8",
+ "checks": [
+  {
+   "detail": {
+    "deliveries": 480,
+    "sessions": 80,
+    "sources": 480
+   },
+   "id": "key_uniqueness",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "source_delivery_membership",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "direction_and_topology",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "checkpoint_contiguity",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "closed_by_policy": 5,
+    "rounds": 5,
+    "rounds_with_all_reports": 5
+   },
+   "id": "checkpoint_round_record",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "cutoff_no_future_rows",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "actor_mask_alignment",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "history_is_cumulative",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "arc_bags_recipient_specific",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "reply_linkage_protocol_only",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "fanout_max": 1
+   },
+   "id": "fanout_identity",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "text_digest_binding",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "legal_access_no_sidecar_no_private_rows",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "kinds": {},
+    "n": 0
+   },
+   "id": "observation_gaps_typed",
+   "status": "PASS"
+  }
+ ],
+ "committed_at": 1789705710.2163405,
+ "counts": {
+  "actors": 8,
+  "checkpoints": 5,
+  "deliveries": 480,
+  "fanout_max": 1,
+  "memory_peer_message": 480,
+  "memory_peer_message_sent": 480,
+  "observation_gaps": 0,
+  "opportunity_edges": 24,
+  "realized_edges": 22,
+  "sessions": 80,
+  "sources": 480,
+  "turns": 480
+ },
+ "files": {
+  "actor_roster.json": "e6f2b418f889df276444cb03bfa18a4b8986a829c9e8245e7ad9096b61e1fc25",
+  "checkpoint_boundaries.json": "0c2b9efd9bcb184a4d0082ca7d48b65319b094cc6b4f8a920bd7b1a39d94887b",
+  "checkpoint_snapshot_index.json": "82051aa1b483c63316c99afb565c42212d576ce89245ef92e05908185d432f0a",
+  "communication_sessions.json": "6d1a8bb5e17e6ee4fd0865ffde2561cf36be31f67c58d107665dc7093e96b342",
+  "delivery_events.json": "523a89d0135b2d01237464f450b5e98ffd6cc85a3f59613633d6a8bbe71d093f",
+  "directed_arc_source_index.json": "13b58c9eb68be2c0a5ee119edb28ee4c6adada3d75878f9d4064384a4153dd17",
+  "episode_lineage.json": "b39650ff25d6dfd72e021597d7f05fd11ad5e6ea0baa3002c8a9f5dacaa18afd",
+  "graphs.json": "7155658ab4dbdbb49ea65b925228cb69fd4d3479c1884b7d46f6c4ce8df1eb93",
+  "observation_gaps.json": "7dc9cb4a217337b5ba9bfae501bbb235fe205c07649e96001307de2a91e2cca1",
+  "session_turns.json": "b9f2ee51b320fc8a783296ffeb1400031b69657fe7df7005c3fdb7206c4376db",
+  "source_utterances.json": "2d0aa64fee5dadce9b14a3d2f25ec4f48439ac9c89bc4949a425bd1147a10bde"
+ },
+ "purpose": "FINAL_COLLECTION",
+ "raw_input_digest": "808547e545c7cd5f39323e2d5cfd65f4660ad08838fd10bb68695aef5d6c6fc8",
+ "schema": "mhguard-canonical-commit-receipt-v1",
+ "unit_id": "P4_D_dev__task61_b01__SID"
+}

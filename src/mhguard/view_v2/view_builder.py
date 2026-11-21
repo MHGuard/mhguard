@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 3 / Appendix E -- the per-round interaction-graph view read by every detector.
 """AgentRoundGraphViewBuilderV2: canonical static tables + embedding cache ->
 one ``AgentRoundGraphViewV2`` per checkpoint (P5/7 §2, adapter revision §8, Migration §2.5).
 

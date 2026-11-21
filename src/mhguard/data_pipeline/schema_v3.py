@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Appendix E -- the common interaction-graph format (CanonicalDeliveryRecord).
 """Canonical delivery record schema v3 (mock-first, additive).
 
 This is the RAW canonical row: one row per delivery event. The Layer A/B

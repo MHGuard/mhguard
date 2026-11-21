@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Paper map (MH-Guard): Appendix F, Table 4 -- the untrained scores and the linear probe.
 """Visibility ladder (user request 2026-10-18): on a ladder of increasingly strong training-free / oracle probes, where does each attack
 become visible in the frozen MiniLM embedding?  Same question for BlindGuard's six benchmarks (regenerated test grids) and the four MARBLE
 families, so that "BlindGuard's attacks are easy" and "MARBLE's attacks are harder" are stated against the same yardstick.

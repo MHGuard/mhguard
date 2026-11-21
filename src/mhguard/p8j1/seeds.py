@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Appendix D, Seeds -- master seed and the derivation of every fit's random streams.
 """Deterministic seed derivation ``mhguard-p8-seed-v1`` (P8 YAML seed_policy).
 
 seed = first 63 bits of SHA-256 over the canonical UTF-8 JSON array

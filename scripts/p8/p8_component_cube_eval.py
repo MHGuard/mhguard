@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Paper map (MH-Guard): Appendix D, Metrics -- top-3 AUC (paper_auc) and the component study of Appendix F.
 """Component cube + single-axis ablations on P8 D_dev, both metrics per attack family (user order 2026-10-04):
   (a) BlindGuard's AUC metric (top-3 flags per episode and checkpoint -> roc_auc_score, mean over checkpoints then episodes; every P8 attack
       episode has 3 attackers of 8), and (b) TPR at 5 % clean FPR through the unchanged D_dev OOF evaluator (clean-only conformal, SEM).

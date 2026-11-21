@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): RelationFiLM = Eq. (3); BlindGuardPatchedPort and GSafeguardPaperPort = the baselines of Section 5.1 / Appendix D.
 """Model paths for the P5/7 row-3 wiring checks (real forward / loss / backward).
 
 * G-Safeguard: the PINNED public ``MyGAT`` (revision 890c99f) imported read-only

@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Algorithm 1 -- training loop, reference rows for the role patterns, early stopping; Appendix D hyperparameters.
 """One P8J1 fit (review A5/A6/A8/B5).
 
 * Immutable ``JOB_SPEC.json`` with a training identity digest is written before anything else; a later request into the

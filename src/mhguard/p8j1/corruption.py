@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.3, Eq. (5) -- other-role mixing (recipe MIX) and the donor selection.
 """Synthetic corruption recipes on the source view (P8 formula §5).
 
 One operation per clean-graph copy, 1–3 target actors; a changed source row changes every semantic

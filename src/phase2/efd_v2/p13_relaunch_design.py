@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.5 -- detect-then-relaunch (flagged set over the recorded episode, matched-count random control).
 """P13 detect-then-relaunch design (user decision 2026-10-19, intervention policy A).
 
 Policy A: the frozen detector's causal per-checkpoint alarms on a recorded attacked episode are the alarms an online deployment would have

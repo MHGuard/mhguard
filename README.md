@@ -1,4 +1,4 @@
-# MH-Guard: Rethinking Normality for Attack-Label-Free Detection in Role-Specialized Multi-Agent Systems
+# MH-Guard: Unsupervised Role-Aware Detection of Malicious Agents in LLM-Based Multi-Agent Systems under Division of Labor
 
 Anonymous code release accompanying an anonymous submission. This repository contains the complete experiment and engine code
 behind the paper: the role-specialized multi-agent system (MAS) built on MARBLE's database-incident environment, the four attacks
@@ -6,10 +6,15 @@ on the division of labour, the data-collection runners, the feature pipeline, th
 alert code, the corrected BlindGuard and G-Safeguard ports, the BlindGuard-benchmark regeneration scripts, the evaluators, and the
 scripts that turn evaluator outputs into the paper's numbers and figures.
 
-**What is not included.** The collected interaction data (episode logs, embedding caches, feature views, trained fits) are not
-published: they were generated with a paid model API and the paper reports them as our runs. Readers regenerate them with their own
-API key (`docs/REPRODUCE.md` gives the cost and time we measured). `reference_results/` holds the evaluator summaries behind every
-number of the paper, so a reproduction can be compared line by line.
+**Data and checkpoints.** The collected interaction data were generated with a paid model API and the paper reports them as our runs.
+This repository contains one validation block of the dataset in the format every detector reads (`data/sample_block/`, five
+episodes: the normal episode and its four attacked episodes) and the 100 task definitions; the full logs (1,900 training, validation
+and calibration episodes and 600 test episodes) are available to the reviewers and, on request, to researchers, and readers can
+regenerate them with their own API key (`docs/REPRODUCE.md` gives the cost and time we measured). The frozen fits of the paper (the
+five seeds of MH-Guard, improved BlindGuard and G-Safeguard) are published as release assets of this repository. `reference_results/`
+holds the evaluator summaries behind every number of the paper and the paired significance tests
+(`reference_results/significance_tests_20261121/`), so a reproduction can be compared line by line. `docs/PAPER_MAP.md` names, for
+each equation and section of the paper, the module and function that implement it.
 
 ## Layout
 
@@ -24,8 +29,9 @@ number of the paper, so a reproduction can be compared line by line.
 | `configs/phase2/` | prompts, tool ACL, attack texts, the frozen collection designs, split, numeric portfolios, compose overrides |
 | `patches/` | the patch series applied to the pinned MARBLE, BlindGuard checkouts and to the MARBLE runtime clones |
 | `.research/local/context/`, `.research/local/frozen_sources/` | the pilot designs the engine binds to and byte-identical copies of the engine sources the r3 design is digest-bound to (tracked subtrees; the runtime clones you build under `.research/local/` are ignored) |
-| `docs/` | `SETUP.md`, `REPRODUCE.md`, `DATA_FLOW.md`, `BASELINES.md`, the pre-registrations (`docs/prereg/`), method notes |
-| `reference_results/` | evaluator summaries of our runs (role-specialized MAS test set, BlindGuard benchmarks, remediation study) |
+| `docs/` | `SETUP.md`, `REPRODUCE.md`, `DATA_FLOW.md`, `BASELINES.md`, `PAPER_MAP.md` (equation and section -> module), the pre-registrations (`docs/prereg/`), method notes |
+| `data/sample_block/` | one validation block of the role-specialized dataset in the canonical format, with its attack labels |
+| `reference_results/` | evaluator summaries of our runs (role-specialized MAS test set, BlindGuard benchmarks, remediation study) and the significance tests |
 | `tests/` | unit tests of the feature pipeline, model, scorers and engine bindings (synthetic fixtures, no API) |
 
 ## Reproduction in one paragraph

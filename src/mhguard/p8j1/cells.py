@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.2 -- encoder options of the selected configuration (RESIDUAL_MODES = Eq. (4)).
 """The 96-cell P8J1 candidate registry: R{R0,R1} x P{MEAN,SET} x C{GAUSS,ROLE,PAIR,MIX} x L{L0,L1,L2} x F{CONCAT,GATE}.
 
 Candidate ids are canonical strings ``P8J1_<R>_<P>_<C>_<L>_<F>``; the registry records each cell's

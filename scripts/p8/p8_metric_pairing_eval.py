@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Paper map (MH-Guard): Section 5.2-5.3, Table 1 -- evaluation under the fixed-count and the clean-calibrated alert.
 """Metric pairing on P8 D_dev (user order 2026-10-08): every cube row (+ G-Safeguard reference, + input Mahalanobis) under
   KNOWN attacker count (k = 3 per episode): BlindGuard's paper AUC (binary top-3 flags -> roc_auc_score) and recall@3 (= the TPR of the
                                             top-3 rule; its FPR is fixed at 0 / 0.2 / 0.4 / 0.6 by construction);

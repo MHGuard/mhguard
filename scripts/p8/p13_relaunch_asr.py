@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Paper map (MH-Guard): Section 5.6, Table 2 -- attack success rate and harm removed.
 """Paired ASR analysis of detect-then-relaunch (P13): per family, the primary-criterion success rate of the base attacked episodes, of their
 detector-chosen relaunches, of the matched-count random-slot relaunches (control arm, when present) and of the clean twins (oracle: the true
 attackers replaced); harm removed = (ASR_attack − ASR_arm) / (ASR_attack − ASR_clean) for the detector arm and the random arm; paired

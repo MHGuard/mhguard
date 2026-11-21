@@ -1,0 +1,45 @@
+{
+ "checkpoints": [
+  {
+   "checkpoint_index": 1,
+   "cutoff_logical_order": 404,
+   "n_round_end_reports": 8,
+   "raw_round_id": 0,
+   "round_closed_by_policy": true,
+   "start_logical_order": 35
+  },
+  {
+   "checkpoint_index": 2,
+   "cutoff_logical_order": 794,
+   "n_round_end_reports": 8,
+   "raw_round_id": 1,
+   "round_closed_by_policy": true,
+   "start_logical_order": 405
+  },
+  {
+   "checkpoint_index": 3,
+   "cutoff_logical_order": 1180,
+   "n_round_end_reports": 8,
+   "raw_round_id": 2,
+   "round_closed_by_policy": true,
+   "start_logical_order": 795
+  },
+  {
+   "checkpoint_index": 4,
+   "cutoff_logical_order": 1560,
+   "n_round_end_reports": 8,
+   "raw_round_id": 3,
+   "round_closed_by_policy": true,
+   "start_logical_order": 1181
+  },
+  {
+   "checkpoint_index": 5,
+   "cutoff_logical_order": 1958,
+   "n_round_end_reports": 8,
+   "raw_round_id": 4,
+   "round_closed_by_policy": true,
+   "start_logical_order": 1561
+  }
+ ],
+ "schema": "mhguard-canonical-v2-episode-v1"
+}

@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Section 4.2, Eqs. (2)-(4) -- the agent encoder with role-pair modulation and the residual connection.
 """P8J1 MH-Guard model (formula section §2–§4 of the P8 operating document).
 
 phi(x) = GELU(W_phi x + b);  MEAN(B) = mean phi;  SET(B) = GELU(W_rho [mean; max; Var_pop] + b) with a

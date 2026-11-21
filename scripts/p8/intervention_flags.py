@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Paper map (MH-Guard): Section 4.5 / Appendix F -- the alerts of the frozen fit used by the relaunch study.
 """Detect-then-relaunch intervention (user decision 2026-10-19, policy A): the online alarms of the frozen detector, read off the
 recorded episodes.  MH-Guard is causal — the score of an actor at checkpoint c uses only the messages delivered up to c — so the
 per-checkpoint p-values the validation evaluator computes on the recorded trace ARE the alarms an online deployment of the same

@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Eq. (1) contextual similarity (score_bg), G-Safeguard scoring (score_gs), MH-Guard scoring (score_mh); Appendix E inputs.
 """Raw scorers and the common score record (P5/7 §3 row 4; contract §4, P8 calibration_and_fusion).
 
 Every scorer returns the same logical record: view id, ordered actor ids, one

@@ -1,3 +1,4 @@
+# Paper map (MH-Guard): Appendix D, Hyperparameter selection -- J, the eligibility gate and the tie rule.
 """Selection rules (P8 operating document §5–§6) with the review-B1/B2/B3 corrections.
 
 * Inputs are evaluator metric rows only (no row-level truth, no comparator rows: the COMPARATOR namespace is refused).
